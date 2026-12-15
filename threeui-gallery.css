@@ -1,0 +1,627 @@
+/* ==========================================================================
+   THREEUI <Gallery /> — EXACT AUTHORED SHARED & COMPONENT STYLES
+   Source: src/shaders/threeui.css + src/shaders/gallery/gallery.css
+   ========================================================================== */
+
+.threeui-mount,
+.threeui-background {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.threeui-background {
+  position: relative;
+  isolation: isolate;
+  background: #030304;
+}
+
+.threeui-background > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.threeui-background.gallery {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #f1f1ef;
+  background-image: radial-gradient(rgba(13, 13, 13, 0.13) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.gallery__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   THREEUI <SylvaLivingWorldScene variant="living-green" /> — AUTHORED STYLES
+   ========================================================================== */
+
+.threeui-background.sylva-living-world-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #4a4d44;
+  pointer-events: auto;
+}
+
+.sylva-living-world-scene__frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #4a4d44;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.sylva-living-world-scene[data-state="ready"] .sylva-living-world-scene__frame {
+  opacity: 1;
+}
+
+/* Full-bleed .shader-frame inside 02 · Education */
+.shader-frame.edu-sylva-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  margin-left: 0;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* ==========================================================================
+   PORTFOLIO TECH STACK SHOWCASE SECTION — HOSTING <div class="shader-frame">
+   ========================================================================== */
+
+/* Pinned overlap track so 03 · Experience wipes LEFT-TO-RIGHT into 04 · Tech Stack
+   instead of Tech Stack scrolling bottom-to-up! */
+.tech-handoff-track {
+  position: relative;
+  z-index: 5;
+  margin-top: calc(-2 * (100vh - var(--nav-height)));
+}
+
+.tech-handoff-runway {
+  height: calc(100vh - var(--nav-height));
+  pointer-events: none;
+}
+
+.tech-stack-section {
+  position: sticky;
+  top: var(--nav-height);
+  background-color: #f1f1ef;
+  background-image: radial-gradient(rgba(13, 13, 13, 0.13) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: #161513;
+  border-top: 1px solid rgba(20, 18, 15, 0.10);
+  padding: clamp(28px, 4vh, 48px) 0 clamp(48px, 6vh, 72px);
+  overflow: clip;
+  will-change: transform;
+}
+
+.tech-stack-inner {
+  width: min(94vw, 1360px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.6vh, 18px);
+}
+
+/* Open-air full-bleed <div class="shader-frame"><Gallery ... /></div> stage:
+   3D curved panels orbit 360° AROUND the centered editorial typography */
+.shader-frame {
+  --edge-gutter: max(20px, calc((100vw - min(94vw, 1360px)) / 2));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: clamp(640px, 78vh, 770px);
+  padding: clamp(24px, 3.6vh, 40px) var(--edge-gutter) clamp(104px, 13vh, 134px);
+  border-radius: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.shader-frame .threeui-background.gallery {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+}
+
+/* Centered 3D ribbon layers (rotate dead-center across the full stage) */
+.shader-frame .threeui-background.gallery--back {
+  z-index: 1;
+}
+
+.shader-frame .threeui-background.gallery--front {
+  z-index: 4;
+}
+
+.shader-frame:active {
+  cursor: grabbing;
+}
+
+/* Minimal single-line "My Technologies" heading tucked cleanly top-left */
+.tech-centerpiece {
+  position: relative;
+  z-index: 7;
+  pointer-events: none;
+  padding: 0;
+  background: none;
+}
+
+.tech-minimal-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Cinzel", Georgia, serif;
+  font-size: clamp(2rem, 3.1vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: #151310;
+}
+
+/* Clean centered single-row Category Filter Bar between 3D ribbon and circular logo orbit */
+.tech-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tech-filter-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 20, 17, 0.17);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #2c2925;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.tech-filter-btn:hover {
+  border-color: rgba(22, 20, 17, 0.42);
+  transform: translateY(-1px);
+}
+
+.tech-filter-btn.is-active {
+  background: #171512;
+  border-color: #171512;
+  color: #f7f4ed;
+}
+
+.tech-filter-btn span {
+  opacity: 0.62;
+  margin-left: 4px;
+  font-weight: 500;
+}
+
+/* Top-right editorial HUD badges */
+.tech-frame-hud {
+  position: absolute;
+  top: 18px;
+  right: var(--edge-gutter);
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.tech-frame-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(252, 251, 248, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(20, 18, 15, 0.12);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #25221e;
+}
+
+.tech-frame-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1b8a5a;
+  box-shadow: 0 0 0 3px rgba(27, 138, 90, 0.18);
+}
+
+.tech-frame-hint {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(252, 251, 248, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(20, 18, 15, 0.12);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #57524b;
+}
+
+/* Floating Active Technology Spotlight Card anchored at bottom-left of the stage */
+.tech-spotlight-card {
+  position: absolute;
+  left: var(--edge-gutter);
+  bottom: 14px;
+  z-index: 8;
+  width: min(400px, calc(100vw - 40px));
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: rgba(253, 252, 249, 0.92);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(20, 18, 15, 0.14);
+  box-shadow: 0 18px 42px rgba(18, 15, 11, 0.12);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tech-spotlight-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #f4f2ec;
+  border: 1px solid rgba(20, 18, 15, 0.09);
+  display: grid;
+  place-items: center;
+  padding: 11px;
+}
+
+.tech-spotlight-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tech-spotlight-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.tech-spotlight-cat {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7c5c2b;
+}
+
+.tech-spotlight-idx {
+  font-family: "Cinzel", serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #6f695f;
+}
+
+.tech-spotlight-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.06;
+  color: #151310;
+  margin: 0 0 4px;
+}
+
+.tech-spotlight-desc {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: #46423c;
+}
+
+/* ==========================================================================
+   ROTATING 3D CIRCULAR REAL-LOGO ORBIT DIAL BELOW <Gallery />
+   ========================================================================== */
+
+.tech-orbit-stage {
+  position: relative;
+  width: 100%;
+  height: 318px;
+  margin-top: 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.tech-orbit-stage:active {
+  cursor: grabbing;
+}
+
+/* Engraved elliptical orbital rings matching Vantrix architectural draftsmanship */
+.tech-orbit-guide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(20, 18, 15, 0.16);
+  pointer-events: none;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.tech-orbit-guide--outer {
+  width: min(90%, 1100px);
+  height: 214px;
+}
+
+.tech-orbit-guide--inner {
+  width: min(58%, 700px);
+  height: 128px;
+  border-style: solid;
+  border-color: rgba(20, 18, 15, 0.09);
+}
+
+.tech-orbit-guide--inner.is-single {
+  opacity: 0;
+}
+
+/* Center Hub (z-index: 50 so back-half logos pass behind it and front-half logos pass in front!) */
+.tech-orbit-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 50;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 22px 10px;
+  border-radius: 999px;
+  background: rgba(252, 251, 248, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(20, 18, 15, 0.14);
+  box-shadow:
+    0 14px 34px rgba(18, 15, 11, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.tech-orbit-hub__logo {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+
+.tech-orbit-hub__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tech-orbit-hub__name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #151310;
+  white-space: nowrap;
+}
+
+.tech-orbit-hub__hint {
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #777167;
+  white-space: nowrap;
+}
+
+.tech-orbit-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Pure Real-Logo Circular Medallion */
+.tech-orbit-node {
+  --accent: #181613;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  padding: 10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(20, 18, 15, 0.13);
+  background: #fdfcf9;
+  box-shadow:
+    0 10px 24px rgba(18, 15, 11, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform, opacity;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.tech-orbit-node img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Crisp floating tooltip pill ONLY on hover or active focus */
+.tech-orbit-node::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, 4px) scale(0.92);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #161411;
+  color: #faf7f0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.tech-orbit-node:hover {
+  z-index: 120 !important;
+  opacity: 1 !important;
+  border-color: var(--accent);
+  box-shadow:
+    0 14px 30px rgba(18, 15, 11, 0.20),
+    0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.tech-orbit-node:hover::after,
+.tech-orbit-node.is-active::after {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.tech-orbit-node.is-active {
+  z-index: 110 !important;
+  opacity: 1 !important;
+  border-color: var(--accent);
+  background: #ffffff;
+  box-shadow:
+    0 14px 32px rgba(18, 15, 11, 0.22),
+    0 0 0 3.5px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+
+.tech-orbit-node.is-hidden {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .tech-frame-hud {
+    display: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .shader-frame {
+    min-height: 690px;
+    padding: 24px var(--edge-gutter) 124px;
+  }
+
+  .tech-centerpiece {
+    padding: 0;
+  }
+
+  .tech-spotlight-card {
+    left: var(--edge-gutter);
+    right: var(--edge-gutter);
+    bottom: 12px;
+    width: auto;
+    padding: 12px 14px;
+    grid-template-columns: 50px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .tech-spotlight-logo {
+    width: 50px;
+    height: 50px;
+    padding: 8px;
+  }
+
+  .tech-orbit-stage {
+    height: 246px;
+  }
+
+  .tech-orbit-node {
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    margin-top: -22px;
+    padding: 8px;
+  }
+
+  .tech-orbit-hub {
+    padding: 9px 16px 8px;
+  }
+
+  .tech-orbit-hub__hint {
+    display: none;
+  }
+}

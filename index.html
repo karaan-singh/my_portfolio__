@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KARAN SINGH — Software Developer &amp; Teacher</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/ks-favicon.png?v=37" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/ks-apple-touch.png?v=37" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700;6..96,800&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700;800&family=Sacramento&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=52" />
+  <link rel="stylesheet" href="threeui-gallery.css?v=52" />
+  <link rel="preload" as="image" href="assets/strip-center.webp?v=52" fetchpriority="high" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <!-- ====================================================================
+       EDITORIAL TOP NAVBAR
+       ==================================================================== -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand" aria-label="Karan Singh Home">
+        <span class="ks-logo-badge ks-logo-badge--nav" aria-hidden="true">
+          <img src="assets/ks-logo-mark.webp?v=37" alt="" width="64" height="64" decoding="async" />
+        </span>
+        <span class="nav-brand-text">KARAN SINGH</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link is-active" data-section="home" style="--nav-delay: 0.14s">Home</a>
+        <a href="#about" class="nav-link" data-section="about" style="--nav-delay: 0.19s">About</a>
+        <a href="#education" class="nav-link" data-section="education" style="--nav-delay: 0.24s">Education</a>
+        <a href="#experience" class="nav-link" data-section="experience" style="--nav-delay: 0.29s">Experience</a>
+        <a href="#tech-stack" class="nav-link" data-section="tech-stack" style="--nav-delay: 0.34s">Tech Stack</a>
+        <a href="#social" class="nav-link" data-section="social" style="--nav-delay: 0.39s">Social</a>
+        <a href="#hobbies" class="nav-link" data-section="hobbies" style="--nav-delay: 0.44s">Hobbies</a>
+        <a href="#contact" class="nav-link" data-section="contact" style="--nav-delay: 0.49s">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+        aria-controls="navLinks">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       UNIFIED HOME -> ABOUT CINEMATIC SCROLL STAGE
+       ==================================================================== -->
+  <main>
+    <div class="hero-about-journey" id="heroAboutJourney">
+      <!-- Scroll anchors for navbar links -->
+      <div class="journey-anchor" id="home" aria-hidden="true"></div>
+      <div class="journey-anchor journey-anchor--about" id="about" aria-hidden="true"></div>
+      <div class="journey-anchor journey-anchor--education" id="education" aria-hidden="true"></div>
+
+      <div class="journey-sticky">
+        <!-- LAYER 1: HOME SECTION (Editorial Poster — elements disappear one by one on scroll) -->
+        <section class="poster-stage" id="posterStage"
+          aria-label="Karan Singh — Software Developer and Teacher Portfolio Hero">
+          <div class="paper-grain" aria-hidden="true"></div>
+
+          <!-- Diagonal window sunlight & shadow atmosphere -->
+          <div class="light-beams" id="lightBeams" aria-hidden="true">
+            <div class="beam beam-shadow-tl"></div>
+            <div class="beam beam-sun-main"></div>
+            <div class="beam beam-shadow-mid"></div>
+            <div class="beam beam-sun-right"></div>
+          </div>
+
+          <!-- Editorial canvas container maintaining 16:9 poster harmony -->
+          <div class="poster-canvas">
+
+            <!-- TOP LEFT: KS Celestial Crest + Brand -->
+            <div class="brand-lockup reveal-up home-exit" style="--delay: 1.75s" data-exit="4">
+              <span class="ks-logo-badge ks-logo-badge--hero" aria-hidden="true">
+                <img src="assets/ks-logo-mark.webp?v=37" alt="" width="128" height="128" decoding="async" />
+              </span>
+              <div class="brand-text">
+                <h1 class="brand-name">KARAN SINGH</h1>
+                <p class="brand-sub">SOFTWARE DEVELOPER &amp; TEACHER</p>
+              </div>
+            </div>
+
+            <!-- TOP RIGHT: Pillars + Hairline -->
+            <div class="top-pillars reveal-up home-exit" style="--delay: 1.90s" data-exit="3" aria-label="Core Pillars">
+              <span>CODE</span>
+              <span class="pillar-x" aria-hidden="true">&times;</span>
+              <span>TEACH</span>
+              <span class="pillar-x" aria-hidden="true">&times;</span>
+              <span>IMPACT</span>
+              <span class="pillar-accent-bar" aria-hidden="true"></span>
+            </div>
+
+            <!-- FAR RIGHT VERTICAL HAIRLINE -->
+            <div class="right-vertical-rule reveal-line-y home-exit" style="--delay: 1.98s" data-exit="3"
+              aria-hidden="true"></div>
+
+            <!-- UPPER LEFT COPY -->
+            <aside class="copy-block copy-upper-left reveal-up home-exit" style="--delay: 2.05s" data-exit="2">
+              <p>CLEAN CODE,</p>
+              <p>CLEAR CONCEPTS</p>
+              <p>ALWAYS BUILDING</p>
+              <span class="mini-rule" aria-hidden="true"></span>
+            </aside>
+
+            <!-- UPPER RIGHT COPY + STAR -->
+            <aside class="copy-block copy-upper-right reveal-up home-exit" style="--delay: 2.18s" data-exit="2">
+              <p>CRAFTING</p>
+              <p>SOFTWARE</p>
+              <p>&amp; MENTORING</p>
+              <p>DEVELOPERS</p>
+              <svg class="star-icon star-sm upper-right-star" viewBox="0 0 40 40" aria-hidden="true">
+                <path
+                  d="M20 0 C21.2 14.5 25.5 18.8 40 20 C25.5 21.2 21.2 25.5 20 40 C18.8 25.5 14.5 21.2 0 20 C14.5 18.8 18.8 14.5 20 0 Z" />
+              </svg>
+            </aside>
+
+            <!-- CENTERPIECE: 3-Strip Portrait + Layered "CREATE" Typography + Dark Banner -->
+            <div class="hero-centerpiece" aria-label="Create — I Turn Ideas Into Reality">
+
+              <!-- 3-Panel Split Portrait Triptych -->
+              <div class="triptych">
+                <div class="strip strip-left reveal-strip home-exit-strip" style="--delay: 0.42s" data-exit="7">
+                  <img src="assets/strip-left.webp?v=52" alt="Portrait left panel" class="strip-img" fetchpriority="high"
+                    decoding="async" draggable="false" />
+                </div>
+
+                <div class="strip strip-center reveal-strip home-exit-strip" style="--delay: 0.18s" data-exit="9">
+                  <img src="assets/strip-center.webp?v=52" alt="Portrait center panel" class="strip-img"
+                    fetchpriority="high" decoding="async" draggable="false" />
+                </div>
+
+                <div class="strip strip-right reveal-strip home-exit-strip" style="--delay: 0.60s" data-exit="8">
+                  <img src="assets/strip-right.webp?v=52" alt="Portrait right panel" class="strip-img"
+                    fetchpriority="high" decoding="async" draggable="false" />
+                </div>
+              </div>
+
+              <!-- Flanking Editorial "C" & "E" completing CREATE seamlessly around the 3 portrait strips -->
+              <h2 class="create-flanks" aria-label="CREATE">
+                <span class="letter letter-c reveal-letter home-exit" style="--delay: 0.82s" data-exit="6">C</span>
+                <span class="sr-only">REAT</span>
+                <span class="letter letter-e2 reveal-letter home-exit" style="--delay: 1.02s" data-exit="6">E</span>
+              </h2>
+
+              <!-- Dark Translucent Horizontal Band: I TURN IDEAS INTO REALITY -->
+              <div class="reality-band reveal-band home-exit" style="--delay: 1.24s" data-exit="5">
+                <div class="reality-band-bg" aria-hidden="true"></div>
+                <div class="reality-content">
+                  <p class="reality-top reveal-fade" style="--delay: 1.44s">I TURN IDEAS INTO</p>
+                  <div class="reality-bottom">
+                    <span class="reality-rule reveal-rule-x" style="--delay: 1.54s" aria-hidden="true"></span>
+                    <p class="reality-main reveal-fade" style="--delay: 1.54s">REALITY</p>
+                    <span class="reality-rule reveal-rule-x" style="--delay: 1.54s" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LOWER LEFT: Specialties List -->
+            <aside class="copy-block copy-services home-exit" data-exit="2" aria-label="Specialties">
+              <p class="reveal-up" style="--delay: 2.28s">FULL-STACK DEV</p>
+              <p class="reveal-up" style="--delay: 2.34s">WEB ENGINEERING</p>
+              <p class="reveal-up" style="--delay: 2.40s">SYSTEM DESIGN</p>
+              <p class="reveal-up" style="--delay: 2.46s">DSA &amp; LOGIC</p>
+              <p class="reveal-up" style="--delay: 2.52s">TECH MENTORSHIP</p>
+              <span class="mini-rule reveal-up" style="--delay: 2.58s" aria-hidden="true"></span>
+            </aside>
+
+            <!-- MID RIGHT: Thin Geometric Crosshair -->
+            <div class="crosshair-mark reveal-scale home-exit" style="--delay: 2.42s" data-exit="1" aria-hidden="true">
+              <svg viewBox="0 0 60 60">
+                <line x1="30" y1="0" x2="30" y2="60" />
+                <line x1="0" y1="30" x2="60" y2="30" />
+              </svg>
+            </div>
+
+            <!-- LOWER RIGHT: Copy -->
+            <aside class="copy-block copy-lower-right reveal-up home-exit" style="--delay: 2.50s" data-exit="1">
+              <p>GREAT</p>
+              <p>CODE</p>
+              <p>AND GREAT</p>
+              <p>TEACHING</p>
+              <p>INSPIRE GROWTH</p>
+              <span class="mini-rule" aria-hidden="true"></span>
+            </aside>
+
+            <!-- BOTTOM LEFT: ESTD. 2026 + SVG Barcode -->
+            <div class="estd-block reveal-up home-exit" style="--delay: 2.62s" data-exit="1">
+              <p class="estd-label">ESTD.</p>
+              <p class="estd-year">2026</p>
+              <span class="mini-rule" aria-hidden="true"></span>
+            </div>
+
+            <div class="barcode-block reveal-up home-exit" style="--delay: 2.72s" data-exit="0"
+              aria-label="Karan Singh Barcode">
+              <svg class="barcode-svg" viewBox="0 0 180 56" role="img" aria-label="Karan Singh decorative barcode">
+                <rect x="0" y="0" width="4" height="56" />
+                <rect x="7" y="0" width="2" height="56" />
+                <rect x="12" y="0" width="5" height="56" />
+                <rect x="21" y="0" width="2" height="56" />
+                <rect x="26" y="0" width="3" height="56" />
+                <rect x="33" y="0" width="6" height="56" />
+                <rect x="42" y="0" width="2" height="56" />
+                <rect x="47" y="0" width="4" height="56" />
+                <rect x="55" y="0" width="2" height="56" />
+                <rect x="60" y="0" width="5" height="56" />
+                <rect x="68" y="0" width="2" height="56" />
+                <rect x="74" y="0" width="3" height="56" />
+                <rect x="81" y="0" width="6" height="56" />
+                <rect x="90" y="0" width="2" height="56" />
+                <rect x="96" y="0" width="4" height="56" />
+                <rect x="103" y="0" width="2" height="56" />
+                <rect x="109" y="0" width="5" height="56" />
+                <rect x="118" y="0" width="3" height="56" />
+                <rect x="124" y="0" width="2" height="56" />
+                <rect x="130" y="0" width="6" height="56" />
+                <rect x="139" y="0" width="2" height="56" />
+                <rect x="145" y="0" width="4" height="56" />
+                <rect x="152" y="0" width="2" height="56" />
+                <rect x="158" y="0" width="5" height="56" />
+                <rect x="166" y="0" width="2" height="56" />
+                <rect x="172" y="0" width="4" height="56" />
+              </svg>
+              <p class="barcode-caption">KARAN SINGH</p>
+            </div>
+
+            <!-- BOTTOM CENTER: Motto -->
+            <div class="bottom-motto reveal-up home-exit" style="--delay: 2.82s" data-exit="0">
+              <span class="motto-rule" aria-hidden="true"></span>
+              <div class="motto-text">
+                <p>MORE THAN CODE</p>
+                <p>IT&rsquo;S A CRAFT</p>
+              </div>
+              <span class="motto-rule" aria-hidden="true"></span>
+            </div>
+
+            <!-- BOTTOM RIGHT: Handwritten Script + Sparkle -->
+            <div class="script-signature reveal-up home-exit" style="--delay: 2.94s" data-exit="0">
+              <p class="script-text">
+                <span>Build</span>
+                <span>Teach</span>
+                <span>Inspire</span>
+              </p>
+            </div>
+
+            <svg class="star-icon star-md bottom-right-star reveal-scale home-exit" style="--delay: 3.06s" data-exit="0"
+              viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                d="M20 0 C21.2 14.5 25.5 18.8 40 20 C25.5 21.2 21.2 25.5 20 40 C18.8 25.5 14.5 21.2 0 20 C14.5 18.8 18.8 14.5 20 0 Z" />
+            </svg>
+
+          </div>
+
+          <!-- Subtle hover-only replay control -->
+          <button class="replay-btn" id="replayBtn" type="button" title="Replay entrance animation"
+            aria-label="Replay entrance animation">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Replay</span>
+          </button>
+        </section>
+
+        <!-- LAYER 2: FULL-SCREEN ABOUT SECTION (Ambient train backdrop + FULL uncropped train portrait + Glassmorphism window) -->
+        <section class="about-fullscreen" id="aboutFullscreen" aria-labelledby="about-heading">
+          <!-- Soft warm-blurred ambient train background filling 100% of screen -->
+          <div class="train-ambient-bg" aria-hidden="true">
+            <img src="assets/train-ambient.webp?v=52" alt="" class="train-ambient-img" decoding="async" draggable="false" />
+            <div class="train-ambient-overlay"></div>
+          </div>
+
+          <!-- Centered widescreen composition: FULL train photo on left + editorial glass story panel on right -->
+          <div class="about-stage-grid">
+            <!-- FULL UNCROPPED 3x-HD TRAIN PHOTO WITH EMBEDDED WINDOW GLASSMORPHISM -->
+            <div class="train-full-frame" id="trainBgFull">
+              <img src="assets/train-about.webp?v=52"
+                alt="Karan Singh seated inside a sunlit train looking out the window" class="train-photo-full"
+                loading="eager" decoding="async" draggable="false" />
+
+              <!-- TRUE GLASSMORPHISM OVERLAY RECESSED BEHIND THE TRAIN WINDOW GLASS -->
+              <div class="train-window-overlay" id="trainWindowOverlay">
+                <div class="window-glass-header">
+                  <span class="window-kicker">ABOUT &middot; KARAN</span>
+                  <span class="window-step-count" id="paneCounter">01 / 06</span>
+                </div>
+
+                <!-- 6-Row Grid: ALL 6 chapters guaranteed to fit 100% inside the window behind the glass -->
+                <div class="window-glass-cards">
+                  <article class="glass-card" data-card="0">
+                    <span class="glass-tag">01 &middot; THE PERSON BEHIND THE CODE</span>
+                    <h3>More than just a developer.</h3>
+                  </article>
+
+                  <article class="glass-card" data-card="1">
+                    <span class="glass-tag">02 &middot; MY JOURNEY</span>
+                    <h3>Every line of code has a story.</h3>
+                  </article>
+
+                  <article class="glass-card" data-card="2">
+                    <span class="glass-tag">03 &middot; HOW I THINK</span>
+                    <h3>Curiosity over convention.</h3>
+                  </article>
+
+                  <article class="glass-card" data-card="3">
+                    <span class="glass-tag">04 &middot; BEYOND DEVELOPMENT</span>
+                    <h3>Technology is only one part of the story.</h3>
+                  </article>
+
+                  <article class="glass-card" data-card="4">
+                    <span class="glass-tag">05 &middot; WHAT I&rsquo;M EXPLORING</span>
+                    <h3>Always learning. Always building.</h3>
+                  </article>
+
+                  <article class="glass-card glass-card--last" data-card="5">
+                    <span class="glass-tag">06 &middot; THE BIGGER PICTURE</span>
+                    <h3>Build what comes next.</h3>
+                  </article>
+                </div>
+
+                <!-- PHYSICAL WINDOW GLASS REFLECTION & RECESSED BEZEL SHADOW (ON TOP OF CARDS) -->
+                <div class="window-glass-front" aria-hidden="true"></div>
+              </div>
+
+              <!-- FOREGROUND WINDOW FRAME & ARM CUTOUT (Sits physically IN FRONT of the glass & cards!) -->
+              <img src="assets/train-foreground.webp?v=3" alt="" aria-hidden="true" class="train-photo-foreground"
+                loading="eager" decoding="async" draggable="false" />
+            </div>
+
+            <!-- COMPANION EDITORIAL GLASSMORPHISM STORY PANEL (Complete 6-chapter About narrative) -->
+            <div class="about-story-panel" id="aboutStoryPanel">
+              <div class="story-header">
+                <span class="story-index" id="storyIndex">01</span>
+                <span class="story-rule" aria-hidden="true"></span>
+                <span class="story-kicker">ABOUT ME &middot; 01 — 06</span>
+              </div>
+
+              <h2 class="sr-only" id="about-heading">About Karan Singh — Software Developer and Teacher</h2>
+
+              <!-- Synchronized expanded chapters (all 6 sections word-for-word) -->
+              <div class="story-chapters" aria-live="polite">
+                <div class="story-chapter is-active" data-chapter="0">
+                  <span class="chapter-pill">01 &mdash; THE PERSON BEHIND THE CODE</span>
+                  <h3>More than just a developer.</h3>
+                  <p>
+                    I&rsquo;m a Computer Science graduate, developer, and lifelong learner fascinated by the
+                    possibilities of technology.
+                  </p>
+                  <p>
+                    I enjoy turning ideas into reality, whether that&rsquo;s building software, experimenting with AI,
+                    or creating experiences that make technology more accessible.
+                  </p>
+                  <p>
+                    I&rsquo;m someone who questions how things work, explores how they can work better, and isn&rsquo;t
+                    afraid to start from scratch.
+                  </p>
+                </div>
+
+                <div class="story-chapter" data-chapter="1">
+                  <span class="chapter-pill">02 &mdash; MY JOURNEY</span>
+                  <h3>Every line of code has a story.</h3>
+                  <p>
+                    My journey began with web development, exploring the fundamentals of programming and gradually
+                    moving towards building complete applications. From frontend interfaces to backend systems,
+                    databases, and application architecture, every project has taught me something new.
+                  </p>
+                  <p>
+                    Along the way, I also stepped into AI &amp; Robotics education, where I got the opportunity to teach
+                    students, encourage experimentation, and introduce young minds to technology.
+                  </p>
+                  <p class="chapter-highlight">
+                    It taught me that learning isn&rsquo;t just about knowing things. It&rsquo;s about understanding
+                    them well enough to create something with them.
+                  </p>
+                </div>
+
+                <div class="story-chapter" data-chapter="2">
+                  <span class="chapter-pill">03 &mdash; HOW I THINK</span>
+                  <h3>Curiosity over convention.</h3>
+                  <p>
+                    I don&rsquo;t want to limit myself to knowing how to use technologies. I want to understand how they
+                    work.
+                  </p>
+                  <p>
+                    I enjoy breaking complex problems into smaller pieces, exploring different approaches, and finding
+                    practical solutions.
+                  </p>
+                  <p class="chapter-highlight">
+                    I believe good engineering isn&rsquo;t about writing more code. It&rsquo;s about making thoughtful
+                    decisions, building reliable systems, and keeping things simple where possible.
+                  </p>
+                </div>
+
+                <div class="story-chapter" data-chapter="3">
+                  <span class="chapter-pill">04 &mdash; BEYOND DEVELOPMENT</span>
+                  <h3>Technology is only one part of the story.</h3>
+                  <p>
+                    Teaching, experimenting, and building ideas outside traditional development have shaped my
+                    perspective.
+                  </p>
+                  <p>
+                    Working with students in AI &amp; Robotics has given me a different way of looking at technology:
+                    not just as something to use, but something to explore, understand, and create.
+                  </p>
+                  <p>
+                    I also enjoy exploring business ideas, software products, automation, and ways to make useful
+                    technology affordable and accessible.
+                  </p>
+                </div>
+
+                <div class="story-chapter" data-chapter="4">
+                  <span class="chapter-pill">05 &mdash; WHAT I&rsquo;M EXPLORING</span>
+                  <h3>Always learning. Always building.</h3>
+                  <p>
+                    My interests go beyond a single technology or development stack. Currently exploring:
+                  </p>
+                  <ul class="chapter-list">
+                    <li>Full-stack development and software architecture</li>
+                    <li>Artificial Intelligence and Machine Learning</li>
+                    <li>Python and intelligent applications</li>
+                    <li>Backend engineering and database optimization</li>
+                    <li>Automation and developer tools</li>
+                    <li>3D web experiences and interactive storytelling</li>
+                  </ul>
+                  <p class="chapter-footnote">
+                    I enjoy experimenting with new tools, learning from failures, and turning interesting ideas into
+                    working projects.
+                  </p>
+                </div>
+
+                <div class="story-chapter" data-chapter="5">
+                  <span class="chapter-pill">06 &mdash; THE BIGGER PICTURE</span>
+                  <h3>Don&rsquo;t just follow technology. Build what comes next.</h3>
+                  <p>
+                    My long-term vision is to build meaningful software products, explore the possibilities of AI, and
+                    eventually create technology-driven ventures of my own. I want to keep growing as an engineer while
+                    creating things that solve real problems and have a practical impact.
+                  </p>
+                  <p>
+                    I&rsquo;m not here because I know everything. I&rsquo;m here because there is so much more to learn,
+                    build, and discover.
+                  </p>
+                  <p class="chapter-motto">
+                    Think deeply. Build boldly. Never stop exploring.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Interactive 6-chapter controls + scroll hint -->
+              <div class="story-footer">
+                <div class="window-dots" role="tablist" aria-label="About story chapters">
+                  <button type="button" class="window-dot is-active" data-step="0"
+                    aria-label="01: The Person Behind the Code"></button>
+                  <button type="button" class="window-dot" data-step="1" aria-label="02: My Journey"></button>
+                  <button type="button" class="window-dot" data-step="2" aria-label="03: How I Think"></button>
+                  <button type="button" class="window-dot" data-step="3" aria-label="04: Beyond Development"></button>
+                  <button type="button" class="window-dot" data-step="4" aria-label="05: What I'm Exploring"></button>
+                  <button type="button" class="window-dot" data-step="5" aria-label="06: The Bigger Picture"></button>
+                </div>
+                <span class="window-scroll-hint" id="trainProgressLabel">SCROLL TO REVEAL &darr;</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAYER 3: EDUCATION SECTION (ThreeUI <SylvaLivingWorldScene variant="living-green" /> + Botanical Glass Plaques) -->
+        <section class="education-slide-stage" id="educationStage" aria-labelledby="education-heading">
+          <!-- FULL-BLEED THREEUI SYLVA LIVING WORLD (Procedural moss-root arch, ferns, flowers, pollen, scan & butterfly) -->
+          <div class="edu-bg-60" aria-hidden="false">
+            <div class="shader-frame edu-sylva-frame">
+              <div class="threeui-background sylva-living-world-scene" id="eduSylvaHost" role="img"
+                aria-label="Interactive procedural moss root world with ferns, flowers, pollen, and a butterfly"
+                data-variant="living-green" data-state="loading"></div>
+            </div>
+            <div class="edu-bg-fade" aria-hidden="true"></div>
+          </div>
+
+          <!-- Editorial title & quiet caption floating over the 60% library atmosphere -->
+          <div class="edu-hero-copy">
+            <div class="edu-header">
+              <span class="edu-index">02</span>
+              <span class="edu-rule" aria-hidden="true"></span>
+              <span class="edu-kicker">EDUCATION</span>
+            </div>
+            <h2 class="edu-title" id="education-heading">My Academic<br />Journey</h2>
+            <p class="edu-quote">&ldquo;Every chapter built the mind behind the code.&rdquo;</p>
+          </div>
+
+          <!-- RIGHT 40%: 3D Spatial Glassmorphism Card Slider (slides smoothly on scroll) -->
+          <!-- RIGHT 40%: Crystal-Clear Engraved Acrylic 3D Spatial Card Slider -->
+          <div class="edu-slider-40">
+            <!-- Reusable delicate botanical laurel SVG symbol -->
+            <svg class="sr-only" aria-hidden="true">
+              <defs>
+                <g id="acrylicLaurel" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <!-- Main graceful curved stem -->
+                  <path d="M8 148 C10 92, 26 44, 72 20 C100 8, 128 6, 154 10" stroke-width="1.3" opacity="0.88" />
+                  <path d="M18 122 C24 88, 42 56, 76 34" stroke-width="0.9" opacity="0.55" />
+                  <!-- Delicate leaves along the stem -->
+                  <path d="M12 126 C2 118, 2 106, 12 104 C16 112, 16 120, 12 126 Z" fill="currentColor"
+                    fill-opacity="0.24" stroke-width="1" />
+                  <path d="M16 98 C24 90, 34 90, 32 100 C25 104, 19 102, 16 98 Z" fill="currentColor"
+                    fill-opacity="0.22" stroke-width="1" />
+                  <path d="M22 76 C12 66, 14 54, 25 56 C28 64, 26 71, 22 76 Z" fill="currentColor" fill-opacity="0.28"
+                    stroke-width="1" />
+                  <path d="M34 56 C42 46, 54 48, 50 58 C43 62, 37 60, 34 56 Z" fill="currentColor" fill-opacity="0.22"
+                    stroke-width="1" />
+                  <path d="M46 38 C38 26, 44 16, 54 22 C54 30, 50 35, 46 38 Z" fill="currentColor" fill-opacity="0.28"
+                    stroke-width="1" />
+                  <path d="M68 24 C74 12, 86 12, 84 22 C78 27, 72 26, 68 24 Z" fill="currentColor" fill-opacity="0.26"
+                    stroke-width="1" />
+                  <path d="M94 14 C100 4, 114 4, 110 14 C104 18, 98 17, 94 14 Z" fill="currentColor" fill-opacity="0.24"
+                    stroke-width="1" />
+                  <path d="M120 10 C128 2, 140 4, 136 13 C129 16, 124 14, 120 10 Z" fill="currentColor"
+                    fill-opacity="0.22" stroke-width="1" />
+                  <!-- Tiny floral buds -->
+                  <circle cx="38" cy="84" r="1.8" fill="currentColor" opacity="0.7" />
+                  <circle cx="58" cy="44" r="1.6" fill="currentColor" opacity="0.65" />
+                  <circle cx="88" cy="28" r="1.5" fill="currentColor" opacity="0.6" />
+                  <circle cx="144" cy="14" r="1.8" fill="currentColor" opacity="0.75" />
+                </g>
+              </defs>
+            </svg>
+
+            <div class="edu-carousel-3d" id="eduCarousel3d" aria-live="polite">
+              <!-- Card 1: St. Mary Higher Secondary School -->
+              <article class="edu-3d-card acrylic-plaque" data-edu-card="0" data-pos="0">
+                <svg class="plaque-floral plaque-floral--tl" viewBox="0 0 165 165" aria-hidden="true">
+                  <use href="#acrylicLaurel" />
+                </svg>
+                <svg class="plaque-floral plaque-floral--br" viewBox="0 0 165 165" aria-hidden="true">
+                  <use href="#acrylicLaurel" />
+                </svg>
+                <div class="plaque-glare" aria-hidden="true"></div>
+
+                <div class="plaque-inner">
+                  <p class="plaque-eyebrow">SECONDARY EDUCATION &middot; 01 / 03</p>
+
+                  <div class="plaque-crest-wrap">
+                    <img src="assets/crest-stmarys.webp?v=5" alt="St. Mary's Higher Secondary School Crest"
+                      loading="eager" decoding="async" draggable="false" />
+                  </div>
+
+                  <h3 class="plaque-title">Building the<br />Foundation</h3>
+
+                  <div class="plaque-divider" aria-hidden="true">
+                    <span></span><em>&#10022;</em><span></span>
+                  </div>
+
+                  <p class="plaque-school">ST. MARY HIGHER SECONDARY SCHOOL</p>
+                  <p class="plaque-qual">MP BOARD &middot; CLASS X &middot; <strong>86%</strong></p>
+
+                  <p class="plaque-desc">
+                    In Class X, I mastered the core fundamentals of Mathematics and Science&mdash;learning how to
+                    question how things work, think logically, and solve problems from first principles.
+                  </p>
+
+                  <p class="plaque-footer">MATH FUNDAMENTALS &middot; CORE SCIENCE &middot; JABALPUR</p>
+                </div>
+              </article>
+
+              <!-- Card 2: Kendriya Vidyalaya -->
+              <article class="edu-3d-card acrylic-plaque" data-edu-card="1" data-pos="1">
+                <svg class="plaque-floral plaque-floral--tl" viewBox="0 0 165 165" aria-hidden="true">
+                  <use href="#acrylicLaurel" />
+                </svg>
+                <svg class="plaque-floral plaque-floral--br" viewBox="0 0 165 165" aria-hidden="true">
+                  <use href="#acrylicLaurel" />
+                </svg>
+                <div class="plaque-glare" aria-hidden="true"></div>
+
+                <div class="plaque-inner">
+                  <p class="plaque-eyebrow">SENIOR SECONDARY &middot; 02 / 03</p>
+
+                  <div class="plaque-crest-wrap">
+                    <img src="assets/crest-kv.webp?v=5" alt="Kendriya Vidyalaya Sangathan Crest" loading="eager"
+                      decoding="async" draggable="false" />
+                  </div>
+
+                  <h3 class="plaque-title">Expanding My<br />Horizons</h3>
+
+                  <div class="plaque-divider" aria-hidden="true">
+                    <span></span><em>&#10022;</em><span></span>
+                  </div>
+
+                  <p class="plaque-school">KENDRIYA VIDYALAYA</p>
+                  <p class="plaque-qual">CBSE &middot; CLASS XII &middot; <strong>77%</strong></p>
+
+                  <p class="plaque-desc">
+                    Class XI &amp; XII taught me the true depth of studies&mdash;moving far beyond memorization into
+                    rigorous analytical thinking, sustained focus, and deeper conceptual mastery.
+                  </p>
+
+                  <p class="plaque-footer">DEPTH OF STUDIES &middot; ANALYTICAL RIGOR &middot; JABALPUR</p>
+                </div>
+              </article>
+
+              <!-- Card 3: Takshashila Institute of Engineering and Technology -->
+              <article class="edu-3d-card acrylic-plaque" data-edu-card="2" data-pos="2">
+                <svg class="plaque-floral plaque-floral--tl" viewBox="0 0 165 165" aria-hidden="true">
+                  <use href="#acrylicLaurel" />
+                </svg>
+                <svg class="plaque-floral plaque-floral--br" viewBox="0 0 165 165" aria-hidden="true">
+                  <use href="#acrylicLaurel" />
+                </svg>
+                <div class="plaque-glare" aria-hidden="true"></div>
+
+                <div class="plaque-inner">
+                  <p class="plaque-eyebrow">BACHELOR&rsquo;S DEGREE &middot; 03 / 03</p>
+
+                  <div class="plaque-crest-wrap">
+                    <img src="assets/crest-takshashila.webp?v=5"
+                      alt="Takshashila Institute of Engineering and Technology Crest" loading="eager" decoding="async"
+                      draggable="false" />
+                  </div>
+
+                  <h3 class="plaque-title">Turning Curiosity<br />into Technology</h3>
+
+                  <div class="plaque-divider" aria-hidden="true">
+                    <span></span><em>&#10022;</em><span></span>
+                  </div>
+
+                  <p class="plaque-school">TAKSHASHILA INSTITUTE OF ENGINEERING &amp; TECHNOLOGY</p>
+                  <p class="plaque-qual">B.TECH &middot; COMPUTER SCIENCE &amp; ENGINEERING &middot;
+                    <strong>2026</strong>
+                  </p>
+
+                  <p class="plaque-desc">
+                    College transformed me into someone unrecognizable&mdash;evolving from a curious student into a
+                    full-stack developer, AI &amp; Robotics educator, and builder who turns ideas into real systems.
+                  </p>
+
+                  <p class="plaque-footer">FULL-STACK DEV &middot; AI &amp; ROBOTICS &middot; JABALPUR</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Interactive 3D Slider Controls & Scroll Hint -->
+            <div class="edu-slider-controls">
+              <button type="button" class="edu-nav-btn" id="eduPrevBtn"
+                aria-label="Previous education card">&larr;</button>
+              <div class="edu-dots" role="tablist" aria-label="Education cards">
+                <button type="button" class="edu-dot is-active" data-edu-dot="0"
+                  aria-label="Secondary Education"></button>
+                <button type="button" class="edu-dot" data-edu-dot="1" aria-label="Senior Secondary Education"></button>
+                <button type="button" class="edu-dot" data-edu-dot="2" aria-label="Bachelor's Degree"></button>
+              </div>
+              <button type="button" class="edu-nav-btn" id="eduNextBtn" aria-label="Next education card">&rarr;</button>
+            </div>
+            <p class="edu-scroll-cue" id="eduScrollCue">SCROLL TO SLIDE CARDS &darr;</p>
+          </div>
+        </section>
+
+        <!-- LAYER 4: EXPERIENCE SECTION — 3D Foldable Smartphone + Unrecognizable Liquid-Glass Backdrop -->
+        <section class="experience-slide-stage" id="experienceStage" aria-labelledby="experience-heading">
+          <!-- Heavily diffused liquid-glass seasonal color fields synced left-to-right with every 3D phone flip -->
+          <div class="exp-bg-stack" aria-hidden="true">
+            <div class="exp-bg-slide" data-exp-bg="0">
+              <img src="assets/exp-bg-0.webp?v=52" alt="" loading="eager" decoding="async" draggable="false" />
+            </div>
+            <div class="exp-bg-slide" data-exp-bg="1">
+              <img src="assets/exp-bg-1.webp?v=52" alt="" loading="eager" decoding="async" draggable="false" />
+            </div>
+            <div class="exp-bg-slide" data-exp-bg="2">
+              <img src="assets/exp-bg-2.webp?v=52" alt="" loading="eager" decoding="async" draggable="false" />
+            </div>
+            <div class="exp-liquid-glass"></div>
+            <div class="exp-bg-scrim"></div>
+          </div>
+          <div class="exp-ambient-halo" aria-hidden="true"></div>
+
+          <!-- Minimal top-left editorial section title (leaves background clean & spacious) -->
+          <div class="exp-stage-header">
+            <div class="section-header">
+              <span class="section-index">03</span>
+              <span class="section-rule" aria-hidden="true"></span>
+              <span class="section-kicker">EXPERIENCE</span>
+            </div>
+            <h2 class="exp-hero-title" id="experience-heading">
+              Where I&rsquo;ve Built<br />&amp; Taught
+            </h2>
+            <p class="exp-fold-status" id="expFoldStatus">SCROLL TO UNFOLD &amp; ROTATE &darr;</p>
+          </div>
+
+          <!-- CENTER HERO: Full-height Three.js 3D Clamshell Foldable Smartphone -->
+          <div class="exp-center-stage">
+            <canvas id="expPhoneCanvas"
+              aria-label="Interactive 3D folding smartphone displaying Karan Singh's work experiences"></canvas>
+          </div>
+
+          <!-- Minimal bottom interactive role selector pills synced with the 3D smartphone -->
+          <div class="exp-bottom-hud" role="tablist" aria-label="Experience chapters">
+            <button type="button" class="exp-hud-pill is-active" data-exp-tab="0" role="tab" aria-selected="true">
+              <span>01</span> Edugenius
+            </button>
+            <button type="button" class="exp-hud-pill" data-exp-tab="1" role="tab" aria-selected="false">
+              <span>02</span> Inocrypt Infosoft
+            </button>
+            <button type="button" class="exp-hud-pill" data-exp-tab="2" role="tab" aria-selected="false">
+              <span>03</span> Freelance &amp; Open World
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         04. TECH STACK SECTION — Pinned Handoff Track for Left-to-Right Page Wipe
+         ==================================================================== -->
+    <div class="tech-handoff-track" id="techHandoffTrack">
+      <section class="tech-stack-section" id="tech-stack" aria-labelledby="tech-stack-heading">
+        <div class="tech-stack-inner">
+          <!-- Unified open-air ThreeUI <Gallery /> .shader-frame:
+             3D curved tech cards orbit 360° AROUND the centered typography (back pass behind text, front pass in front) -->
+          <div class="shader-frame scroll-reveal" id="techGalleryFrame" style="--s-delay: 0.06s">
+            <!-- Back hemisphere (z <= 0) passes BEHIND the written text -->
+            <div class="threeui-background gallery gallery--back" id="techGalleryHost" data-mode="light" role="img"
+              aria-label="Rotating cylindrical gallery of Karan Singh's 52-technology stack orbiting around the section title">
+              <canvas class="gallery__canvas" id="techGalleryBackCanvas" aria-hidden="true"></canvas>
+            </div>
+
+            <!-- Minimal Clean Title Only (no verbose paragraph or clutter over the 3D cards) -->
+            <div class="tech-centerpiece">
+              <h2 class="tech-minimal-title" id="tech-stack-heading">My Technologies</h2>
+            </div>
+
+            <!-- Front hemisphere (z >= 0) -->
+            <div class="threeui-background gallery gallery--front" aria-hidden="true">
+              <canvas class="gallery__canvas" id="techGalleryCanvas" aria-hidden="true"></canvas>
+            </div>
+
+            <!-- Active Technology Spotlight Card -->
+            <aside class="tech-spotlight-card" aria-live="polite">
+              <div class="tech-spotlight-logo">
+                <img id="techSpotLogo" src="assets/tech-logos/c.svg?v=37" alt="C logo" />
+              </div>
+              <div>
+                <div class="tech-spotlight-meta">
+                  <span class="tech-spotlight-cat" id="techSpotCat">Languages</span>
+                  <span class="tech-spotlight-idx" id="techSpotIdx">01 / 52</span>
+                </div>
+                <h3 class="tech-spotlight-name" id="techSpotName">C</h3>
+                <p class="tech-spotlight-desc" id="techSpotDesc">
+                  Low-level systems programming, manual memory control, pointers &amp; foundational execution speed.
+                </p>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Clean single-row category filter bar between the 3D ribbon and circular logo orbit -->
+          <div class="tech-filter-bar" id="techFilterBar" role="tablist" aria-label="Filter technologies by category">
+          </div>
+
+          <!-- Rotating 3D Circular Real-Logo Orbit Dial -->
+          <div class="tech-orbit-stage scroll-reveal" id="techOrbitStage"
+            aria-label="Rotating circular technology logo dial" style="--s-delay: 0.16s">
+            <div class="tech-orbit-guide tech-orbit-guide--outer" aria-hidden="true"></div>
+            <div class="tech-orbit-guide tech-orbit-guide--inner" id="techOrbitInnerGuide" aria-hidden="true"></div>
+
+            <!-- Center Orbital Hub (back-arc logos pass behind z:50; front-arc logos sweep in front!) -->
+            <div class="tech-orbit-hub" id="techOrbitHub" aria-live="polite">
+              <div class="tech-orbit-hub__logo">
+                <img id="techHubLogo" src="assets/tech-logos/c.svg?v=28" alt="C logo" draggable="false" />
+              </div>
+              <span class="tech-orbit-hub__name" id="techHubName">C</span>
+              <span class="tech-orbit-hub__hint">CIRCULAR ORBIT &middot; SPIN OR CLICK</span>
+            </div>
+
+            <!-- 52 Pure Real-Logo Circular Medallions -->
+            <div class="tech-orbit-nodes" id="techOrbitNodes"></div>
+          </div>
+        </div>
+      </section>
+      <div class="tech-handoff-runway" aria-hidden="true"></div>
+    </div>
+
+    <!-- ====================================================================
+         05. SOCIAL LINKS SECTION — Fanned Portrait Arc + 3D Card Flip on Hover
+         ==================================================================== -->
+    <section class="social-fan-section" id="social" aria-labelledby="social-heading">
+      <div class="sf-inner">
+        <header class="sf-header scroll-reveal" style="--s-delay: 0s">
+          <div class="section-header sf-kicker">
+            <span class="section-index">05</span>
+            <span class="section-rule" aria-hidden="true"></span>
+            <span class="section-kicker">SOCIAL LINKS</span>
+          </div>
+          <h2 class="sf-heading" id="social-heading">
+            <span class="sf-heading-sans">WHAT&rsquo;S UP</span>
+            <span class="sf-heading-serif">ON SOCIALS</span>
+          </h2>
+          <p class="sf-subhint">Hover any portrait to pop up &amp; flip the card for my social ID</p>
+        </header>
+
+        <!-- 8-Card Symmetrical Fanned Portrait Deck (Each card pops up & 3D-flips 180° on hover) -->
+        <div class="sf-fan-stage scroll-reveal" style="--s-delay: 0.1s">
+          <div class="sf-fan" id="sfFan" role="list">
+
+            <!-- 0: Facebook (Cobalt Blue) -->
+            <a class="sf-card" role="listitem" data-idx="0"
+              style="--i: 0; --d: -3.5; --z: 13; --brand: #1877f2; --brand-dark: #07193a; --brand-glow: rgba(24, 119, 242, 0.38);"
+              href="https://www.facebook.com/search/top?q=Karan%20Singh%20Jabalpur" target="_blank"
+              rel="noopener noreferrer" aria-label="Facebook — Karan Singh">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-facebook.webp" alt="Karan Singh — Facebook portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M13.5 21.5v-8h2.7l.4-3.1h-3.1V8.4c0-.9.25-1.5 1.54-1.5h1.66V4.1c-.29-.04-1.27-.12-2.42-.12-2.4 0-4.04 1.46-4.04 4.15v2.27H7.6v3.1h2.64v8h3.26Z" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-facebook.webp?v=52" alt="Facebook profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">362 FRIENDS</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M13.5 21.5v-8h2.7l.4-3.1h-3.1V8.4c0-.9.25-1.5 1.54-1.5h1.66V4.1c-.29-.04-1.27-.12-2.42-.12-2.4 0-4.04 1.46-4.04 4.15v2.27H7.6v3.1h2.64v8h3.26Z" />
+                        </svg></span>
+                      <span class="sf-back-platform">FACEBOOK</span>
+                    </div>
+                    <p class="sf-back-handle">Karan Singh</p>
+                    <p class="sf-back-note">Friends, community &amp; everyday updates from Jabalpur.</p>
+                    <span class="sf-back-cta">Open Profile <i>&#8599;</i></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- 1: Chess.com (Emerald Green) -->
+            <a class="sf-card" role="listitem" data-idx="1"
+              style="--i: 1; --d: -2.5; --z: 15; --brand: #73b244; --brand-dark: #111f0a; --brand-glow: rgba(115, 178, 68, 0.38);"
+              href="https://www.chess.com/member/karaan_867" target="_blank" rel="noopener noreferrer"
+              aria-label="Chess.com — @karaan_867">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-chess.webp" alt="Karan Singh — Chess.com portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 2a3.2 3.2 0 0 0-1.9 5.77L8.6 14h6.8l-1.5-6.23A3.2 3.2 0 0 0 12 2ZM7 16l-1.4 3.5A1.5 1.5 0 0 0 7 21.5h10a1.5 1.5 0 0 0 1.4-2L17 16H7Z" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-chess.webp?v=52" alt="Chess.com profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">925 RAPID</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M12 2a3.2 3.2 0 0 0-1.9 5.77L8.6 14h6.8l-1.5-6.23A3.2 3.2 0 0 0 12 2ZM7 16l-1.4 3.5A1.5 1.5 0 0 0 7 21.5h10a1.5 1.5 0 0 0 1.4-2L17 16H7Z" />
+                        </svg></span>
+                      <span class="sf-back-platform">CHESS.COM</span>
+                    </div>
+                    <p class="sf-back-handle">@karaan_867</p>
+                    <p class="sf-back-note">925 Rapid &middot; 898 games played &middot; challenge me anytime.</p>
+                    <span class="sf-back-cta">Challenge Me <i>&#8599;</i></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- 2: Pinterest (Crimson Red) -->
+            <a class="sf-card" role="listitem" data-idx="2"
+              style="--i: 2; --d: -1.5; --z: 17; --brand: #e60023; --brand-dark: #28060c; --brand-glow: rgba(230, 0, 35, 0.38);"
+              href="https://www.pinterest.com/Karaan_867/" target="_blank" rel="noopener noreferrer"
+              aria-label="Pinterest — @Karaan_867">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-pinterest.webp" alt="Karan Singh — Pinterest portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12.02 2C6.49 2 2 6.48 2 12.02c0 4.24 2.64 7.87 6.37 9.33-.09-.79-.17-2.01.04-2.88.18-.78 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.42 0 .86-.55 2.15-.83 3.35-.24 1 .5 1.82 1.49 1.82 1.79 0 3.16-1.88 3.16-4.6 0-2.41-1.73-4.09-4.2-4.09-2.86 0-4.54 2.15-4.54 4.37 0 .86.33 1.79.75 2.29.08.1.09.19.07.29-.08.32-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.45-2.18 6.23-5.2 6.23-1.02 0-1.97-.53-2.3-1.15l-.62 2.38c-.23.87-.84 1.97-1.25 2.64.94.29 1.94.45 2.97.45 5.53 0 10.02-4.49 10.02-10.02C22.04 6.48 17.55 2 12.02 2Z" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-pinterest.webp?v=52" alt="Pinterest profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">DESIGN BOARDS</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M12.02 2C6.49 2 2 6.48 2 12.02c0 4.24 2.64 7.87 6.37 9.33-.09-.79-.17-2.01.04-2.88.18-.78 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.42 0 .86-.55 2.15-.83 3.35-.24 1 .5 1.82 1.49 1.82 1.79 0 3.16-1.88 3.16-4.6 0-2.41-1.73-4.09-4.2-4.09-2.86 0-4.54 2.15-4.54 4.37 0 .86.33 1.79.75 2.29.08.1.09.19.07.29-.08.32-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.45-2.18 6.23-5.2 6.23-1.02 0-1.97-.53-2.3-1.15l-.62 2.38c-.23.87-.84 1.97-1.25 2.64.94.29 1.94.45 2.97.45 5.53 0 10.02-4.49 10.02-10.02C22.04 6.48 17.55 2 12.02 2Z" />
+                        </svg></span>
+                      <span class="sf-back-platform">PINTEREST</span>
+                    </div>
+                    <p class="sf-back-handle">@Karaan_867</p>
+                    <p class="sf-back-note">Developer by passion, creator by curiosity &middot; AI &amp; design.</p>
+                    <span class="sf-back-cta">View Boards <i>&#8599;</i></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- 3: Instagram (Center Crown Apex — Magenta Violet) -->
+            <a class="sf-card sf-card--crown" role="listitem" data-idx="3"
+              style="--i: 3; --d: -0.45; --z: 22; --brand: #e1306c; --brand-dark: #21081b; --brand-glow: rgba(225, 48, 108, 0.40);"
+              href="https://www.instagram.com/karaan_867/" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram — @karaan_867">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-instagram.webp" alt="Karan Singh — Instagram portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-instagram.webp?v=52" alt="Instagram profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">313 FOLLOWERS</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <rect x="3" y="3" width="18" height="18" rx="5" />
+                          <circle cx="12" cy="12" r="4" />
+                          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                        </svg></span>
+                      <span class="sf-back-platform">INSTAGRAM</span>
+                    </div>
+                    <p class="sf-back-handle">@karaan_867</p>
+                    <p class="sf-back-note">Photography highlights, visual stories &amp; everyday life.</p>
+                    <span class="sf-back-cta">Visit Instagram <i>&#8599;</i></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- 4: GitHub (Center Right Crown — Monochrome Graphite) -->
+            <a class="sf-card" role="listitem" data-idx="4"
+              style="--i: 4; --d: 0.45; --z: 20; --brand: #8b949e; --brand-dark: #0d1117; --brand-glow: rgba(139, 148, 158, 0.34);"
+              href="https://github.com/karaan-singh" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub — @karaan-singh">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-github.webp" alt="Karan Singh — GitHub portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-github.webp?v=52" alt="GitHub profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">REPOSITORIES</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+                        </svg></span>
+                      <span class="sf-back-platform">GITHUB</span>
+                    </div>
+                    <p class="sf-back-handle">@karaan-singh</p>
+                    <p class="sf-back-note">Code repositories, AI/ML experiments &amp; developer README.</p>
+                    <span class="sf-back-cta">Explore GitHub <i>&#8599;</i></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- 5: LinkedIn (Sapphire Blue) -->
+            <a class="sf-card" role="listitem" data-idx="5"
+              style="--i: 5; --d: 1.5; --z: 17; --brand: #3897f0; --brand-dark: #061c36; --brand-glow: rgba(10, 102, 194, 0.40);"
+              href="https://www.linkedin.com/in/karan-singh" target="_blank" rel="noopener noreferrer"
+              aria-label="LinkedIn — Karan Singh">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-linkedin.webp" alt="Karan Singh — LinkedIn portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-linkedin.webp?v=52" alt="LinkedIn profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">500+ CONNECTIONS</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                        </svg></span>
+                      <span class="sf-back-platform">LINKEDIN</span>
+                    </div>
+                    <p class="sf-back-handle">Karan Singh</p>
+                    <p class="sf-back-note">Inocrypt Infosoft Pvt Ltd &middot; Takshashila Institute.</p>
+                    <span class="sf-back-cta">Connect Now <i>&#8599;</i></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- 6: Snapchat (Golden Amber) -->
+            <a class="sf-card" role="listitem" data-idx="6"
+              style="--i: 6; --d: 2.5; --z: 15; --brand: #f7d800; --brand-dark: #211c02; --brand-glow: rgba(247, 216, 0, 0.36);"
+              href="https://www.snapchat.com/add/karaan867" target="_blank" rel="noopener noreferrer"
+              aria-label="Snapchat — @karaan867">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-snapchat.webp" alt="Karan Singh — Snapchat portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12.16 2.5c-2.66 0-4.92 1.72-5.12 4.95-.03.52.02 1.25.08 1.94-.36.12-.75.04-1.08-.08-.34-.12-.72-.06-.92.22-.2.29-.12.7.2.95.62.48 1.48.66 1.77 1.15.22.38-.08 1.15-.67 2.02-.64.93-1.56 1.72-2.65 2.02-.37.1-.55.44-.45.78.12.42.66.68 1.72.83.24.04.35.22.42.54.1.45.22.8.64.86.44.06 1.02-.14 1.88-.14.92 0 1.66.88 3.92.88 2.27 0 3.01-.88 3.93-.88.86 0 1.44.2 1.88.14.42-.06.54-.41.64-.86.07-.32.18-.5.42-.54 1.06-.15 1.6-.41 1.72-.83.1-.34-.08-.68-.45-.78-1.09-.3-2.01-1.09-2.65-2.02-.59-.87-.89-1.64-.67-2.02.29-.49 1.15-.67 1.77-1.15.32-.25.4-.66.2-.95-.2-.28-.58-.34-.92-.22-.33.12-.72.2-1.08.08.06-.69.11-1.42.08-1.94-.2-3.23-2.46-4.95-5.12-4.95Z" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-snapchat.webp?v=52" alt="Snapchat profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">12,017 SCORE</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M12.16 2.5c-2.66 0-4.92 1.72-5.12 4.95-.03.52.02 1.25.08 1.94-.36.12-.75.04-1.08-.08-.34-.12-.72-.06-.92.22-.2.29-.12.7.2.95.62.48 1.48.66 1.77 1.15.22.38-.08 1.15-.67 2.02-.64.93-1.56 1.72-2.65 2.02-.37.1-.55.44-.45.78.12.42.66.68 1.72.83.24.04.35.22.42.54.1.45.22.8.64.86.44.06 1.02-.14 1.88-.14.92 0 1.66.88 3.92.88 2.27 0 3.01-.88 3.93-.88.86 0 1.44.2 1.88.14.42-.06.54-.41.64-.86.07-.32.18-.5.42-.54 1.06-.15 1.6-.41 1.72-.83.1-.34-.08-.68-.45-.78-1.09-.3-2.01-1.09-2.65-2.02-.59-.87-.89-1.64-.67-2.02.29-.49 1.15-.67 1.77-1.15.32-.25.4-.66.2-.95-.2-.28-.58-.34-.92-.22-.33.12-.72.2-1.08.08.06-.69.11-1.42.08-1.94-.2-3.23-2.46-4.95-5.12-4.95Z" />
+                        </svg></span>
+                      <span class="sf-back-platform">SNAPCHAT</span>
+                    </div>
+                    <p class="sf-back-handle">@karaan867</p>
+                    <p class="sf-back-note">Daily snaps, stories &amp; quick behind-the-scenes updates.</p>
+                    <span class="sf-back-cta">Add Snapchat <i>&#8599;</i></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- 7: Gmail (Coral-Teal) -->
+            <a class="sf-card" role="listitem" data-idx="7"
+              style="--i: 7; --d: 3.5; --z: 13; --brand: #ff6a5c; --brand-dark: #072228; --brand-glow: rgba(255, 106, 92, 0.38);"
+              href="mailto:Ks405703@gmail.com" aria-label="Email — Ks405703@gmail.com">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-email.webp" alt="Karan Singh — Gmail portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                      <path d="m3 7 9 6 9-6" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot sf-back-shot--mail">
+                    <div class="ss-mail-mock">
+                      <div class="ss-mail-bar"><span></span><span></span><span></span></div>
+                      <p class="ss-mail-label">DIRECT MESSAGE</p>
+                      <p class="ss-mail-row"><b>To</b> Ks405703@gmail.com</p>
+                      <p class="ss-mail-row"><b>Subj</b> Let&rsquo;s build together</p>
+                      <div class="ss-mail-lines"><i></i><i></i><i></i></div>
+                    </div>
+                    <span class="sf-back-badge">DIRECT INBOX</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                          <path d="m3 7 9 6 9-6" />
+                        </svg></span>
+                      <span class="sf-back-platform">GMAIL</span>
+                    </div>
+                    <p class="sf-back-handle">Ks405703@gmail.com</p>
+                    <p class="sf-back-note">Direct inquiries, freelance projects &amp; mentorship.</p>
+                    <span class="sf-back-cta">Send Email <i>&#8599;</i></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06. HOBBIES SECTION — Lando Norris–Style Horizontal Editorial Gallery
+         ==================================================================== -->
+    <section class="hobbies-horizontal" id="hobbies" aria-labelledby="hobbies-heading">
+      <div class="hb-sticky" id="hbSticky">
+        <h2 class="sr-only" id="hobbies-heading">Hobbies &amp; Passions Beyond the Keyboard</h2>
+
+        <!-- Parallax Flowing Topographic Elevation Contour Lines -->
+        <div class="hb-topo-wrap" aria-hidden="true">
+          <svg class="hb-topo-svg" id="hbTopo" viewBox="0 0 4200 1000" preserveAspectRatio="none">
+            <path
+              d="M-80,140 C260,40 520,380 860,210 C1200,40 1460,-40 1740,260 C2020,560 2310,120 2690,190 C3070,260 3360,520 3740,240 C3960,80 4120,160 4280,110" />
+            <path
+              d="M-60,680 C240,510 510,880 890,710 C1270,540 1510,220 1890,460 C2270,700 2510,910 2910,660 C3310,410 3610,790 4260,580" />
+            <path
+              d="M-40,420 C310,290 610,640 980,460 C1350,280 1640,90 1980,360 C2320,630 2640,420 3020,340 C3400,260 3760,610 4250,390" />
+            <path d="M620,240 C740,140 940,180 960,340 C980,500 790,620 650,510 C510,400 500,340 620,240 Z" />
+            <path d="M675,290 C745,225 870,250 882,350 C894,450 775,525 690,455 C605,385 605,355 675,290 Z" />
+            <path d="M1780,310 C1960,130 2250,190 2270,440 C2290,690 1990,840 1800,690 C1610,540 1600,490 1780,310 Z" />
+            <path d="M1865,390 C1985,270 2165,310 2178,465 C2191,620 2005,715 1885,620 C1765,525 1745,510 1865,390 Z" />
+            <path d="M1940,455 C2000,395 2090,415 2096,490 C2102,565 2010,615 1950,565 C1890,515 1880,515 1940,455 Z" />
+            <path d="M3120,180 C3320,60 3590,150 3610,390 C3630,630 3350,760 3150,620 C2950,480 2920,300 3120,180 Z" />
+            <path d="M3210,265 C3340,185 3500,240 3512,395 C3524,550 3350,635 3225,545 C3100,455 3080,345 3210,265 Z" />
+          </svg>
+        </div>
+
+        <!-- Top-Left Minimal Section Kicker -->
+        <div class="hb-hud-top" aria-hidden="true">
+          <span class="hb-hud-idx">06</span>
+          <span class="hb-hud-rule"></span>
+          <span class="hb-hud-kicker">HOBBIES &amp; PASSIONS &middot; SWIPE / SCROLL</span>
+        </div>
+
+        <!-- Wide Horizontal Editorial Gallery Track (13 Hobbies) -->
+        <div class="hb-track" id="hbTrack">
+
+          <!-- 01. Football -->
+          <figure class="hb-card hb-card--1" data-hobby="Football" data-depth="0.18">
+            <figcaption class="hb-meta">01 &middot; FOOTBALL, MATCHDAY PITCH</figcaption>
+            <div class="hb-frame">
+              <img src="assets/hobbies/football.webp?v=49"
+                alt="Football resting beside the goal net on a sunset-lit grass pitch" loading="lazy" decoding="async"
+                draggable="false" />
+              <div class="hb-caption">
+                <h3>Football</h3>
+                <p>Floodlit turf, fast one-touch passing, and the rush of matchday competition.</p>
+              </div>
+            </div>
+          </figure>
+
+          <!-- 02. Photography (Duotone -> blooms to color on hover) -->
+          <figure class="hb-card hb-card--2 hb-card--duo" data-hobby="Photography" data-depth="-0.16">
+            <figcaption class="hb-meta">02 &middot; PHOTOGRAPHY, GOLDEN HOUR</figcaption>
+            <div class="hb-frame">
+              <img src="assets/hobbies/photography.webp?v=49"
+                alt="Karan Singh silhouetted against a golden-hour sunset reflecting over calm water" loading="lazy"
+                decoding="async" draggable="false" />
+              <div class="hb-caption">
+                <h3>Photography</h3>
+                <p>Chasing natural flares, street geometry, and candid stories through the lens.</p>
+              </div>
+            </div>
+          </figure>
+
+          <!-- Editorial Quote 1 + Volt-Lime Handwritten Signature -->
+          <div class="hb-quote-block hb-quote--1" aria-hidden="true">
+            <p class="hb-quote-text">
+              It doesn&rsquo;t matter <strong>where</strong> curiosity starts, it&rsquo;s <strong>how</strong> deeply
+              you live every craft.
+            </p>
+            <span class="hb-quote-sig">Karan Singh</span>
+          </div>
+
+          <!-- 03. Bike Riding (Hero Print) -->
+          <figure class="hb-card hb-card--3" data-hobby="Bike Riding" data-depth="0.08">
+            <figcaption class="hb-meta">03 &middot; BIKE RIDING, OPEN HIGHWAY</figcaption>
+            <div class="hb-frame">
+              <img src="assets/hobbies/bike-riding.webp?v=49"
+                alt="Karan Singh sitting on his black motorcycle overlooking a calm sunlit lake" loading="lazy"
+                decoding="async" draggable="false" />
+              <div class="hb-caption">
+                <h3>Bike Riding</h3>
+                <p>Throttle open at dusk&mdash;winding tarmac, cool wind, and clear headspace.</p>
+              </div>
+            </div>
+          </figure>
+
+          <!-- 04. Music (Duotone) -->
+          <figure class="hb-card hb-card--4 hb-card--duo" data-hobby="Music" data-depth="-0.22">
+            <figcaption class="hb-meta">04 &middot; MUSIC, LATE NIGHT RHYTHMS</figcaption>
+            <div class="hb-frame">
+              <img src="assets/hobbies/music.webp?v=49"
+                alt="Karan Singh listening through glowing wireless headphones under a moonlit sky" loading="lazy"
+                decoding="async" draggable="false" />
+              <div class="hb-caption">
+                <h3>Music</h3>
+                <p>Warm acoustics, vinyl textures, and playlists that set the rhythm for every build.</p>
+              </div>
+            </div>
+          </figure>
+
+          <!-- 05. Anime -->
+          <figure class="hb-card hb-card--5" data-hobby="Anime" data-depth="0.14">
+            <figcaption class="hb-meta">05 &middot; ANIME, CINEMATIC WORLDS</figcaption>
+            <div class="hb-frame">
+              <img src="assets/hobbies/anime.webp?v=49"
+                alt="Karan Singh standing beside a glowing-eyed anime shadow silhouette edit" loading="lazy"
+                decoding="async" draggable="false" />
+              <div class="hb-caption">
+                <h3>Anime</h3>
+                <p>Visionary world-building, unforgettable scores, and emotional visual storytelling.</p>
+              </div>
+            </div>
+          </figure>
+
+          <!-- 06. Manga (Duotone) -->
+          <figure class="hb-card hb-card--6 hb-card--duo" data-hobby="Manga" data-depth="-0.18">
+            <figcaption class="hb-meta">06 &middot; MANGA, INK &amp; STORYBOARD</figcaption>
+            <div class="hb-frame">
+              <img src="assets/hobbies/manga.webp?v=49"
+                alt="Digital manga library grid on tablet with studio headphones beside it" loading="lazy"
+                decoding="async" draggable="false" />
+              <div class="hb-caption">
+                <h3>Manga</h3>
+                <p>Kinetic black-and-white ink linework and page-turning narrative craft.</p>
+              </div>
+            </div>
+          </figure>
+
+          <!-- 07. Coding -->
+          <figure class="hb-card hb-card--7" data-hobby="Coding" data-depth="0.20">
+            <figcaption class="hb-meta">07 &middot; CODING, MIDNIGHT SYSTEMS</figcaption>
+            <div class="hb-frame">
+              <img src="assets/hobbies/coding.webp?v=49"
+                alt="Karan Singh wearing headphones at his sunlit desk studio workstation" loading="lazy"
+                decoding="async" draggable="false" />
+              <div class="hb-caption">
+                <h3>Coding</h3>
+                <p>Turning blank terminals into interactive 3D worlds, AI tools, and clean systems.</p>
+              </div>
+            </div>
+          </figure>
+
+          <!-- 08. Reading -->
+          <figure class="hb-card hb-card--8" data-hobby="Reading" data-depth="-0.14">
+            <figcaption class="hb-meta">08 &middot; READING, QUIET CHAPTERS</figcaption>
+            <div class="hb-frame">
+              <img src="assets/hobbies/reading.webp?v=49"
+                alt="Reading a book in an armchair beside a sunlit window and tall bookshelf" loading="lazy"
+                decoding="async" draggable="false" />
+              <div class="hb-caption">
+                <h3>Reading</h3>
+                <p>Books on architecture, philosophy, and creative discipline that sharpen perspective.</p>
+              </div>
+            </div>
+          </figure>
+
+          <!-- 09. Teaching (Duotone) -->
+          <figure class="hb-card hb-card--9 hb-card--duo" data-hobby="Teaching" data-depth="0.16">
+            <figcaption class="hb-meta">09 &middot; TEACHING, SPARKING MINDS</figcaption>
+            <div class="hb-frame">
+              <img src="assets/hobbies/teaching.webp?v=49"
+                alt="Karan Singh teaching students in front of a classroom chalkboard" loading="lazy" decoding="async"
+                draggable="false" />
+              <div class="hb-caption">
+                <h3>Teaching</h3>
+                <p>Mentoring young builders in AI &amp; Robotics&mdash;watching tough concepts click.</p>
+              </div>
+            </div>
+          </figure>
+
+          <!-- Editorial Quote 2 -->
+          <div class="hb-quote-block hb-quote--2" aria-hidden="true">
+            <p class="hb-quote-text">
+              Every mile <strong>travelled</strong> &amp; every trail <strong>explored</strong> fuels what I build next.
+            </p>
+          </div>
+
+          <!-- 10. Travelling (Hero Print) -->
+          <figure class="hb-card hb-card--10" data-hobby="Travelling" data-depth="0.08">
+            <figcaption class="hb-meta">10 &middot; TRAVELLING, DISTANT HORIZONS</figcaption>
+            <div class="hb-frame">
+              <img src="assets/hobbies/travelling.webp?v=49"
+                alt="Karan Singh seated on a stone ghat pier looking out across wide river waters" loading="lazy"
+                decoding="async" draggable="false" />
+              <div class="hb-caption">
+                <h3>Travelling</h3>
+                <p>Window seats, mountain passes, and stories gathered far beyond familiar streets.</p>
+              </div>
+            </div>
+          </figure>
+
+          <!-- 11. Cooking (Duotone) -->
+          <figure class="hb-card hb-card--11 hb-card--duo" data-hobby="Cooking" data-depth="-0.20">
+            <figcaption class="hb-meta">11 &middot; COOKING, FLAVOR &amp; FIRE</figcaption>
+            <div class="hb-frame">
+              <img src="assets/hobbies/cooking.webp?v=49"
+                alt="Cast-iron skillet over flame tossing spices and fresh herbs" loading="lazy" decoding="async"
+                draggable="false" />
+              <div class="hb-caption">
+                <h3>Cooking</h3>
+                <p>Experimenting with spices, high heat, and plating comfort dishes from scratch.</p>
+              </div>
+            </div>
+          </figure>
+
+          <!-- 12. Exploring -->
+          <figure class="hb-card hb-card--12" data-hobby="Exploring" data-depth="0.18">
+            <figcaption class="hb-meta">12 &middot; EXPLORING, UNCHARTED TRAILS</figcaption>
+            <div class="hb-frame">
+              <img src="assets/hobbies/exploring.webp?v=49"
+                alt="Karan Singh standing beneath the Andharban Nature Trail wooden forest archway" loading="lazy"
+                decoding="async" draggable="false" />
+              <div class="hb-caption">
+                <h3>Exploring</h3>
+                <p>Wandering off the map&mdash;misty forest trails, hidden corners, and new perspectives.</p>
+              </div>
+            </div>
+          </figure>
+
+          <!-- 13. Swimming (Finale Feature Print) -->
+          <figure class="hb-card hb-card--13" data-hobby="Swimming" data-depth="0.10">
+            <figcaption class="hb-meta">13 &middot; SWIMMING, WEIGHTLESS BLUE</figcaption>
+            <div class="hb-frame">
+              <img src="assets/hobbies/swimming.webp?v=49"
+                alt="Karan Singh swimming in sunlit river water ripples outdoors" loading="lazy" decoding="async"
+                draggable="false" />
+              <div class="hb-caption">
+                <h3>Swimming</h3>
+                <p>Submerged stillness beneath sunlit water caustics&mdash;resetting mind and body.</p>
+              </div>
+            </div>
+          </figure>
+
+        </div>
+
+        <!-- Bottom Lando-Style Framed Counter + Quick-Jump Dots -->
+        <div class="hb-hud-bottom">
+          <div class="hb-counter-box" aria-live="polite">
+            <span class="hb-counter-num"><span id="hbActiveIdx">01</span> / 13</span>
+            <span class="hb-counter-name" id="hbActiveName">Football</span>
+          </div>
+          <div class="hb-ticks" role="tablist" aria-label="Jump to hobby">
+            <button type="button" class="hb-tick is-active" aria-label="Football" title="01 · Football"></button>
+            <button type="button" class="hb-tick" aria-label="Photography" title="02 · Photography"></button>
+            <button type="button" class="hb-tick" aria-label="Bike Riding" title="03 · Bike Riding"></button>
+            <button type="button" class="hb-tick" aria-label="Music" title="04 · Music"></button>
+            <button type="button" class="hb-tick" aria-label="Anime" title="05 · Anime"></button>
+            <button type="button" class="hb-tick" aria-label="Manga" title="06 · Manga"></button>
+            <button type="button" class="hb-tick" aria-label="Coding" title="07 · Coding"></button>
+            <button type="button" class="hb-tick" aria-label="Reading" title="08 · Reading"></button>
+            <button type="button" class="hb-tick" aria-label="Teaching" title="09 · Teaching"></button>
+            <button type="button" class="hb-tick" aria-label="Travelling" title="10 · Travelling"></button>
+            <button type="button" class="hb-tick" aria-label="Cooking" title="11 · Cooking"></button>
+            <button type="button" class="hb-tick" aria-label="Exploring" title="12 · Exploring"></button>
+            <button type="button" class="hb-tick" aria-label="Swimming" title="13 · Swimming"></button>
+          </div>
+        </div>
+
+        <div class="hb-progress-line" aria-hidden="true">
+          <div class="hb-progress-fill" id="hbProgressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07. CONTACT SECTION — Architectural Studio + Cutout Portrait
+         ==================================================================== -->
+    <section class="contact-studio-section" id="contact" aria-labelledby="contact-heading">
+      <div class="cs-bg-grid" aria-hidden="true"></div>
+      <div class="cs-ambient-glow" aria-hidden="true"></div>
+
+      <div class="cs-inner">
+        <header class="cs-header scroll-reveal" style="--s-delay: 0s">
+          <div class="section-header cs-kicker">
+            <span class="section-index">07</span>
+            <span class="section-rule" aria-hidden="true"></span>
+            <span class="section-kicker">CONTACT &amp; COLLABORATION</span>
+          </div>
+          <h2 class="cs-headline" id="contact-heading">
+            Let&rsquo;s build something <em>unforgettable.</em>
+          </h2>
+        </header>
+
+        <div class="cs-grid">
+          <!-- LEFT COLUMN: Background-Removed Portrait Cutout Stage + Direct Meta -->
+          <div class="cs-profile-col scroll-reveal" style="--s-delay: 0.08s">
+            <div class="cs-cutout-stage" id="contactCutoutStage">
+              <div class="cs-cutout-backdrop" aria-hidden="true"></div>
+              <img class="cs-cutout-img" id="contactCutoutImg" src="assets/contact-karan-cutout.webp?v=50"
+                alt="Karan Singh — Software Developer &amp; Teacher" loading="lazy" decoding="async"
+                draggable="false" />
+              <div class="cs-stage-floor" aria-hidden="true"></div>
+              <span class="cs-status-pill"><i></i> AVAILABLE FOR PROJECTS &amp; MENTORSHIP</span>
+              <span class="cs-signature" aria-hidden="true">Karan Singh</span>
+            </div>
+
+            <div class="cs-quick-meta">
+              <div class="cs-meta-card cs-meta-card--email">
+                <span class="cs-meta-label">DIRECT EMAIL</span>
+                <div class="cs-email-row">
+                  <a class="cs-meta-link" href="mailto:Ks405703@gmail.com">Ks405703@gmail.com</a>
+                  <button type="button" class="cs-copy-btn" id="csCopyEmailBtn"
+                    aria-label="Copy email address Ks405703@gmail.com">
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div class="cs-meta-row-split">
+                <div class="cs-meta-card">
+                  <span class="cs-meta-label">BASED IN</span>
+                  <p class="cs-meta-value">Jabalpur, India</p>
+                  <span class="cs-meta-sub" id="csLocalTime">IST &middot; UTC+5:30</span>
+                </div>
+
+                <div class="cs-meta-card cs-meta-card--socials">
+                  <span class="cs-meta-label">QUICK CONNECT</span>
+                  <div class="cs-social-pills">
+                    <a href="https://github.com/karaan-singh" target="_blank" rel="noopener noreferrer"
+                      aria-label="GitHub" title="GitHub">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+                      </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/karan-singh" target="_blank" rel="noopener noreferrer"
+                      aria-label="LinkedIn" title="LinkedIn">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                      </svg>
+                    </a>
+                    <a href="https://www.instagram.com/karaan_867/" target="_blank" rel="noopener noreferrer"
+                      aria-label="Instagram" title="Instagram">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                      </svg>
+                    </a>
+                    <a href="mailto:Ks405703@gmail.com" aria-label="Email" title="Email">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                        <path d="m3 7 9 6 9-6" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Bespoke Glassmorphic Interactive Inquiry Form -->
+          <div class="cs-form-card scroll-reveal" style="--s-delay: 0.18s">
+            <div class="cs-form-head">
+              <p class="cs-form-eyebrow">START A CONVERSATION</p>
+              <p class="cs-form-lead">
+                Tell me what you&rsquo;re envisioning&mdash;software architecture, 3D web craft, AI workflows, or
+                classes &amp; mentorship.
+              </p>
+            </div>
+
+            <form class="cs-form" id="contactForm">
+              <div class="cs-topic-wrap">
+                <span class="cs-field-label">INQUIRY TOPIC</span>
+                <div class="cs-topics" role="group" aria-label="Select project topic">
+                  <button type="button" class="cs-topic-btn is-selected" data-topic="Web &amp; 3D Build"
+                    aria-pressed="true">Web &amp; 3D Build</button>
+                  <button type="button" class="cs-topic-btn" data-topic="AI &amp; Automation" aria-pressed="false">AI
+                    &amp; Automation</button>
+                  <button type="button" class="cs-topic-btn" data-topic="Freelance Project"
+                    aria-pressed="false">Freelance Project</button>
+                  <button type="button" class="cs-topic-btn" data-topic="Mentorship / Teaching"
+                    aria-pressed="false">Mentorship / Teaching</button>
+                  <button type="button" class="cs-topic-btn" data-topic="Just Saying Hi" aria-pressed="false">Just
+                    Saying Hi</button>
+                </div>
+                <input type="hidden" id="contactTopic" name="topic" value="Web &amp; 3D Build" />
+              </div>
+
+              <div class="cs-field-row">
+                <div class="cs-field">
+                  <label class="cs-field-label" for="contactName">YOUR NAME</label>
+                  <div class="cs-input-wrap">
+                    <input type="text" id="contactName" name="name" placeholder="Karan Singh" required />
+                    <span class="cs-field-line" aria-hidden="true"></span>
+                  </div>
+                </div>
+
+                <div class="cs-field">
+                  <label class="cs-field-label" for="contactEmail">EMAIL ADDRESS</label>
+                  <div class="cs-input-wrap">
+                    <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required />
+                    <span class="cs-field-line" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cs-field">
+                <label class="cs-field-label" for="contactSubject">SUBJECT / IDEA <span
+                    class="cs-optional">(OPTIONAL)</span></label>
+                <div class="cs-input-wrap">
+                  <input type="text" id="contactSubject" name="subject"
+                    placeholder="e.g. Interactive 3D portfolio or AI assistant" />
+                  <span class="cs-field-line" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <div class="cs-field">
+                <div class="cs-label-row">
+                  <label class="cs-field-label" for="contactMessage">YOUR MESSAGE</label>
+                  <span class="cs-char-count" id="csCharCount">0 / 600</span>
+                </div>
+                <div class="cs-input-wrap">
+                  <textarea id="contactMessage" name="message" rows="4" maxlength="600"
+                    placeholder="Share your goals, timeline, or question..." required></textarea>
+                  <span class="cs-field-line" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <div class="cs-form-footer">
+                <button type="submit" class="cs-submit-btn">
+                  <span class="cs-submit-label">Send Message</span>
+                  <span class="cs-submit-arrow" aria-hidden="true">&#8599;</span>
+                </button>
+                <span class="cs-reply-note">Typically replies within 24 hours</span>
+              </div>
+
+              <p class="form-status cs-live-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <!-- Interactive Confirmation Overlay on Submit -->
+            <div class="cs-success-panel" id="csSuccessPanel" aria-hidden="true">
+              <div class="cs-success-crest" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <span class="cs-success-topic" id="csSuccessTopic">WEB &amp; 3D BUILD</span>
+              <h3 class="cs-success-title" id="csSuccessTitle">Message Ready, Friend!</h3>
+              <p class="cs-success-copy">
+                Your note is formatted and ready to send directly to <strong>Ks405703@gmail.com</strong>.
+              </p>
+              <div class="cs-success-actions">
+                <a class="cs-submit-btn cs-mailto-btn" id="csMailtoLaunch" href="mailto:Ks405703@gmail.com">
+                  <span class="cs-submit-label">Open in Email App</span>
+                  <span class="cs-submit-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+                <button type="button" class="cs-reset-btn" id="csResetFormBtn">
+                  Write Another Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="ks-logo-badge ks-logo-badge--footer" aria-hidden="true">
+          <img src="assets/ks-logo-mark.webp?v=37" alt="" width="72" height="72" loading="lazy" decoding="async" />
+        </span>
+        <span>KARAN SINGH</span>
+      </div>
+      <p class="footer-copy">&copy; 2026 Karan Singh &middot; Software Developer &amp; Teacher</p>
+      <a href="#home" class="footer-top-link">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    window.__expPhoneQueue = [0, 0, false, 0];
+    window.updateExpPhone3D = function (u, j, a, s) {
+      window.__expPhoneQueue = [u, j, a, s];
+    };
+  </script>
+  <script type="module" src="exp-phone-3d.js?v=52"></script>
+  <script type="module" src="tech-gallery.js?v=52"></script>
+  <script src="sylva-living-world.js?v=52"></script>
+  <script src="social-journey.js?v=52"></script>
+  <script src="hobbies-gallery.js?v=52"></script>
+  <script src="liquid-distortion.js?v=52"></script>
+  <script src="script.js?v=52"></script>
+</body>
+
+</html>
