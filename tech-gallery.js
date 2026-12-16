@@ -486,7 +486,7 @@ function paintTechCard(canvas, tech, globalIdx, totalCount) {
     );
   } else {
     ctx.fillStyle = tech.accent;
-    ctx.font = "700 76px Georgia, serif";
+    ctx.font = '700 76px "Cormorant Garamond", Georgia, serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(tech.name.slice(0, 2).toUpperCase(), tileX + tileSize / 2, tileY + tileSize / 2);
@@ -501,7 +501,7 @@ function paintTechCard(canvas, tech, globalIdx, totalCount) {
   ctx.fillStyle = `${tech.accent}18`;
   ctx.strokeStyle = `${tech.accent}55`;
   ctx.lineWidth = 1.8;
-  ctx.font = "700 18px Montserrat, sans-serif";
+  ctx.font = '700 21px "Cormorant Garamond", Georgia, serif';
   const catLabel = tech.cat.toUpperCase();
   const pillW = ctx.measureText(catLabel).width + 38;
   ctx.beginPath();
@@ -515,20 +515,20 @@ function paintTechCard(canvas, tech, globalIdx, totalCount) {
 
   const idxStr = `${String(globalIdx + 1).padStart(2, "0")} / ${String(totalCount).padStart(2, "0")}`;
   ctx.fillStyle = "rgba(24, 22, 19, 0.48)";
-  ctx.font = "600 20px Georgia, serif";
+  ctx.font = '600 22px "Cormorant Garamond", Georgia, serif';
   ctx.textAlign = "right";
   ctx.fillText(idxStr, W - 56, padY + 67);
   ctx.textAlign = "left";
 
   // Technology Title (auto-scales slightly for long names like "OpenAPI Specification")
-  const titleSize = tech.name.length > 16 ? 56 : 70;
+  const titleSize = tech.name.length > 16 ? 58 : 72;
   ctx.fillStyle = "#141210";
-  ctx.font = `600 ${titleSize}px Georgia, serif`;
+  ctx.font = `600 ${titleSize}px "Cormorant Garamond", Georgia, serif`;
   ctx.fillText(tech.name, tx, padY + 154);
 
   // Crisp 2-line Description
   ctx.fillStyle = "#3e3a34";
-  ctx.font = "500 27px Montserrat, sans-serif";
+  ctx.font = '500 31px "Cormorant Garamond", Georgia, serif';
   const words = tech.desc.split(" ");
   let line = "";
   let ly = padY + 214;
@@ -1182,4 +1182,10 @@ export function mountThreeUIGallery({
   Promise.all(TECH_STACK.map((t) => loadLogo(t.slug))).then(() => {
     controller?.refreshCards();
   });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      controller?.refreshCards();
+    });
+  }
 })();

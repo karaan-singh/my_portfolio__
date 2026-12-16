@@ -19,6 +19,7 @@
   --nav-height: 56px;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
 }
 
 *,
@@ -46,7 +47,7 @@ body {
   overscroll-behavior-y: none;
   background-color: var(--bg-base);
   color: var(--ink-primary);
-  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -195,7 +196,7 @@ body {
 }
 
 .brand-name {
-  font-family: "Cinzel", "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.55cqw;
   font-weight: 500;
   letter-spacing: 0.22em;
@@ -409,7 +410,7 @@ body {
 .letter {
   position: absolute;
   display: block;
-  font-family: "Bodoni Moda", "Playfair Display", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 700;
   line-height: 0.78;
 }
@@ -460,7 +461,7 @@ body {
   padding: 0 2.5%;
   text-align: center;
   color: var(--ink-ivory);
-  font-family: "Cinzel", "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
 }
 
 .reality-top {
@@ -516,7 +517,7 @@ body {
 }
 
 .estd-year {
-  font-family: "Cormorant Garamond", "Cinzel", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 2.05cqw;
   font-weight: 500;
   line-height: 1.1;
@@ -747,7 +748,7 @@ body {
   background: rgba(235, 224, 208, 0.72);
   backdrop-filter: blur(8px);
   color: var(--ink-secondary);
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -905,7 +906,7 @@ body {
 }
 
 .nav-brand-text {
-  font-family: "Cinzel", "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.92rem;
   font-weight: 500;
   letter-spacing: 0.24em;
@@ -1021,7 +1022,7 @@ body.nav-ready .nav-link {
 }
 
 .section-index {
-  font-family: "Cinzel", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -1042,7 +1043,7 @@ body.nav-ready .nav-link {
 }
 
 .section-title {
-  font-family: "Cormorant Garamond", "Cinzel", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2rem, 3.8vw, 3.25rem);
   font-weight: 500;
   line-height: 1.12;
@@ -1099,7 +1100,7 @@ body.nav-ready .nav-link {
 }
 
 .editorial-card h3 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.48rem;
   font-weight: 600;
   color: var(--ink-primary);
@@ -1133,7 +1134,7 @@ body.nav-ready .nav-link {
 }
 
 .timeline-year {
-  font-family: "Cinzel", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.96rem;
   letter-spacing: 0.14em;
   color: var(--ink-primary);
@@ -1147,7 +1148,7 @@ body.nav-ready .nav-link {
 }
 
 .timeline-body h3 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.65rem;
   font-weight: 600;
   color: var(--ink-primary);
@@ -1238,7 +1239,7 @@ body.nav-ready .nav-link {
 }
 
 .social-handle {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.55rem;
   font-weight: 600;
   color: var(--ink-primary);
@@ -1273,7 +1274,7 @@ body.nav-ready .nav-link {
 
 .hobby-num {
   display: inline-block;
-  font-family: "Cinzel", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.82rem;
   letter-spacing: 0.16em;
   color: var(--ink-muted);
@@ -1281,7 +1282,7 @@ body.nav-ready .nav-link {
 }
 
 .hobby-card h3 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.48rem;
   font-weight: 600;
   color: var(--ink-primary);
@@ -1320,7 +1321,7 @@ body.nav-ready .nav-link {
 }
 
 .detail-value {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.32rem;
   font-weight: 500;
   color: var(--ink-primary);
@@ -1353,7 +1354,7 @@ body.nav-ready .nav-link {
   background: rgba(250, 245, 237, 0.65);
   border: 1px solid rgba(34, 29, 24, 0.2);
   color: var(--ink-primary);
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.88rem;
   outline: none;
   transition: border-color 0.25s ease, background-color 0.25s ease;
@@ -1380,7 +1381,7 @@ body.nav-ready .nav-link {
   background: var(--ink-primary);
   color: var(--ink-ivory);
   border: 1px solid var(--ink-primary);
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -1421,7 +1422,7 @@ body.nav-ready .nav-link {
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  font-family: "Cinzel", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.86rem;
   letter-spacing: 0.22em;
 }
@@ -1767,7 +1768,7 @@ body.nav-ready .nav-link {
 }
 
 .window-step-count {
-  font-family: "Cinzel", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.56rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -1844,7 +1845,7 @@ body.nav-ready .nav-link {
 }
 
 .glass-card h3 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(0.72rem, 0.9vw, 0.88rem);
   font-weight: 600;
   line-height: 1.08;
@@ -1891,7 +1892,7 @@ body.nav-ready .nav-link {
 }
 
 .story-index {
-  font-family: "Cinzel", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.88rem;
   letter-spacing: 0.16em;
   color: rgba(248, 240, 228, 0.92);
@@ -1911,7 +1912,7 @@ body.nav-ready .nav-link {
 }
 
 .story-title {
-  font-family: "Cormorant Garamond", "Cinzel", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2rem, 3.2vw, 2.95rem);
   font-weight: 500;
   line-height: 1.08;
@@ -1958,7 +1959,7 @@ body.nav-ready .nav-link {
 }
 
 .story-chapter h3 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.6rem, 2.35vw, 2.15rem);
   font-weight: 600;
   line-height: 1.12;
@@ -2018,7 +2019,7 @@ body.nav-ready .nav-link {
 
 .chapter-motto {
   margin-top: 12px;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.12rem, 1.45vw, 1.32rem) !important;
   font-style: italic;
   font-weight: 600;
@@ -2222,7 +2223,7 @@ body.nav-ready .nav-link {
 }
 
 .edu-index {
-  font-family: "Cinzel", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -2244,7 +2245,7 @@ body.nav-ready .nav-link {
 }
 
 .edu-title {
-  font-family: "Cormorant Garamond", "Cinzel", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2.1rem, 3.5vw, 3.2rem);
   font-weight: 500;
   line-height: 1.04;
@@ -2254,7 +2255,7 @@ body.nav-ready .nav-link {
 }
 
 .edu-quote {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.08rem;
   font-style: italic;
   color: rgba(255, 242, 218, 0.92);
@@ -2450,7 +2451,7 @@ body.nav-ready .nav-link {
 }
 
 .plaque-title {
-  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.36rem, 1.82vw, 1.74rem);
   font-weight: 600;
   letter-spacing: 0.09em;
@@ -2481,7 +2482,7 @@ body.nav-ready .nav-link {
 }
 
 .plaque-school {
-  font-family: "Cinzel", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(0.72rem, 0.86vw, 0.84rem);
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -2507,7 +2508,7 @@ body.nav-ready .nav-link {
 }
 
 .plaque-desc {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(0.78rem, 0.88vw, 0.86rem);
   font-weight: 400;
   line-height: 1.6;
@@ -2880,7 +2881,7 @@ body.nav-ready .nav-link {
 }
 
 .exp-hero-title {
-  font-family: "Cormorant Garamond", "Cinzel", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.9rem, 3.2vw, 2.95rem);
   font-weight: 500;
   line-height: 1.05;
@@ -2948,7 +2949,7 @@ body.nav-ready .nav-link {
   border: none;
   background: transparent;
   color: rgba(255, 250, 242, 0.78);
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -2959,7 +2960,7 @@ body.nav-ready .nav-link {
 }
 
 .exp-hud-pill span {
-  font-family: "Cinzel", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   opacity: 0.8;
 }
 
@@ -3097,7 +3098,7 @@ img {
 }
 
 .exp-job-time {
-  font-family: "Cinzel", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -3108,7 +3109,7 @@ img {
 }
 
 .exp-job-card h3 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.32rem, 1.75vw, 1.62rem);
   font-weight: 600;
   line-height: 1.12;
@@ -3579,7 +3580,7 @@ img {
 }
 
 .ss-handle {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.42rem;
   font-weight: 600;
   line-height: 1.15;
@@ -3683,7 +3684,7 @@ img {
   gap: 9px;
   background: linear-gradient(160deg, #fdfcfb 0%, #f2ede6 100%);
   color: #202124;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
 }
 
 .ss-mail-bar {
@@ -3836,7 +3837,7 @@ img {
 
 .sf-heading-sans {
   display: block;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2.35rem, 4.7vw, 4.35rem);
   font-weight: 800;
   line-height: 0.94;
@@ -3846,7 +3847,7 @@ img {
 
 .sf-heading-serif {
   display: block;
-  font-family: "Cormorant Garamond", "Bodoni Moda", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2.7rem, 5.4vw, 5.05rem);
   font-weight: 400;
   line-height: 0.92;
@@ -3857,7 +3858,7 @@ img {
 
 .sf-subhint {
   margin: 14px 0 0;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -4087,7 +4088,7 @@ img {
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid color-mix(in srgb, var(--brand) 65%, rgba(255, 255, 255, 0.3));
   color: #ffffff;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.52rem;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -4129,7 +4130,7 @@ img {
 }
 
 .sf-back-platform {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -4148,7 +4149,7 @@ img {
 
 .sf-back-note {
   margin: 2px 0 4px;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.64rem;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.74);
@@ -4166,7 +4167,7 @@ img {
   border-radius: 999px;
   background: var(--brand);
   color: #ffffff;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -4305,7 +4306,7 @@ img {
 }
 
 .hb-hud-idx {
-  font-family: "Cinzel", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -4319,7 +4320,7 @@ img {
 }
 
 .hb-hud-kicker {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.24em;
@@ -4383,7 +4384,7 @@ img {
 
 /* Razor-sharp micro-kicker pinned right above top-left corner of each photo (exact Lando style) */
 .hb-meta {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.11em;
@@ -4470,7 +4471,7 @@ img {
 
 .hb-caption p {
   margin: 0;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.66rem;
   line-height: 1.44;
   color: rgba(244, 245, 239, 0.84);
@@ -4678,7 +4679,7 @@ img {
   display: inline-flex;
   align-items: stretch;
   border: 1px solid var(--hb-border);
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
 }
 
 .hb-counter-num {
@@ -4987,7 +4988,7 @@ img {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(232, 207, 151, 0.28);
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -5041,7 +5042,7 @@ img {
 .cs-meta-label {
   display: block;
   margin-bottom: 5px;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -5076,7 +5077,7 @@ img {
   border: 1px solid rgba(232, 207, 151, 0.34);
   background: rgba(232, 207, 151, 0.1);
   color: var(--cs-gold);
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -5110,7 +5111,7 @@ img {
 .cs-meta-sub {
   display: inline-block;
   margin-top: 3px;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.64rem;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -5180,7 +5181,7 @@ img {
 
 .cs-form-eyebrow {
   margin: 0 0 6px;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.24em;
@@ -5189,7 +5190,7 @@ img {
 
 .cs-form-lead {
   margin: 0;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.84rem;
   line-height: 1.62;
   color: var(--cs-muted);
@@ -5219,7 +5220,7 @@ img {
   border: 1px solid rgba(232, 207, 151, 0.22);
   background: rgba(255, 255, 255, 0.03);
   color: rgba(246, 241, 231, 0.84);
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -5258,7 +5259,7 @@ img {
 }
 
 .cs-field-label {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -5272,7 +5273,7 @@ img {
 }
 
 .cs-char-count {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -5292,7 +5293,7 @@ img {
   background: rgba(12, 13, 11, 0.64);
   border: 1px solid rgba(232, 207, 151, 0.16);
   color: #ffffff;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.86rem;
   line-height: 1.55;
   outline: none;
@@ -5352,7 +5353,7 @@ img {
   background: linear-gradient(135deg, #edd8a5 0%, #d4af68 100%);
   color: #141411;
   text-decoration: none;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -5393,7 +5394,7 @@ img {
 }
 
 .cs-reply-note {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.68rem;
   letter-spacing: 0.06em;
   color: rgba(246, 241, 231, 0.56);
@@ -5454,7 +5455,7 @@ img {
   border-radius: 999px;
   background: rgba(232, 207, 151, 0.14);
   border: 1px solid rgba(232, 207, 151, 0.32);
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -5473,7 +5474,7 @@ img {
 .cs-success-copy {
   margin: 0 0 24px;
   max-width: 34ch;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.84rem;
   line-height: 1.62;
   color: var(--cs-muted);
@@ -5496,7 +5497,7 @@ img {
   border: 1px solid rgba(246, 241, 231, 0.24);
   background: transparent;
   color: var(--cs-ink);
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -5581,4 +5582,133 @@ img {
   .cs-success-panel {
     transition: none !important;
   }
+}
+
+
+/* ==========================================================================
+   GLOBAL EDITORIAL TYPOGRAPHY TUNING — CORMORANT GARAMOND ACROSS SITE
+   Calibrates optical sizing & x-height balance for crisp UI readability
+   ========================================================================== */
+
+body,
+input,
+textarea,
+button,
+select {
+  font-family: var(--font-editorial);
+  font-optical-sizing: auto;
+}
+
+.nav-brand-text {
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.nav-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.brand-name {
+  font-weight: 600;
+}
+
+.brand-sub,
+.top-pillars,
+.copy-block,
+.estd-label,
+.barcode-caption,
+.motto-text,
+.reality-top {
+  font-weight: 600;
+}
+
+.story-kicker,
+.section-kicker,
+.edu-kicker,
+.sf-subhint,
+.hb-meta,
+.hb-hud-kicker,
+.hb-counter-name,
+.cs-field-label,
+.cs-meta-label,
+.cs-form-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.story-chapter p,
+.chapter-list li,
+.plaque-desc,
+.sf-back-note,
+.hb-caption p,
+.cs-form-lead,
+.cs-success-copy,
+.section-body-text {
+  font-size: 1.04rem;
+  font-weight: 500;
+  line-height: 1.56;
+}
+
+.cs-input-wrap input,
+.cs-input-wrap textarea,
+.form-field input,
+.form-field textarea {
+  font-size: 1.06rem;
+  font-weight: 500;
+}
+
+.cs-topic-btn,
+.cs-copy-btn,
+.cs-reset-btn,
+.exp-hud-pill,
+.story-tags span,
+.plaque-qual,
+.sf-back-cta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.cs-status-pill,
+.sf-back-badge,
+.sf-back-platform,
+.chapter-pill,
+.plaque-eyebrow,
+.window-kicker,
+.glass-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.cs-submit-btn,
+.editorial-btn {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.sf-heading-sans {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.sf-heading-serif {
+  font-style: italic;
+}
+
+.footer-brand {
+  font-size: 1.04rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.footer-copy,
+.footer-top-link {
+  font-size: 0.88rem;
+  font-weight: 500;
 }

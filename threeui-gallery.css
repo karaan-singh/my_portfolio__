@@ -186,7 +186,7 @@
 
 .tech-minimal-title {
   margin: 0;
-  font-family: "Cormorant Garamond", "Cinzel", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2rem, 3.1vw, 2.85rem);
   font-weight: 600;
   line-height: 1.04;
@@ -214,7 +214,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #2c2925;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.11em;
@@ -351,7 +351,7 @@
 }
 
 .tech-spotlight-idx {
-  font-family: "Cinzel", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.66rem;
   font-weight: 600;
   color: #6f695f;
@@ -533,7 +533,7 @@
   border-radius: 999px;
   background: #161411;
   color: #faf7f0;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -624,4 +624,42 @@
   .tech-orbit-hub__hint {
     display: none;
   }
+}
+
+/* Global Cormorant Garamond Optical Sizing in Tech Stack */
+.tech-stack-section,
+.tech-filter-btn,
+.tech-spotlight-card,
+.tech-orbit-hub {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.tech-filter-btn {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+}
+
+.tech-spotlight-cat {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.tech-spotlight-desc {
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.48;
+}
+
+.tech-orbit-hub__name {
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.tech-orbit-hub__hint {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
 }
