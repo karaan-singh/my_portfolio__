@@ -365,6 +365,10 @@
   let py = 0;
   let tap = false;
   let pending = false;
+  let lastScrollTs = 0;
+  window.addEventListener("scroll", () => {
+    lastScrollTs = performance.now();
+  }, { passive: true });
   const dispatch = () => {
     pending = false;
     const t = tap;
@@ -372,6 +376,7 @@
     for (const inst of instances) inst.pointer(px, py, t);
   };
   const queue = (e, isTap) => {
+    if (!isTap && performance.now() - lastScrollTs < 120) return;
     px = e.clientX;
     py = e.clientY;
     if (isTap) tap = true;

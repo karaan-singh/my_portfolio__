@@ -34,26 +34,26 @@
       lerp(rgbaA[2], rgbaB[2], t)
     )}, ${lerp(rgbaA[3], rgbaB[3], t).toFixed(3)})`;
 
-  // Palette Stops:
-  // Stop 0 (p: 0..0.32): Deep Moss-Olive Charcoal (Lando Screenshot 1)
+  // Unified Palette Stops:
+  // Stop 0 (p: 0..0.30): Warm Espresso Umber (#1f1914) -> Champagne Gold
   const DARK = {
-    bg: [55, 59, 50],          // #373b32
-    ink: [226, 229, 216],      // #e2e5d8
-    muted: [182, 188, 170],    // #b6bcaa
-    contour: [224, 230, 212, 0.135],
-    duoTint: [74, 80, 66],     // #4a5042
-    border: [226, 229, 216, 0.24],
-    sig: [204, 248, 57],       // #ccf839 volt-lime
+    bg: [31, 25, 20],          // #1f1914
+    ink: [245, 237, 224],      // #f5ede0
+    muted: [196, 184, 166],    // #c4b8a6
+    contour: [230, 200, 138, 0.14],
+    duoTint: [66, 54, 43],     // #42362b
+    border: [230, 200, 138, 0.26],
+    sig: [230, 200, 138],      // #e6c88a champagne gold
   };
-  // Stop 1 (p: 0.54..1.0): Warm Sage-Alabaster Stone (Lando Screenshot 2)
+  // Stop 1 (p: 0.52..1.0): Warm Sunlit Parchment Sand (#e4d8c6) -> Antique Bronze
   const LIGHT = {
-    bg: [209, 210, 201],       // #d1d2c9
-    ink: [26, 30, 22],         // #1a1e16
-    muted: [70, 76, 62],       // #464c3e
-    contour: [34, 39, 28, 0.165],
-    duoTint: [164, 168, 156],  // #a4a89c
-    border: [28, 32, 24, 0.24],
-    sig: [62, 82, 24],
+    bg: [228, 216, 198],       // #e4d8c6
+    ink: [26, 24, 22],         // #1a1816
+    muted: [90, 80, 68],       // #5a5044
+    contour: [42, 34, 26, 0.145],
+    duoTint: [176, 162, 144],  // #b0a290
+    border: [42, 34, 26, 0.24],
+    sig: [142, 104, 46],       // #8e682e antique bronze
   };
 
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -139,7 +139,7 @@
     lastTime = now;
     computeTargetP();
 
-    const k = reduced ? 1 : 1 - Math.exp(-11.5 * dt);
+    const k = reduced ? 1 : 1 - Math.exp(-14 * dt);
     currentP += (targetP - currentP) * k;
     const settled = Math.abs(targetP - currentP) < 0.0002;
     if (settled) currentP = targetP;
@@ -331,7 +331,7 @@
     if (touchHorizontalMode && Math.abs(touchVelX) > 0.12) {
       const momentumY = -touchVelX * 210 * getScrollRatio();
       if (typeof window.portfolioScrollBy === "function") {
-        window.portfolioScrollBy(momentumY);
+        window.portfolioScrollBy(momentumY, { smooth: true });
       } else {
         window.scrollBy({ top: momentumY, behavior: "smooth" });
       }

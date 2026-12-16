@@ -61,9 +61,6 @@
 
   if (stageActive) {
     ensureMounted();
-  } else {
-    window.addEventListener("scroll", ensureMounted, { once: true, passive: true });
-    setTimeout(ensureMounted, 1400);
   }
 
   // Public hook called by script.js sticky scroll timeline (0.41 <= p <= 0.80)

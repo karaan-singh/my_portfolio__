@@ -428,27 +428,27 @@ function paintTechCard(canvas, tech, globalIdx, totalCount) {
   const ch = H - padY * 2;
 
   ctx.save();
-  ctx.fillStyle = "#fbfaf7";
-  ctx.strokeStyle = "rgba(22, 20, 17, 0.16)";
+  ctx.fillStyle = "#f8f3ea";
+  ctx.strokeStyle = "rgba(26, 24, 22, 0.16)";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.roundRect(padX, padY, cw, ch, 30);
   ctx.fill();
   ctx.stroke();
 
-  // Clip interior for subtle ambient accent wash & bottom rule
+  // Clip interior for subtle ambient accent wash & top/bottom trim
   ctx.beginPath();
   ctx.roundRect(padX + 2, padY + 2, cw - 4, ch - 4, 28);
   ctx.clip();
 
   const glow = ctx.createRadialGradient(padX + 180, H / 2, 20, padX + 180, H / 2, 420);
   glow.addColorStop(0, `${tech.accent}1f`);
-  glow.addColorStop(1, "rgba(251, 250, 247, 0)");
+  glow.addColorStop(1, "rgba(248, 243, 234, 0)");
   ctx.fillStyle = glow;
   ctx.fillRect(padX, padY, cw, ch);
 
   // Top-right faint architectural grid ticks
-  ctx.strokeStyle = "rgba(22, 20, 17, 0.045)";
+  ctx.strokeStyle = "rgba(26, 24, 22, 0.048)";
   ctx.lineWidth = 1.2;
   for (let gx = W - 360; gx < W - 20; gx += 44) {
     ctx.beginPath();
@@ -457,17 +457,19 @@ function paintTechCard(canvas, tech, globalIdx, totalCount) {
     ctx.stroke();
   }
 
-  // Bottom brand accent bar
+  // Subtle champagne-bronze top trim + brand accent bar at bottom
+  ctx.fillStyle = "rgba(154, 116, 54, 0.22)";
+  ctx.fillRect(padX, padY, cw, 3);
   ctx.fillStyle = tech.accent;
   ctx.fillRect(padX, padY + ch - 8, cw, 8);
 
-  // Left Rounded Logo Tile (256 x 256)
+  // Left Rounded Logo Tile (252 x 252)
   const tileSize = 252;
   const tileX = padX + 44;
   const tileY = (H - tileSize) / 2;
 
-  ctx.fillStyle = "#f2efe8";
-  ctx.strokeStyle = "rgba(22, 20, 17, 0.10)";
+  ctx.fillStyle = "#efe7da";
+  ctx.strokeStyle = "rgba(26, 24, 22, 0.10)";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.roundRect(tileX, tileY, tileSize, tileSize, 32);
@@ -522,12 +524,12 @@ function paintTechCard(canvas, tech, globalIdx, totalCount) {
 
   // Technology Title (auto-scales slightly for long names like "OpenAPI Specification")
   const titleSize = tech.name.length > 16 ? 58 : 72;
-  ctx.fillStyle = "#141210";
+  ctx.fillStyle = "#1a1816";
   ctx.font = `600 ${titleSize}px "Cormorant Garamond", Georgia, serif`;
   ctx.fillText(tech.name, tx, padY + 154);
 
   // Crisp 2-line Description
-  ctx.fillStyle = "#3e3a34";
+  ctx.fillStyle = "#4a4238";
   ctx.font = '500 31px "Cormorant Garamond", Georgia, serif';
   const words = tech.desc.split(" ");
   let line = "";

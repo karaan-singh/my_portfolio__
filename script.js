@@ -28,185 +28,81 @@
     replayBtn.addEventListener("click", triggerEntrance);
   }
 
-  // 2. Portfolio-wide Inertial Smooth Scrolling (Wheel + Programmatic Anchor Glide, 0% Idle CPU)
+  // 2. Native-First Compositor Scrolling + Silky Programmatic Glide (Zero Wheel Hijacking)
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const maxScrollY = () =>
     Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
-  let currentScrollY = window.scrollY || 0;
-  let targetScrollY = currentScrollY;
-  let lastWrittenY = currentScrollY;
-  let lastWheelTs = 0;
-  let smoothLambda = 9.2;
-  let scrollRaf = 0;
-  let scrollLastTime = 0;
-  let isWritingScroll = false;
+  let glideRaf = 0;
 
-  const stopScrollLoop = () => {
-    if (scrollRaf) {
-      cancelAnimationFrame(scrollRaf);
-      scrollRaf = 0;
+  const stopGlide = () => {
+    if (glideRaf) {
+      cancelAnimationFrame(glideRaf);
+      glideRaf = 0;
     }
-    scrollLastTime = 0;
-  };
-
-  const stepSmoothScroll = (now) => {
-    const dt = scrollLastTime ? Math.min(0.05, (now - scrollLastTime) / 1000) : 0.016;
-    scrollLastTime = now;
-
-    const maxY = maxScrollY();
-    if (targetScrollY > maxY) targetScrollY = maxY;
-
-    const diff = targetScrollY - currentScrollY;
-    if (Math.abs(diff) < 0.4) {
-      currentScrollY = targetScrollY;
-      lastWrittenY = Math.round(currentScrollY);
-      isWritingScroll = true;
-      window.scrollTo(0, lastWrittenY);
-      isWritingScroll = false;
-      stopScrollLoop();
-      return;
-    }
-
-    const alpha = 1 - Math.exp(-smoothLambda * dt);
-    currentScrollY += diff * alpha;
-    lastWrittenY = currentScrollY;
-    isWritingScroll = true;
-    window.scrollTo(0, currentScrollY);
-    isWritingScroll = false;
-    scrollRaf = requestAnimationFrame(stepSmoothScroll);
-  };
-
-  const startScrollLoop = () => {
-    if (!scrollRaf) {
-      scrollLastTime = 0;
-      scrollRaf = requestAnimationFrame(stepSmoothScroll);
-    }
-  };
-
-  const canInnerElementScroll = (startEl, deltaY) => {
-    let el = startEl instanceof Element ? startEl : null;
-    while (el && el !== document.body && el !== document.documentElement) {
-      if (el.tagName === "TEXTAREA" || el.tagName === "SELECT") {
-        const canUp = deltaY < 0 && el.scrollTop > 0;
-        const canDown = deltaY > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1;
-        if (canUp || canDown) return true;
-      } else {
-        const style = window.getComputedStyle(el);
-        const oy = style.overflowY;
-        if ((oy === "auto" || oy === "scroll") && el.scrollHeight > el.clientHeight + 2) {
-          const canUp = deltaY < 0 && el.scrollTop > 0;
-          const canDown = deltaY > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1;
-          if (canUp || canDown) return true;
-        }
-      }
-      el = el.parentElement;
-    }
-    return false;
   };
 
   window.portfolioScrollTo = (y, opts = {}) => {
     const dest = Math.max(0, Math.min(maxScrollY(), Number(y) || 0));
+    stopGlide();
     if (prefersReduced || opts.immediate) {
-      stopScrollLoop();
-      currentScrollY = dest;
-      targetScrollY = dest;
-      isWritingScroll = true;
       window.scrollTo(0, dest);
-      isWritingScroll = false;
       return;
     }
-    if (!scrollRaf) {
-      currentScrollY = window.scrollY || 0;
+    const startY = window.scrollY || 0;
+    const delta = dest - startY;
+    if (Math.abs(delta) < 1) {
+      window.scrollTo(0, dest);
+      return;
     }
-    smoothLambda = 9.2;
-    targetScrollY = dest;
-    startScrollLoop();
+    const duration = Math.max(420, Math.min(820, Math.abs(delta) * 0.45));
+    let startTime = 0;
+    const step = (now) => {
+      if (!startTime) startTime = now;
+      const t = Math.min(1, (now - startTime) / duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      window.scrollTo(0, startY + delta * ease);
+      if (t < 1) {
+        glideRaf = requestAnimationFrame(step);
+      } else {
+        glideRaf = 0;
+      }
+    };
+    glideRaf = requestAnimationFrame(step);
   };
 
   window.portfolioScrollBy = (dy, opts = {}) => {
-    const base = scrollRaf ? targetScrollY : window.scrollY || 0;
-    window.portfolioScrollTo(base + (Number(dy) || 0), opts);
+    const delta = Number(dy) || 0;
+    if (opts.smooth) {
+      window.portfolioScrollTo((window.scrollY || 0) + delta);
+      return;
+    }
+    stopGlide();
+    window.scrollBy(0, delta);
   };
 
-  if (!prefersReduced) {
-    document.documentElement.classList.add("has-smooth-scroll");
-
-    window.addEventListener(
-      "wheel",
-      (e) => {
-        if (e.defaultPrevented || e.ctrlKey || e.metaKey) return;
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaY) < 2) return;
-        if (canInnerElementScroll(e.target, e.deltaY)) return;
-
-        let dy = e.deltaY;
-        const isTrackpad = e.deltaMode === 0 && Math.abs(dy) < 42;
-        smoothLambda = isTrackpad ? 15.5 : 9.2;
-        if (e.deltaMode === 1) dy *= 38;
-        else if (e.deltaMode === 2) dy *= window.innerHeight * 0.85;
-        dy = Math.max(-420, Math.min(420, dy));
-
-        if (!scrollRaf) {
-          currentScrollY = window.scrollY || 0;
-          targetScrollY = currentScrollY;
-        }
-        lastWheelTs = performance.now();
-        targetScrollY = Math.max(0, Math.min(maxScrollY(), targetScrollY + dy));
-        e.preventDefault();
-        startScrollLoop();
-      },
-      { passive: false }
-    );
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!isWritingScroll) {
-          const actualY = window.scrollY || 0;
-          if (!scrollRaf) {
-            currentScrollY = actualY;
-            targetScrollY = actualY;
-            lastWrittenY = actualY;
-          } else if (
-            Math.abs(actualY - lastWrittenY) > 18 &&
-            performance.now() - lastWheelTs > 140
-          ) {
-            // Native scrollbar thumb drag or browser jump: yield cleanly to user
-            stopScrollLoop();
-            currentScrollY = actualY;
-            targetScrollY = actualY;
-            lastWrittenY = actualY;
-          }
-        }
-      },
-      { passive: true }
-    );
-
-    window.addEventListener(
-      "touchstart",
-      () => {
-        if (scrollRaf) {
-          stopScrollLoop();
-          currentScrollY = window.scrollY || 0;
-          targetScrollY = currentScrollY;
-        }
-      },
-      { passive: true }
-    );
-
-    window.addEventListener("keydown", (e) => {
-      const tag = e.target && e.target.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) {
-        return;
+  // Cancel any programmatic glide the instant user touches wheel, touch, keys, or scrollbar
+  window.addEventListener("wheel", stopGlide, { passive: true });
+  window.addEventListener("touchstart", stopGlide, { passive: true });
+  window.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (glideRaf && (e.target === document.documentElement || e.target === document.body)) {
+        stopGlide();
       }
-      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key)) {
-        stopScrollLoop();
-        currentScrollY = window.scrollY || 0;
-        targetScrollY = currentScrollY;
-      }
-    });
-  }
+    },
+    { passive: true }
+  );
+  window.addEventListener("keydown", (e) => {
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) {
+      return;
+    }
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key)) {
+      stopGlide();
+    }
+  });
 
   // Subtle ambient sunlight shift on mouse move (on-demand rAF, 0% idle CPU)
   if (!prefersReduced && lightBeams) {
@@ -286,10 +182,13 @@
   }
 
   const setActiveNav = (id) => {
+    if (id === lastActiveNavId) return;
+    lastActiveNavId = id;
     navLinks.forEach((link) => {
       link.classList.toggle("is-active", link.dataset.section === id);
     });
   };
+  let lastActiveNavId = "home";
 
   // 5. UNIFIED HOME -> ABOUT -> EDUCATION SCROLL CHOREOGRAPHY
   //    - 0.00 -> 0.20: Home elements disappear ONE BY ONE
@@ -314,7 +213,6 @@
   const eduNextBtn = document.getElementById("eduNextBtn");
   const eduScrollCue = document.getElementById("eduScrollCue");
   const experienceStage = document.getElementById("experienceStage");
-  const techStackSection = document.getElementById("tech-stack");
   const expBgSlides = Array.from(document.querySelectorAll(".exp-bg-slide"));
   const expHudPills = Array.from(document.querySelectorAll(".exp-hud-pill"));
   const expFoldStatus = document.getElementById("expFoldStatus");
@@ -392,13 +290,14 @@
 
   let rawJourneyP = 0;
   let effJourneyP = 0;
-  let rawWipeP = 0;
-  let effWipeP = 0;
   let journeyRectBottom = 1;
   let journeyRectTop = 0;
   let journeyNavOffset = 56;
   let journeyRaf = 0;
   let journeyLastTime = 0;
+  let lastActiveAboutStep = -1;
+  let lastActiveExpIdx = -1;
+  let lastEduCardSet = -1;
 
   const readJourneyScroll = () => {
     if (!journey) return;
@@ -406,16 +305,14 @@
     const navOffset = siteNav ? siteNav.offsetHeight : 56;
     const stageH = Math.max(1, window.innerHeight - navOffset);
     const scrollable = Math.max(1, journey.offsetHeight - stageH);
-    const remainingPx = rect.bottom - window.innerHeight;
 
     journeyRectBottom = rect.bottom;
     journeyRectTop = rect.top;
     journeyNavOffset = navOffset;
     rawJourneyP = clamp01((navOffset - rect.top) / scrollable);
-    rawWipeP = clamp01(1 - remainingPx / stageH);
   };
 
-  const renderJourney = (p, nextWipeRaw) => {
+  const renderJourney = (p) => {
     if (!journey || !posterStage || !aboutFullscreen) return;
 
     // A) Home elements disappear ONE BY ONE (p = 0.008 -> 0.095) + smooth depth recede
@@ -489,19 +386,20 @@
     });
     currentAboutChapter = activeStep;
 
-    storyChapters.forEach((chapter, idx) => {
-      chapter.classList.toggle("is-active", idx === activeStep);
-    });
-
-    windowDots.forEach((dot, idx) => {
-      dot.classList.toggle("is-active", idx === activeStep);
-    });
-
-    const stepStr = String(activeStep + 1).padStart(2, "0");
-    if (paneCounter) paneCounter.textContent = `${stepStr} / 06`;
-    if (storyIndex) storyIndex.textContent = stepStr;
-    if (progressLabel) {
-      progressLabel.textContent = activeStep === 5 ? "SLIDING TO EDUCATION →" : "SCROLL FOR NEXT CHAPTER ↓";
+    if (activeStep !== lastActiveAboutStep) {
+      lastActiveAboutStep = activeStep;
+      storyChapters.forEach((chapter, idx) => {
+        chapter.classList.toggle("is-active", idx === activeStep);
+      });
+      windowDots.forEach((dot, idx) => {
+        dot.classList.toggle("is-active", idx === activeStep);
+      });
+      const stepStr = String(activeStep + 1).padStart(2, "0");
+      if (paneCounter) paneCounter.textContent = `${stepStr} / 06`;
+      if (storyIndex) storyIndex.textContent = stepStr;
+      if (progressLabel) {
+        progressLabel.textContent = activeStep === 5 ? "SLIDING TO EDUCATION →" : "SCROLL FOR NEXT CHAPTER ↓";
+      }
     }
 
     // E) EDUCATION glides in on S-curve (0.422 -> 0.49), then glides out LEFT-TO-RIGHT (0.682 -> 0.75)
@@ -518,19 +416,17 @@
       educationStage.classList.toggle("is-interactive", eduSlideIn > 0.7 && p < 0.675);
     }
 
-    // Active lifecycle for ThreeUI SylvaLivingWorldScene in Education (0% GPU when off-screen!)
-    const eduVisible = p >= 0.39 && p <= 0.76 && journeyRectBottom > 0;
+    // Lazy-mount ThreeUI SylvaLivingWorldScene shortly before Education enters (0% Hero scroll jank, 0% GPU off-screen)
+    const eduVisible = p >= 0.34 && p <= 0.76 && journeyRectBottom > 0;
     if (typeof window.setEduSylvaActive === "function") {
       window.setEduSylvaActive(eduVisible);
     }
 
     // F) Scroll-driven 3D Acrylic Card Slider (0.485 -> 0.635)
-    if (p < 0.535) {
-      setEdu3dActive(0);
-    } else if (p < 0.585) {
-      setEdu3dActive(1);
-    } else {
-      setEdu3dActive(2);
+    const nextEduCard = p < 0.535 ? 0 : p < 0.585 ? 1 : 2;
+    if (nextEduCard !== lastEduCardSet) {
+      lastEduCardSet = nextEduCard;
+      setEdu3dActive(nextEduCard);
     }
 
     // G) EDUCATION elements glide LEFT-TO-RIGHT ONE BY ONE (0.638 -> 0.695)
@@ -542,25 +438,11 @@
     });
     if (eduBg60) eduBg60.classList.toggle("is-exiting-left", p >= 0.688);
 
-    // H) EXPERIENCE glides in LEFT-TO-RIGHT (0.682 -> 0.75), then wipes LEFT-TO-RIGHT into 04 · Tech Stack
-    const nextWipeEase = smootherstep(nextWipeRaw);
-
+    // H) EXPERIENCE glides in LEFT-TO-RIGHT (0.682 -> 0.75) and scrolls naturally into 04 · Tech Stack
     if (experienceStage) {
       const enterX = -(1 - expSlideIn) * 102;
-      const exitX = nextWipeEase * 102;
-      const netX = enterX + exitX;
-      experienceStage.style.transform = `translate3d(${netX.toFixed(2)}%, 0, 0)`;
-      experienceStage.classList.toggle("is-interactive", expSlideIn > 0.7 && nextWipeRaw < 0.35);
-    }
-
-    if (techStackSection) {
-      if (nextWipeRaw > 0.001 && nextWipeRaw < 0.999) {
-        const techInX = -(1 - nextWipeEase) * 14;
-        const techScale = 0.986 + 0.014 * nextWipeEase;
-        techStackSection.style.transform = `translate3d(${techInX.toFixed(2)}%, 0, 0) scale(${techScale.toFixed(4)})`;
-      } else {
-        techStackSection.style.transform = "";
-      }
+      experienceStage.style.transform = `translate3d(${enterX.toFixed(2)}%, 0, 0)`;
+      experienceStage.classList.toggle("is-interactive", expSlideIn > 0.7);
     }
 
     // I) THREE.JS 3D FOLDABLE SMARTPHONE
@@ -573,15 +455,17 @@
     } else {
       activeExpIdx = 0;
     }
-
-    expHudPills.forEach((pill, idx) => {
-      const active = idx === activeExpIdx;
-      pill.classList.toggle("is-active", active);
-      pill.setAttribute("aria-selected", String(active));
-    });
     currentExpCard = activeExpIdx;
 
-    // Wipe diffused liquid-glass color slides LEFT-TO-RIGHT with every 3D phone flip
+    if (activeExpIdx !== lastActiveExpIdx || (phoneFoldP < 0.85 && lastActiveExpIdx !== -2)) {
+      expHudPills.forEach((pill, idx) => {
+        const active = idx === activeExpIdx;
+        pill.classList.toggle("is-active", active);
+        pill.setAttribute("aria-selected", String(active));
+      });
+    }
+
+    // Wipe diffused warm liquid-glass slides LEFT-TO-RIGHT with every 3D phone flip
     expBgSlides.forEach((slide, idx) => {
       const revealed = idx === 0 ? phoneFoldP >= 0.25 : activeExpIdx >= idx;
       slide.classList.toggle("is-revealed", revealed);
@@ -589,33 +473,39 @@
 
     const expScrollNorm = clamp01((p - 0.75) / 0.18);
     if (typeof window.updateExpPhone3D === "function") {
-      window.updateExpPhone3D(phoneFoldP, activeExpIdx, p >= 0.66 && nextWipeRaw < 0.98, expScrollNorm);
+      window.updateExpPhone3D(phoneFoldP, activeExpIdx, p >= 0.66 && journeyRectBottom > 120, expScrollNorm);
     }
 
     if (expFoldStatus) {
       if (phoneFoldP < 0.85) {
-        expFoldStatus.textContent = "ROTATING & UNFOLDING 3D DEVICE →";
-      } else if (activeExpIdx === 0) {
-        expFoldStatus.textContent = "01 / 03 · EDUGENIUS — SCROLL FOR NEXT →";
-      } else if (activeExpIdx === 1) {
-        expFoldStatus.textContent = "02 / 03 · SOFTWARE DEV — SCROLL FOR NEXT →";
-      } else {
-        expFoldStatus.textContent = "03 / 03 · FREELANCE & OPEN WORLD — SLIDE TO TECH STACK →";
+        if (lastActiveExpIdx !== -2) {
+          lastActiveExpIdx = -2;
+          expFoldStatus.textContent = "ROTATING & UNFOLDING 3D DEVICE →";
+        }
+      } else if (lastActiveExpIdx !== activeExpIdx) {
+        lastActiveExpIdx = activeExpIdx;
+        if (activeExpIdx === 0) {
+          expFoldStatus.textContent = "01 / 03 · EDUGENIUS — SCROLL FOR NEXT →";
+        } else if (activeExpIdx === 1) {
+          expFoldStatus.textContent = "02 / 03 · SOFTWARE DEV — SCROLL FOR NEXT →";
+        } else {
+          expFoldStatus.textContent = "03 / 03 · FREELANCE & OPEN WORLD — KEEP SCROLLING ↓";
+        }
       }
+    } else {
+      lastActiveExpIdx = activeExpIdx;
     }
 
-    // Update navbar active highlight across Home -> About -> Education -> Experience -> Tech Stack
-    if (journeyRectBottom > window.innerHeight * 0.15 && journeyRectTop <= journeyNavOffset + 40) {
+    // Update navbar active highlight across Home -> About -> Education -> Experience
+    if (journeyRectBottom > window.innerHeight * 0.28 && journeyRectTop <= journeyNavOffset + 40) {
       if (p < 0.105) {
         setActiveNav("home");
       } else if (p < 0.435) {
         setActiveNav("about");
       } else if (p < 0.695) {
         setActiveNav("education");
-      } else if (nextWipeRaw < 0.55) {
-        setActiveNav("experience");
       } else {
-        setActiveNav("tech-stack");
+        setActiveNav("experience");
       }
     }
   };
@@ -625,24 +515,20 @@
     journeyLastTime = now;
 
     readJourneyScroll();
-    const k = prefersReduced ? 1 : 1 - Math.exp(-11.5 * dt);
+    const k = prefersReduced ? 1 : 1 - Math.exp(-14 * dt);
     effJourneyP += (rawJourneyP - effJourneyP) * k;
-    effWipeP += (rawWipeP - effWipeP) * k;
 
-    const settled =
-      Math.abs(rawJourneyP - effJourneyP) < 0.00012 &&
-      Math.abs(rawWipeP - effWipeP) < 0.00012;
+    const settled = Math.abs(rawJourneyP - effJourneyP) < 0.00012;
 
     if (settled) {
       effJourneyP = rawJourneyP;
-      effWipeP = rawWipeP;
-      renderJourney(effJourneyP, effWipeP);
+      renderJourney(effJourneyP);
       journeyRaf = 0;
       journeyLastTime = 0;
       return;
     }
 
-    renderJourney(effJourneyP, effWipeP);
+    renderJourney(effJourneyP);
     journeyRaf = requestAnimationFrame(stepJourney);
   };
 
@@ -657,15 +543,13 @@
   window.addEventListener("resize", () => {
     readJourneyScroll();
     effJourneyP = rawJourneyP;
-    effWipeP = rawWipeP;
-    renderJourney(effJourneyP, effWipeP);
+    renderJourney(effJourneyP);
   }, { passive: true });
 
   // Initial synchronous paint (zero startup lag)
   readJourneyScroll();
   effJourneyP = rawJourneyP;
-  effWipeP = rawWipeP;
-  renderJourney(effJourneyP, effWipeP);
+  renderJourney(effJourneyP);
 
   // Clicking About dots or window cards scrolls to that chapter
   windowDots.forEach((dot, idx) => {
@@ -748,7 +632,6 @@
     about: 0.155,
     education: 0.51,
     experience: 0.805,
-    "tech-stack": 1.0,
   };
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     const rawHref = anchor.getAttribute("href");
