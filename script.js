@@ -267,6 +267,22 @@
     navLinks.forEach((link) => {
       link.addEventListener("click", closeMenu);
     });
+
+    document.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (navLinksWrap.classList.contains("is-open") && (!siteNav || !siteNav.contains(e.target))) {
+          closeMenu();
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navLinksWrap.classList.contains("is-open")) {
+        closeMenu();
+      }
+    });
   }
 
   const setActiveNav = (id) => {
@@ -327,7 +343,9 @@
   const eduCardScrollTargets = [0.505, 0.56, 0.61];
   const eduCardExitThresholds = [0.655, 0.668, 0.68];
   const expCardThresholds = [0.79, 0.842, 0.892];
+  let currentAboutChapter = 0;
   let currentEduCard = 0;
+  let currentExpCard = 0;
 
   const setEdu3dActive = (activeIdx) => {
     currentEduCard = Math.max(0, Math.min(edu3dCards.length - 1, activeIdx));
@@ -469,6 +487,7 @@
       const exitingH = p >= cardExitThresholds[idx];
       card.classList.toggle("is-current", p >= cardThresholds[0] && idx === activeStep && !exitingH);
     });
+    currentAboutChapter = activeStep;
 
     storyChapters.forEach((chapter, idx) => {
       chapter.classList.toggle("is-active", idx === activeStep);
@@ -560,6 +579,7 @@
       pill.classList.toggle("is-active", active);
       pill.setAttribute("aria-selected", String(active));
     });
+    currentExpCard = activeExpIdx;
 
     // Wipe diffused liquid-glass color slides LEFT-TO-RIGHT with every 3D phone flip
     expBgSlides.forEach((slide, idx) => {
@@ -673,6 +693,54 @@
   expHudPills.forEach((pill, idx) => {
     pill.addEventListener("click", () => scrollToExpCard(idx));
   });
+
+  // Mobile horizontal swipe gestures for About chapters, Education plaques & Experience roles
+  const bindHorizontalSwipe = (el, onPrev, onNext) => {
+    if (!el) return;
+    let sx = 0;
+    let sy = 0;
+    let tracking = false;
+    el.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        tracking = true;
+      },
+      { passive: true }
+    );
+    el.addEventListener(
+      "touchend",
+      (e) => {
+        if (!tracking || !e.changedTouches.length) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          if (dx < 0) onNext();
+          else onPrev();
+        }
+      },
+      { passive: true }
+    );
+  };
+
+  bindHorizontalSwipe(
+    aboutStoryPanel,
+    () => scrollToChapter(Math.max(0, currentAboutChapter - 1)),
+    () => scrollToChapter(Math.min(cardThresholds.length - 1, currentAboutChapter + 1))
+  );
+  bindHorizontalSwipe(
+    document.getElementById("eduCarousel3d"),
+    () => scrollToEduCard(Math.max(0, currentEduCard - 1)),
+    () => scrollToEduCard(Math.min(edu3dCards.length - 1, currentEduCard + 1))
+  );
+  bindHorizontalSwipe(
+    experienceStage,
+    () => scrollToExpCard(Math.max(0, currentExpCard - 1)),
+    () => scrollToExpCard(Math.min(expCardThresholds.length - 1, currentExpCard + 1))
+  );
 
   // Unified calibrated smooth scroll for ALL hash links (#home .. #contact + Back to Top)
   const stickyTargets = {

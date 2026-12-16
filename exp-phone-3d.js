@@ -131,7 +131,8 @@ if (canvas) {
     alpha: true,
     powerPreference: "high-performance",
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const maxDpr = () => (window.innerWidth <= 780 ? 1.5 : 2);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr()));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.18;
@@ -505,10 +506,37 @@ if (canvas) {
     ctx.restore();
   };
 
+  const mrEl = document.getElementById("expMobileReadout");
+  const mrCompany = document.getElementById("expMrCompany");
+  const mrNum = document.getElementById("expMrNum");
+  const mrRole = document.getElementById("expMrRole");
+  const mrSummary = document.getElementById("expMrSummary");
+  const mrTechs = document.getElementById("expMrTechs");
+
+  const syncMobileReadout = (idx) => {
+    if (!mrEl) return;
+    const exp = experiences[idx] || experiences[0];
+    mrEl.style.setProperty("--exp-mr-accent", exp.theme.accent);
+    if (mrCompany) mrCompany.textContent = exp.company;
+    if (mrNum) mrNum.textContent = `${exp.num} / 03`;
+    if (mrRole) mrRole.textContent = exp.role.replace(/\n/g, " ");
+    if (mrSummary) mrSummary.textContent = exp.summary;
+    if (mrTechs) {
+      mrTechs.textContent = "";
+      exp.techs.forEach((t) => {
+        const pill = document.createElement("span");
+        pill.className = "exp-mr-pill";
+        pill.textContent = t.label;
+        mrTechs.appendChild(pill);
+      });
+    }
+  };
+
   let activeJobIndex = 0;
 
   // Paints BOTH the wide Dual-Pane Inner Foldable OLED & the Outer Cover OLED!
   const drawExperienceScreen = (idx) => {
+    syncMobileReadout(idx);
     const exp = experiences[idx] || experiences[0];
     const th = exp.theme;
 
@@ -1045,6 +1073,7 @@ if (canvas) {
     if (!parent) return;
     const w = Math.max(260, parent.clientWidth);
     const h = Math.max(260, parent.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr()));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -1084,8 +1113,13 @@ if (canvas) {
     // Apply skeletal hinge unfold & keep model centered
     applyFoldPose(currentUnfold);
 
-    // Responsive camera distance so the wide unfolded Duo screen fits every aspect ratio cleanly
-    const aspectFit = camera.aspect < 1.36 ? 1.36 / Math.max(0.56, camera.aspect) : 1;
+    // Responsive camera distance so the foldable smartphone fills mobile portrait screens cleanly
+    const isPortrait = camera.aspect < 1.0;
+    const aspectFit = isPortrait
+      ? 1.18 / Math.max(0.62, camera.aspect)
+      : camera.aspect < 1.36
+        ? 1.36 / Math.max(0.62, camera.aspect)
+        : 1;
     camera.position.z = (9.35 - currentUnfold * 1.08) * aspectFit;
 
     // Dramatic 3D rotation while opening (shows Night Sky cameras + Outer Cover Screen -> Inner Foldable Screen)

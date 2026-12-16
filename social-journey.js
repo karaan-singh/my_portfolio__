@@ -11,6 +11,16 @@
   if (!cards.length) return;
 
   const canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+  const subhint = document.querySelector(".sf-subhint");
+  const syncSubhint = () => {
+    if (!subhint) return;
+    subhint.textContent =
+      !canHover || window.innerWidth <= 780
+        ? "Tap any portrait to flip & reveal my social ID — tap again to open"
+        : "Hover any portrait to pop up & flip the card for my social ID";
+  };
+  syncSubhint();
+  window.addEventListener("resize", syncSubhint, { passive: true });
   let activeIdx = -1;
 
   const setHovered = (idx) => {
@@ -47,9 +57,9 @@
       if (activeIdx === idx) setHovered(-1);
     });
 
-    // Touch devices: first tap flips the card to show Social ID & profile; second tap opens the link
+    // Touch / narrow devices: first tap flips the card to show Social ID & profile; second tap opens the link
     card.addEventListener("click", (e) => {
-      if (canHover) return;
+      if (canHover && window.innerWidth > 960) return;
       if (activeIdx !== idx) {
         e.preventDefault();
         setHovered(idx);

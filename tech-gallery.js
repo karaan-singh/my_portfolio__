@@ -800,7 +800,7 @@ export function mountThreeUIGallery({
     const bounds = host.getBoundingClientRect();
     const width = Math.max(1, Math.round(bounds.width));
     const height = Math.max(1, Math.round(bounds.height));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 780 ? 1.5 : 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height, false);
     if (backCanvas) {
@@ -808,6 +808,10 @@ export function mountThreeUIGallery({
       backCanvas.height = canvas.height;
     }
     camera.aspect = width / height;
+    const zFit =
+      camera.aspect < 1.15 ? Math.min(34, 21.8 * (1.12 / Math.max(0.62, camera.aspect))) : 21.8;
+    camera.position.set(0, 2.05, zFit);
+    camera.lookAt(0, 0.45, 0);
     camera.updateProjectionMatrix();
     render();
   };
@@ -824,30 +828,51 @@ export function mountThreeUIGallery({
     else stop();
   };
 
-  // Interactive horizontal spin & vertical glide on the outer .shader-frame
+  // Interactive horizontal spin & vertical glide on the outer .shader-frame (touch stays scroll-friendly)
   const interactEl = frameEl || host.parentElement;
   if (interactEl) {
+    let dragIsTouch = false;
+    let dragAxisLocked = null;
+
     interactEl.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".tech-spotlight-card, .tech-filter-btn, .tech-filter-bar")) return;
       isDragging = true;
+      dragIsTouch = e.pointerType === "touch";
+      dragAxisLocked = dragIsTouch ? null : "h";
       dragStartX = e.clientX;
       dragStartY = e.clientY;
       dragBaseYaw = targetYawOffset;
       dragBaseY = targetYOffset;
-      interactEl.setPointerCapture?.(e.pointerId);
+      if (!dragIsTouch) {
+        interactEl.setPointerCapture?.(e.pointerId);
+      }
     });
 
     interactEl.addEventListener("pointermove", (e) => {
       if (!isDragging) return;
       const dx = e.clientX - dragStartX;
       const dy = e.clientY - dragStartY;
-      targetYawOffset = dragBaseYaw + dx * 0.0065;
-      targetYOffset = clamp(dragBaseY - dy * 0.022, -9.5, 9.5);
+      if (dragIsTouch) {
+        if (!dragAxisLocked) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          if (Math.abs(dx) > Math.abs(dy) * 1.1) {
+            dragAxisLocked = "h";
+          } else {
+            isDragging = false;
+            return;
+          }
+        }
+        targetYawOffset = dragBaseYaw + dx * 0.0075;
+      } else {
+        targetYawOffset = dragBaseYaw + dx * 0.0065;
+        targetYOffset = clamp(dragBaseY - dy * 0.022, -9.5, 9.5);
+      }
       if (reducedMotion) render();
-    });
+    }, { passive: true });
 
     const endDrag = () => {
       isDragging = false;
+      dragAxisLocked = null;
     };
     interactEl.addEventListener("pointerup", endDrag);
     interactEl.addEventListener("pointercancel", endDrag);

@@ -3,7 +3,8 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#dfd2c1" />
   <title>KARAN SINGH — Software Developer &amp; Teacher</title>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/ks-favicon.png?v=37" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/ks-apple-touch.png?v=37" />
@@ -12,8 +13,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Sacramento&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=54" />
-  <link rel="stylesheet" href="threeui-gallery.css?v=54" />
+  <link rel="stylesheet" href="styles.css?v=55" />
+  <link rel="stylesheet" href="threeui-gallery.css?v=55" />
   <link rel="preload" as="image" href="assets/strip-center.webp?v=52" fetchpriority="high" />
   <script type="importmap">
     {
@@ -498,7 +499,7 @@
               <span class="edu-rule" aria-hidden="true"></span>
               <span class="edu-kicker">EDUCATION</span>
             </div>
-            <h2 class="edu-title" id="education-heading">My Academic<br />Journey</h2>
+            <h2 class="edu-title" id="education-heading">My Academic <br />Journey</h2>
             <p class="edu-quote">&ldquo;Every chapter built the mind behind the code.&rdquo;</p>
           </div>
 
@@ -693,7 +694,7 @@
               <span class="section-kicker">EXPERIENCE</span>
             </div>
             <h2 class="exp-hero-title" id="experience-heading">
-              Where I&rsquo;ve Built<br />&amp; Taught
+              Where I&rsquo;ve Built <br />&amp; Taught
             </h2>
             <p class="exp-fold-status" id="expFoldStatus">SCROLL TO UNFOLD &amp; ROTATE &darr;</p>
           </div>
@@ -704,16 +705,29 @@
               aria-label="Interactive 3D folding smartphone displaying Karan Singh's work experiences"></canvas>
           </div>
 
+          <!-- Compact Mobile-Only Synchronized Experience Readout Card -->
+          <div class="exp-mobile-readout" id="expMobileReadout" aria-live="polite">
+            <div class="exp-mr-top">
+              <span class="exp-mr-company" id="expMrCompany">EDUGENIUS</span>
+              <span class="exp-mr-num" id="expMrNum">01 / 03</span>
+            </div>
+            <h3 class="exp-mr-role" id="expMrRole">AI &amp; Robotics Educator</h3>
+            <p class="exp-mr-summary" id="expMrSummary">
+              Taught students AI, Robotics, and core programming—sparking curiosity through hands-on builds and real-world experimentation.
+            </p>
+            <div class="exp-mr-techs" id="expMrTechs"></div>
+          </div>
+
           <!-- Minimal bottom interactive role selector pills synced with the 3D smartphone -->
           <div class="exp-bottom-hud" role="tablist" aria-label="Experience chapters">
             <button type="button" class="exp-hud-pill is-active" data-exp-tab="0" role="tab" aria-selected="true">
               <span>01</span> Edugenius
             </button>
             <button type="button" class="exp-hud-pill" data-exp-tab="1" role="tab" aria-selected="false">
-              <span>02</span> Inocrypt Infosoft
+              <span>02</span> Inocrypt<em class="exp-pill-ext"> Infosoft</em>
             </button>
             <button type="button" class="exp-hud-pill" data-exp-tab="2" role="tab" aria-selected="false">
-              <span>03</span> Freelance &amp; Open World
+              <span>03</span> Freelance<em class="exp-pill-ext"> &amp; Open World</em>
             </button>
           </div>
         </section>
@@ -1609,13 +1623,13 @@
       window.__expPhoneQueue = [u, j, a, s];
     };
   </script>
-  <script type="module" src="exp-phone-3d.js?v=54"></script>
-  <script type="module" src="tech-gallery.js?v=54"></script>
-  <script src="sylva-living-world.js?v=54"></script>
-  <script src="social-journey.js?v=54"></script>
-  <script src="hobbies-gallery.js?v=54"></script>
-  <script src="liquid-distortion.js?v=54"></script>
-  <script src="script.js?v=54"></script>
+  <script type="module" src="exp-phone-3d.js?v=55"></script>
+  <script type="module" src="tech-gallery.js?v=55"></script>
+  <script src="sylva-living-world.js?v=55"></script>
+  <script src="social-journey.js?v=55"></script>
+  <script src="hobbies-gallery.js?v=55"></script>
+  <script src="liquid-distortion.js?v=55"></script>
+  <script src="script.js?v=55"></script>
 </body>
 
 </html>

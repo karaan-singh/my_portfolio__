@@ -125,6 +125,7 @@
       if (idxEl) idxEl.textContent = String(closestIdx + 1).padStart(2, "0");
       if (nameEl && activeCard) nameEl.textContent = activeCard.dataset.hobby || "";
       ticks.forEach((tk, k) => tk.classList.toggle("is-active", k === closestIdx));
+      cards.forEach((c, k) => c.classList.toggle("is-center", k === closestIdx));
     }
   };
 
@@ -207,6 +208,15 @@
 
   ticks.forEach((tk, idx) => {
     tk.addEventListener("click", () => scrollToHobby(idx));
+  });
+
+  // On mobile/touch, tapping a peeking hobby card smoothly centers it
+  cards.forEach((card, idx) => {
+    card.addEventListener("click", () => {
+      if (window.innerWidth <= 820 && !card.classList.contains("is-center")) {
+        scrollToHobby(idx);
+      }
+    });
   });
 
   // Optional direct horizontal mouse drag -> drives vertical scroll seamlessly!

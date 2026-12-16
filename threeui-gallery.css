@@ -100,10 +100,12 @@
   position: relative;
   z-index: 5;
   margin-top: calc(-2 * (100vh - var(--nav-height)));
+  margin-top: calc(-2 * (100dvh - var(--nav-height)));
 }
 
 .tech-handoff-runway {
   height: calc(100vh - var(--nav-height));
+  height: calc(100dvh - var(--nav-height));
   pointer-events: none;
 }
 
@@ -604,4 +606,94 @@
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.14em;
+}
+
+/* Mobile Responsive Tech Stack Polish (Placed after global typography tuning) */
+@media (max-width: 780px) {
+  .tech-stack-section {
+    padding: 20px 0 42px;
+  }
+
+  .shader-frame {
+    min-height: clamp(470px, 64dvh, 560px);
+    padding: 18px var(--edge-gutter) 114px;
+  }
+
+  .tech-minimal-title {
+    font-size: clamp(1.75rem, 7vw, 2.2rem);
+  }
+
+  .tech-filter-bar {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 2px 6px;
+    gap: 7px;
+  }
+
+  .tech-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tech-filter-btn {
+    flex-shrink: 0;
+    font-size: 0.76rem;
+    padding: 7px 12px;
+  }
+
+  .tech-spotlight-card {
+    padding: 11px 13px;
+    border-radius: 16px;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 11px;
+    bottom: 8px;
+  }
+
+  .tech-spotlight-logo {
+    width: 46px;
+    height: 46px;
+    padding: 7px;
+    border-radius: 12px;
+  }
+
+  .tech-spotlight-cat {
+    font-size: 0.66rem;
+  }
+
+  .tech-spotlight-name {
+    font-size: 1.28rem;
+  }
+
+  .tech-spotlight-desc {
+    font-size: 0.86rem;
+    line-height: 1.38;
+  }
+
+  .tech-orbit-stage {
+    height: 224px;
+  }
+
+  .tech-orbit-node {
+    width: 36px;
+    height: 36px;
+    margin-left: -18px;
+    margin-top: -18px;
+    padding: 6px;
+  }
+
+  .tech-orbit-hub {
+    padding: 7px 14px 6px;
+  }
+
+  .tech-orbit-hub__logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .tech-orbit-hub__name {
+    font-size: 0.92rem;
+  }
 }
