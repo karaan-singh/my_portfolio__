@@ -289,7 +289,6 @@
   const windowGlassHeader = document.querySelector(".window-glass-header");
   const aboutStoryPanel = document.getElementById("aboutStoryPanel");
   const educationStage = document.getElementById("educationStage");
-  const eduBgVideo = document.getElementById("eduBgVideo");
   const eduBg60 = document.querySelector(".edu-bg-60");
   const eduHeroCopy = document.querySelector(".edu-hero-copy");
   const eduSliderControls = document.querySelector(".edu-slider-controls");
@@ -299,7 +298,6 @@
   const eduNextBtn = document.getElementById("eduNextBtn");
   const eduScrollCue = document.getElementById("eduScrollCue");
   const experienceStage = document.getElementById("experienceStage");
-  const techHandoffTrack = document.getElementById("techHandoffTrack");
   const techStackSection = document.getElementById("tech-stack");
   const expBgSlides = Array.from(document.querySelectorAll(".exp-bg-slide"));
   const expHudPills = Array.from(document.querySelectorAll(".exp-hud-pill"));
@@ -505,13 +503,6 @@
     const eduVisible = p >= 0.39 && p <= 0.76 && journeyRectBottom > 0;
     if (typeof window.setEduSylvaActive === "function") {
       window.setEduSylvaActive(eduVisible);
-    }
-    if (eduBgVideo) {
-      if (eduVisible && eduBgVideo.paused) {
-        eduBgVideo.play().catch(() => { });
-      } else if (!eduVisible && !eduBgVideo.paused) {
-        eduBgVideo.pause();
-      }
     }
 
     // F) Scroll-driven 3D Acrylic Card Slider (0.485 -> 0.635)

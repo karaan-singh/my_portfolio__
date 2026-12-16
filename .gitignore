@@ -1,28 +1,7 @@
-# Unused raw archives, backups & unoptimized source images (kept locally only)
-assets/models.rar
-assets/glb/
-assets/hobbies/*.zip
-assets/hobbies/WhatsApp Image*.jpeg
-assets/i2.png
-assets/i3.png
-assets/i4.png
-assets/i5.png
-assets/i6.png
-assets/i7.jpeg
-assets/i8.png
-assets/i9.png
-assets/edu-bg.mp4
-assets/edu-autumn.jpg
-assets/edu-library.jpg
-assets/exp-bg-*.jpg
-assets/strip-*.jpg
-assets/train-about.jpg
-assets/sj-shot-*.jpg
-assets/portrait-*.webp
-assets/social-*.jpg
-assets/ks-logo.webp
-
-# Temp verification files & OS metadata
+# Temp verification files, archives, raw media & OS metadata
 _*.html
+*.zip
+*.rar
+*.mp4
 .DS_Store
 Thumbs.db
