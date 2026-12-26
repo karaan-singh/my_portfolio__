@@ -137,10 +137,18 @@
     );
   }
 
-  // 3. Navbar scroll elevation
+  // 3. Navbar scroll elevation + subtle reading progress bar
+  const navProgressBar = document.getElementById("navProgressBar");
   const updateNavScrolled = () => {
-    if (!siteNav) return;
-    siteNav.classList.toggle("is-scrolled", window.scrollY > 24);
+    const sy = window.scrollY || 0;
+    if (siteNav) {
+      siteNav.classList.toggle("is-scrolled", sy > 24);
+    }
+    if (navProgressBar) {
+      const denom = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const frac = Math.max(0, Math.min(1, sy / denom));
+      navProgressBar.style.transform = `scaleX(${frac.toFixed(4)})`;
+    }
   };
   window.addEventListener("scroll", updateNavScrolled, { passive: true });
   updateNavScrolled();
@@ -230,33 +238,45 @@
     return t * t * t * (t * (t * 6 - 15) + 10);
   };
 
-  // Timeline calibrated for 1140vh with continuous exponentially damped progress:
+  // Timeline calibrated with continuous exponentially damped progress:
   //   0.00 -> 0.105 : Home elements exit one by one + gentle depth recede
-  //   0.085 -> 0.46 : About train + 6 chapters + smooth depth/horizontal glide out
-  //   0.422 -> 0.68 : Education S-curve slide-in + 3D acrylic plaques (1/3 -> 3/3)
-  //   0.682 -> 0.75 : Education glides out left-to-right + Experience glides in left-to-right
-  //   0.72  -> 0.99 : 3D Folding Smartphone unfolds & spins across 3 roles + wipes left-to-right into Tech Stack
+  //   0.085 -> 0.44 : About train + 6 chapters + smooth depth recede
+  //   0.415 -> 0.67 : Education Botanical Aperture Portal + 3D acrylic plaques (1/3 -> 3/3)
+  //   0.67 -> 0.745 : Obsidian Aperture Reveal into 03 · Experience (3D Folding Smartphone)
   const cardThresholds = [0.14, 0.18, 0.22, 0.255, 0.29, 0.33];
   const cardExitThresholds = [0.365, 0.38, 0.395, 0.41, 0.425, 0.44];
-  const eduCardScrollTargets = [0.505, 0.56, 0.61];
-  const eduCardExitThresholds = [0.655, 0.668, 0.68];
+  const eduCardScrollTargets = [0.51, 0.575, 0.635];
   const expCardThresholds = [0.79, 0.842, 0.892];
   let currentAboutChapter = 0;
   let currentEduCard = 0;
   let currentExpCard = 0;
+  let eduShimmerTimer = 0;
 
   const setEdu3dActive = (activeIdx) => {
-    currentEduCard = Math.max(0, Math.min(edu3dCards.length - 1, activeIdx));
+    const nextIdx = Math.max(0, Math.min(edu3dCards.length - 1, activeIdx));
+    const changed = nextIdx !== currentEduCard;
+    currentEduCard = nextIdx;
     edu3dCards.forEach((card, idx) => {
       card.dataset.pos = String(idx - currentEduCard);
+      if (changed && idx === currentEduCard) {
+        card.classList.remove("is-shimmer");
+        void card.offsetWidth;
+        card.classList.add("is-shimmer");
+      }
     });
+    if (changed) {
+      window.clearTimeout(eduShimmerTimer);
+      eduShimmerTimer = window.setTimeout(() => {
+        edu3dCards.forEach((card) => card.classList.remove("is-shimmer"));
+      }, 900);
+    }
     eduDots.forEach((dot, idx) => {
       dot.classList.toggle("is-active", idx === currentEduCard);
     });
     if (eduScrollCue) {
       eduScrollCue.textContent =
         currentEduCard === edu3dCards.length - 1
-          ? "GLIDING TO EXPERIENCE →"
+          ? "CONTINUING TO EXPERIENCE ↓"
           : "SCROLL TO SLIDE CARDS ↓";
     }
   };
@@ -331,18 +351,18 @@
         : "";
     posterStage.style.pointerEvents = homeBackdropOpacity <= 0.05 ? "none" : "auto";
 
-    // B) Full-screen About stage fades in smoothly (0.082 -> 0.145) & recedes gently as Education glides in
+    // B) Full-screen About stage fades in smoothly (0.082 -> 0.145) & recedes into depth behind Education portal
     const trainIn = smootherstep((p - 0.082) / 0.062);
-    const eduSlideIn = smootherstep((p - 0.422) / 0.068);
-    const aboutFadeOut = 1 - smootherstep((p - 0.434) / 0.058);
+    const eduIn = smootherstep((p - 0.415) / 0.075);
+    const aboutFadeOut = 1 - smootherstep((p - 0.428) / 0.058);
 
     const aboutOpacity = trainIn * aboutFadeOut;
     aboutFullscreen.style.opacity = aboutOpacity.toFixed(3);
     aboutFullscreen.style.transform =
-      eduSlideIn > 0.001
-        ? `translate3d(${(-eduSlideIn * 11).toFixed(2)}%, 0, 0) scale(${(1 - eduSlideIn * 0.032).toFixed(4)})`
+      eduIn > 0.001
+        ? `scale(${(1 - eduIn * 0.08).toFixed(4)})`
         : "";
-    aboutFullscreen.classList.toggle("is-interactive", trainIn > 0.5 && p < 0.425);
+    aboutFullscreen.classList.toggle("is-interactive", trainIn > 0.5 && p < 0.42);
 
     // C) Horizontal ONE-BY-ONE exit of About elements (p = 0.365 -> 0.45)
     const headerExiting = p >= 0.418;
@@ -402,18 +422,35 @@
       }
     }
 
-    // E) EDUCATION glides in on S-curve (0.422 -> 0.49), then glides out LEFT-TO-RIGHT (0.682 -> 0.75)
-    const expSlideIn = smootherstep((p - 0.682) / 0.068);
+    // E) EDUCATION opens via Cinematic Botanical Aperture Portal (0.415 -> 0.49), then recedes gently into depth (0.67 -> 0.74)
+    const eduOut = smootherstep((p - 0.67) / 0.07);
+    const expIn = smootherstep((p - 0.67) / 0.075);
+
     if (educationStage) {
-      if (p <= 0.682) {
-        const eduX = (1 - eduSlideIn) * 102;
-        educationStage.style.transform = `translate3d(${eduX.toFixed(2)}%, 0, 0)`;
+      if (p <= 0.67) {
+        const insetY = (1 - eduIn) * 14;
+        const insetX = (1 - eduIn) * 12;
+        const rad = (1 - eduIn) * 44;
+        const scale = 1.06 - 0.06 * eduIn;
+        educationStage.style.clipPath =
+          eduIn < 0.999
+            ? `inset(${insetY.toFixed(2)}% ${insetX.toFixed(2)}% ${insetY.toFixed(2)}% ${insetX.toFixed(2)}% round ${rad.toFixed(1)}px)`
+            : "none";
+        educationStage.style.opacity = clamp01(eduIn * 1.45).toFixed(3);
+        educationStage.style.transform = `scale(${scale.toFixed(4)})`;
       } else {
-        const eduOutX = expSlideIn * 102;
-        const eduOutScale = 1 - expSlideIn * 0.026;
-        educationStage.style.transform = `translate3d(${eduOutX.toFixed(2)}%, 0, 0) scale(${eduOutScale.toFixed(4)})`;
+        const scale = 1 - 0.08 * eduOut;
+        educationStage.style.clipPath = "none";
+        educationStage.style.opacity = (1 - eduOut).toFixed(3);
+        educationStage.style.transform = `scale(${scale.toFixed(4)})`;
       }
-      educationStage.classList.toggle("is-interactive", eduSlideIn > 0.7 && p < 0.675);
+      educationStage.classList.toggle("is-entered", eduIn > 0.55 && eduOut < 0.25);
+      educationStage.classList.toggle("is-interactive", eduIn > 0.7 && eduOut < 0.2);
+    }
+
+    // Lazy-load 3D smartphone ES module smoothly once past p >= 0.35 (zero Hero initial load impact!)
+    if (p >= 0.35 && typeof window.__loadExpPhone3D === "function") {
+      window.__loadExpPhone3D();
     }
 
     // Lazy-mount ThreeUI SylvaLivingWorldScene shortly before Education enters (0% Hero scroll jank, 0% GPU off-screen)
@@ -422,27 +459,26 @@
       window.setEduSylvaActive(eduVisible);
     }
 
-    // F) Scroll-driven 3D Acrylic Card Slider (0.485 -> 0.635)
-    const nextEduCard = p < 0.535 ? 0 : p < 0.585 ? 1 : 2;
+    // F) Scroll-driven 3D Acrylic Card Slider (0.49 -> 0.66)
+    const nextEduCard = p < 0.545 ? 0 : p < 0.605 ? 1 : 2;
     if (nextEduCard !== lastEduCardSet) {
       lastEduCardSet = nextEduCard;
       setEdu3dActive(nextEduCard);
     }
 
-    // G) EDUCATION elements glide LEFT-TO-RIGHT ONE BY ONE (0.638 -> 0.695)
-    if (eduHeroCopy) eduHeroCopy.classList.toggle("is-exiting-left", p >= 0.638);
-    if (eduSliderControls) eduSliderControls.classList.toggle("is-exiting-left", p >= 0.648);
-    if (eduScrollCue) eduScrollCue.classList.toggle("is-exiting-left", p >= 0.648);
-    edu3dCards.forEach((card, idx) => {
-      card.classList.toggle("is-exiting-left", p >= eduCardExitThresholds[idx]);
-    });
-    if (eduBg60) eduBg60.classList.toggle("is-exiting-left", p >= 0.688);
-
-    // H) EXPERIENCE glides in LEFT-TO-RIGHT (0.682 -> 0.75) and scrolls naturally into 04 · Tech Stack
+    // H) EXPERIENCE rises cleanly through matching Obsidian Aperture Reveal (0.67 -> 0.745)
     if (experienceStage) {
-      const enterX = -(1 - expSlideIn) * 102;
-      experienceStage.style.transform = `translate3d(${enterX.toFixed(2)}%, 0, 0)`;
-      experienceStage.classList.toggle("is-interactive", expSlideIn > 0.7);
+      const eInsetY = (1 - expIn) * 12;
+      const eInsetX = (1 - expIn) * 10;
+      const eRad = (1 - expIn) * 40;
+      const eScale = 1.05 - 0.05 * expIn;
+      experienceStage.style.clipPath =
+        expIn < 0.999
+          ? `inset(${eInsetY.toFixed(2)}% ${eInsetX.toFixed(2)}% ${eInsetY.toFixed(2)}% ${eInsetX.toFixed(2)}% round ${eRad.toFixed(1)}px)`
+          : "none";
+      experienceStage.style.opacity = clamp01(expIn * 1.4).toFixed(3);
+      experienceStage.style.transform = `scale(${eScale.toFixed(4)})`;
+      experienceStage.classList.toggle("is-interactive", expIn > 0.65);
     }
 
     // I) THREE.JS 3D FOLDABLE SMARTPHONE
@@ -551,13 +587,23 @@
   effJourneyP = rawJourneyP;
   renderJourney(effJourneyP);
 
-  // Clicking About dots or window cards scrolls to that chapter
+  // Clicking About dots, window cards, or mobile prev/next buttons scrolls to that chapter
+  const aboutPrevBtn = document.getElementById("aboutPrevBtn");
+  const aboutNextBtn = document.getElementById("aboutNextBtn");
   windowDots.forEach((dot, idx) => {
     dot.addEventListener("click", () => scrollToChapter(idx));
   });
   glassCards.forEach((card, idx) => {
     card.addEventListener("click", () => scrollToChapter(idx));
   });
+  if (aboutPrevBtn) {
+    aboutPrevBtn.addEventListener("click", () => scrollToChapter(Math.max(0, currentAboutChapter - 1)));
+  }
+  if (aboutNextBtn) {
+    aboutNextBtn.addEventListener("click", () =>
+      scrollToChapter(Math.min(cardThresholds.length - 1, currentAboutChapter + 1))
+    );
+  }
 
   // Clicking 3D Education cards, dots, or prev/next arrows smoothly slides to that card
   edu3dCards.forEach((card, idx) => {
@@ -641,6 +687,9 @@
       const navOffset = siteNav ? siteNav.offsetHeight : 56;
       if (Object.prototype.hasOwnProperty.call(stickyTargets, hash) && journey) {
         e.preventDefault();
+        if (hash === "experience" && typeof window.__loadExpPhone3D === "function") {
+          window.__loadExpPhone3D();
+        }
         const scrollable = Math.max(1, journey.offsetHeight - (window.innerHeight - navOffset));
         const targetY =
           hash === "home" ? 0 : journey.offsetTop - navOffset + scrollable * stickyTargets[hash];

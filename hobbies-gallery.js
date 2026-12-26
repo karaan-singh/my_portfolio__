@@ -210,6 +210,15 @@
     tk.addEventListener("click", () => scrollToHobby(idx));
   });
 
+  const hbPrevBtn = document.getElementById("hbPrevBtn");
+  const hbNextBtn = document.getElementById("hbNextBtn");
+  if (hbPrevBtn) {
+    hbPrevBtn.addEventListener("click", () => scrollToHobby(Math.max(0, lastActive - 1)));
+  }
+  if (hbNextBtn) {
+    hbNextBtn.addEventListener("click", () => scrollToHobby(Math.min(cards.length - 1, lastActive + 1)));
+  }
+
   // On mobile/touch, tapping a peeking hobby card smoothly centers it
   cards.forEach((card, idx) => {
     card.addEventListener("click", () => {

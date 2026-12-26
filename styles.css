@@ -1730,7 +1730,7 @@ body.nav-ready .nav-link {
     transform 0.85s var(--ease-editorial) !important;
 }
 
-/* LAYER 3: EDUCATION — 70% MONOCHROME PHOTO BACKDROP + OVERLAPPING 40% SPATIAL GLASS SLIDER */
+/* LAYER 3: EDUCATION — Cinematic Botanical Aperture Portal (Living Green & Forest-Obsidian Preserved) */
 .education-slide-stage {
   position: absolute;
   inset: 0;
@@ -1740,17 +1740,36 @@ body.nav-ready .nav-link {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  background: #120e09;
-  border-left: 1px solid rgba(246, 212, 146, 0.24);
-  box-shadow: -32px 0 80px rgba(0, 0, 0, 0.65);
   background: #4a4d44;
-  border-left: 1px solid rgba(232, 240, 218, 0.28);
-  box-shadow: -32px 0 80px rgba(10, 14, 8, 0.55);
+  box-shadow: 0 32px 90px rgba(10, 14, 8, 0.55);
   color: #fffaf0;
-  transform: translate3d(102%, 0, 0);
+  opacity: 0;
+  clip-path: inset(14% 12% 14% 12% round 44px);
+  transform: scale(1.06);
   pointer-events: none;
   overflow: hidden;
-  will-change: transform;
+  will-change: transform, opacity, clip-path;
+}
+
+.education-slide-stage .edu-hero-copy,
+.education-slide-stage .edu-slider-40 {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.65s var(--ease-editorial),
+    transform 0.72s var(--ease-editorial);
+}
+
+.education-slide-stage.is-entered .edu-hero-copy {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.06s;
+}
+
+.education-slide-stage.is-entered .edu-slider-40 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.14s;
 }
 
 .education-slide-stage.is-interactive {
@@ -1982,18 +2001,49 @@ body.nav-ready .nav-link {
   transform: rotate(180deg);
 }
 
-/* Subtle warm golden specular glass reflection */
+/* Subtle warm golden specular glass reflection + sweep shimmer on card focus */
 .plaque-glare {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  overflow: hidden;
   background: linear-gradient(126deg,
       rgba(255, 238, 200, 0.14) 0%,
       rgba(255, 236, 196, 0.04) 26%,
       transparent 48%,
       rgba(246, 206, 130, 0.06) 82%,
       transparent 100%);
+}
+
+.plaque-glare::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 72%;
+  height: 140%;
+  transform: rotate(20deg);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 242, 208, 0.22) 50%, transparent 100%);
+  opacity: 0;
+}
+
+.edu-3d-card.is-shimmer .plaque-glare::after {
+  animation: plaqueGlareSweep 0.85s var(--ease-editorial) forwards;
+}
+
+@keyframes plaqueGlareSweep {
+  0% {
+    left: -110%;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    left: 160%;
+    opacity: 0;
+  }
 }
 
 /* Centered high-legibility engraved typography */
@@ -2247,7 +2297,7 @@ body.nav-ready .nav-link {
   transform: translate3d(12vw, 0, 0);
 }
 
-/* LAYER 4: EXPERIENCE — 3D FOLDABLE SMARTPHONE + WARM OBSIDIAN LIQUID-GLASS BACKDROP */
+/* LAYER 4: EXPERIENCE — 3D FOLDABLE SMARTPHONE + OBSIDIAN APERTURE REVEAL */
 .experience-slide-stage {
   position: absolute;
   inset: 0;
@@ -2259,16 +2309,14 @@ body.nav-ready .nav-link {
   align-items: center;
   justify-content: center;
   background: #14100d;
-  border-left: 1.5px solid rgba(230, 200, 138, 0.28);
-  border-right: 1.5px solid rgba(230, 200, 138, 0.2);
-  box-shadow:
-    -28px 0 72px rgba(10, 7, 5, 0.46),
-    28px 0 72px rgba(10, 7, 5, 0.42);
+  box-shadow: 0 28px 80px rgba(10, 7, 5, 0.52);
   color: #f5ede0;
-  transform: translate3d(-102%, 0, 0);
+  opacity: 0;
+  clip-path: inset(12% 10% 12% 10% round 40px);
+  transform: scale(1.05);
   pointer-events: none;
   overflow: hidden;
-  will-change: transform;
+  will-change: transform, opacity, clip-path;
 }
 
 .experience-slide-stage.is-interactive {
@@ -2315,15 +2363,15 @@ body.nav-ready .nav-link {
   opacity: 1;
 }
 
-/* Warm espresso-bronze diffusion renders underlying scenery 100% unrecognizable while harmonizing mood */
+/* Pre-blurred warm espresso-bronze backdrops baked into tiny WebP assets (zero runtime GPU blur!) */
 .exp-bg-slide img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  transform: scale(1.30);
-  filter: blur(22px) sepia(44%) saturate(112%) brightness(0.46) contrast(106%);
+  transform: scale(1.08);
+  filter: brightness(0.88) contrast(1.04);
 }
 
 /* Lightweight GPU-friendly Liquid Glass refraction plane (zero heavy full-viewport backdrop-filter stutter) */
@@ -3573,6 +3621,10 @@ img {
   letter-spacing: 0.08em;
   color: var(--hb-ink);
   border-right: 1px solid var(--hb-border);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .hb-counter-name {
@@ -3584,6 +3636,10 @@ img {
   color: var(--hb-muted);
   min-width: 118px;
   text-align: center;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .hb-ticks {
@@ -4787,46 +4843,93 @@ select {
   }
 
   .barcode-block {
-    left: 5%;
+    left: 4.5%;
     bottom: 2.6%;
-    width: 80px;
+    width: 74px;
   }
 
   .barcode-caption {
     margin-top: 3px;
-    font-size: 0.56rem;
-    letter-spacing: 0.14em;
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
   }
 
   .bottom-motto {
-    bottom: 3.4%;
-    gap: 8px;
+    bottom: 3.1%;
+    gap: 6px;
   }
 
   .motto-rule {
-    width: 16px;
+    width: 14px;
   }
 
   .motto-text {
-    font-size: 0.6rem;
-    letter-spacing: 0.14em;
+    font-size: 0.54rem;
+    letter-spacing: 0.11em;
     line-height: 1.38;
   }
 
   .script-signature {
-    right: 5%;
-    bottom: 3.2%;
+    right: 4.5%;
+    bottom: 3%;
   }
 
   .script-text {
-    font-size: clamp(1.3rem, 5.8cqw, 1.7rem);
+    font-size: clamp(1.18rem, 5cqw, 1.55rem);
   }
 
   .bottom-right-star {
+    right: 3.5%;
+    bottom: 1.9%;
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-lockup {
+    top: 2.3%;
+    left: 4.5%;
+    gap: 8px;
+  }
+
+  .brand-name {
+    font-size: 0.92rem;
+    letter-spacing: 0.13em;
+  }
+
+  .brand-sub {
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+  }
+
+  .top-pillars {
+    display: none;
+  }
+
+  .motto-rule {
+    display: none;
+  }
+
+  .bottom-motto {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 3.3%;
+  }
+
+  .motto-text {
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  .script-signature {
     right: 4%;
-    bottom: 2%;
-    width: 14px;
-    height: 14px;
+    bottom: 2.8%;
+  }
+
+  .script-text {
+    font-size: 1.12rem;
   }
 }
 
@@ -5556,5 +5659,226 @@ select {
     flex-direction: column;
     text-align: center;
     gap: 10px;
+  }
+}
+
+/* ==========================================================================
+   PHASE 5: PROGRESS BAR, MOBILE SCROLL CUE, THUMB CONTROLS & 60FPS POLISH
+   ========================================================================== */
+
+.nav-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #9a7436 0%, #e6c88a 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-scroll-cue {
+  display: none;
+}
+
+.about-chapter-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.about-nav-btn,
+.hb-nav-btn {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.96rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.about-nav-btn {
+  border: 1px solid rgba(248, 240, 228, 0.34);
+  background: rgba(24, 19, 14, 0.56);
+  color: #f5ede0;
+}
+
+.about-nav-btn:hover {
+  background: rgba(230, 200, 138, 0.22);
+  border-color: #e6c88a;
+}
+
+.hb-nav-btn {
+  border: 1px solid var(--hb-border);
+  background: transparent;
+  color: var(--hb-ink);
+}
+
+.hb-nav-btn:hover {
+  border-color: var(--hb-ink);
+}
+
+@media (max-width: 780px) {
+  .hero-scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 12.2%;
+    transform: translateX(-50%);
+    z-index: 24;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(26, 22, 18, 0.78);
+    border: 1px solid rgba(230, 200, 138, 0.36);
+    color: #f5ede0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: heroCuePulse 2.4s ease-in-out infinite;
+  }
+
+  .hero-scroll-cue i {
+    font-style: normal;
+    color: #e6c88a;
+    font-size: 0.78rem;
+  }
+
+  .hero-scroll-cue.home-exit.is-exiting {
+    transform: translate(-50%, -18px) !important;
+  }
+
+  @keyframes heroCuePulse {
+    0%, 100% {
+      transform: translate(-50%, 0);
+    }
+    50% {
+      transform: translate(-50%, 4px);
+    }
+  }
+
+  /* 60fps Mobile Optimization: replace heavy scrolling backdrop-filter blur with crisp warm surfaces */
+  .about-story-panel {
+    background: linear-gradient(150deg, rgba(42, 33, 25, 0.90) 0%, rgba(24, 18, 13, 0.94) 100%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .edu-3d-card.acrylic-plaque {
+    background: linear-gradient(155deg, rgba(24, 30, 22, 0.94) 0%, rgba(14, 19, 14, 0.97) 100%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .exp-mobile-readout,
+  .exp-bottom-hud,
+  .exp-fold-status {
+    background: rgba(20, 16, 13, 0.90);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .cs-form-card,
+  .cs-meta-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* Tighten About mobile chapter text so chapters fit comfortably without scroll trapping */
+  .about-stage-grid {
+    grid-template-rows: minmax(0, 34%) minmax(0, 66%);
+  }
+
+  .story-chapter h3 {
+    font-size: clamp(1.14rem, 4.7vw, 1.38rem);
+    margin-bottom: 6px;
+  }
+
+  .story-chapter p {
+    font-size: 0.9rem;
+    line-height: 1.42;
+    margin-bottom: 6px;
+  }
+
+  .about-nav-btn,
+  .hb-nav-btn {
+    display: inline-flex;
+  }
+
+  .window-scroll-hint {
+    display: none;
+  }
+
+  .story-footer {
+    justify-content: center;
+  }
+
+  .hb-hud-bottom {
+    gap: 10px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+  }
+}
+
+@media (max-width: 620px) {
+  .cs-input-wrap input,
+  .cs-input-wrap textarea,
+  .cs-topic-btn,
+  .cs-copy-btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-lockup {
+    left: 4%;
+    gap: 7px;
+  }
+
+  .ks-logo-badge--hero {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-name {
+    font-size: 0.86rem;
+    letter-spacing: 0.12em;
+  }
+
+  .brand-sub {
+    font-size: 0.5rem;
+    letter-spacing: 0.09em;
+  }
+
+  .top-pillars {
+    right: 4%;
+    gap: 4px;
+    font-size: 0.56rem;
+    letter-spacing: 0.07em;
+  }
+
+  .exp-hud-pill {
+    padding: 7px 4px;
+    font-size: 0.6rem;
+  }
+
+  .sf-fan {
+    gap: 9px;
+    padding: 4px 6px;
+  }
+
+  .sf-back-handle {
+    font-size: 0.9rem;
   }
 }

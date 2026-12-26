@@ -899,13 +899,13 @@ if (canvas) {
     edugeniusLoaded = true;
     drawExperienceScreen(activeJobIndex);
   };
-  edugeniusImg.src = "assets/logo-edugenius.png?v=5";
+  edugeniusImg.src = "assets/logo-edugenius.webp?v=57";
 
   ksLogoImg.onload = () => {
     ksLogoLoaded = true;
     drawExperienceScreen(activeJobIndex);
   };
-  ksLogoImg.src = "assets/ks-logo-mark.png?v=37";
+  ksLogoImg.src = "assets/ks-logo-mark.webp?v=37";
 
   drawExperienceScreen(0);
 

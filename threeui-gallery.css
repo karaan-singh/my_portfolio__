@@ -1,6 +1,6 @@
 /* ==========================================================================
-   THREEUI <Gallery /> — EXACT AUTHORED SHARED & COMPONENT STYLES
-   Source: src/shaders/threeui.css + src/shaders/gallery/gallery.css
+   THREEUI <SylvaLivingWorldScene variant="living-green" /> — EDUCATION STYLES
+   (Preserved intact for 02 · Education)
    ========================================================================== */
 
 .threeui-mount,
@@ -18,36 +18,6 @@
   isolation: isolate;
   background: #030304;
 }
-
-.threeui-background > canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.threeui-background.gallery {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background-color: #eae0d1;
-  background-image: radial-gradient(rgba(26, 24, 22, 0.13) 1px, transparent 1px);
-  background-size: 28px 28px;
-  pointer-events: none;
-}
-
-.gallery__canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* ==========================================================================
-   THREEUI <SylvaLivingWorldScene variant="living-green" /> — AUTHORED STYLES
-   ========================================================================== */
 
 .threeui-background.sylva-living-world-scene {
   position: absolute;
@@ -74,7 +44,6 @@
   opacity: 1;
 }
 
-/* Full-bleed .shader-frame inside 02 · Education */
 .shader-frame.edu-sylva-frame {
   position: absolute;
   inset: 0;
@@ -91,143 +60,317 @@
 }
 
 /* ==========================================================================
-   PORTFOLIO TECH STACK SHOWCASE SECTION — HOSTING <div class="shader-frame">
+   04. TECH STACK — EDITORIAL TECHNOLOGY ATELIER (Warm Parchment & Ivory)
+   Pure CSS / SVG / GPU Marquee — Zero WebGL Overhead
    ========================================================================== */
 
-/* Clean linear section handoff from 03 · Experience -> 04 · Tech Stack (zero negative-margin scroll trap) */
 .tech-handoff-track {
   position: relative;
   z-index: 5;
   margin-top: 0;
 }
 
-.tech-handoff-runway {
-  display: none;
-  height: 0;
-  pointer-events: none;
-}
-
 .tech-stack-section {
   position: relative;
   top: auto;
   background-color: #eae0d1;
-  background-image: radial-gradient(rgba(26, 24, 22, 0.13) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-image:
+    radial-gradient(rgba(26, 24, 22, 0.12) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 250, 240, 0.55) 0%, transparent 72%);
+  background-size: 26px 26px, 100% 100%;
   color: #1a1816;
   border-top: 1px solid rgba(26, 24, 22, 0.12);
-  padding: clamp(44px, 5.5vh, 68px) 0 clamp(56px, 6.5vh, 80px);
+  padding: clamp(56px, 8vh, 96px) clamp(16px, 4vw, 52px) clamp(68px, 9vh, 108px);
   overflow: clip;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-optical-sizing: auto;
 }
 
-.tech-stack-inner {
-  width: min(94vw, 1360px);
+.tech-atelier-inner {
+  width: min(100%, 1240px);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(10px, 1.6vh, 18px);
+  gap: clamp(24px, 3.4vh, 36px);
 }
 
-/* Open-air full-bleed <div class="shader-frame"><Gallery ... /></div> stage:
-   3D curved panels orbit 360° AROUND the centered editorial typography */
-.shader-frame {
-  --edge-gutter: max(20px, calc((100vw - min(94vw, 1360px)) / 2));
-  position: relative;
+/* ---------- Header ---------- */
+.tech-atelier-header {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  gap: 10px;
+}
+
+.tech-atelier-kicker {
+  margin-bottom: 4px;
+}
+
+.tech-atelier-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  min-height: clamp(640px, 78vh, 770px);
-  padding: clamp(24px, 3.6vh, 40px) var(--edge-gutter) clamp(104px, 13vh, 134px);
-  border-radius: 0;
-  overflow: visible;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  cursor: grab;
-  user-select: none;
-  touch-action: pan-y;
+  gap: 14px 24px;
 }
 
-.shader-frame .threeui-background.gallery {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: transparent;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
-}
-
-/* Centered 3D ribbon layers (rotate dead-center across the full stage) */
-.shader-frame .threeui-background.gallery--back {
-  z-index: 1;
-}
-
-.shader-frame .threeui-background.gallery--front {
-  z-index: 4;
-}
-
-.shader-frame:active {
-  cursor: grabbing;
-}
-
-/* Minimal single-line "My Technologies" heading tucked cleanly top-left */
-.tech-centerpiece {
-  position: relative;
-  z-index: 7;
-  pointer-events: none;
-  padding: 0;
-  background: none;
-}
-
-.tech-minimal-title {
+.tech-atelier-title {
   margin: 0;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(2rem, 3.1vw, 2.85rem);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.01em;
-  color: #151310;
+  font-size: clamp(2.1rem, 4.4vw, 3.65rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: #1a1816;
 }
 
-/* Clean centered single-row Category Filter Bar between 3D ribbon and circular logo orbit */
+.tech-atelier-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: #8f6a2e;
+}
+
+.tech-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(248, 243, 234, 0.88);
+  border: 1px solid rgba(154, 116, 54, 0.34);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #6d5022;
+  white-space: nowrap;
+}
+
+/* ---------- Dual Opposing Velocity Marquees ---------- */
+.tech-marquee-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.tech-marquee-row {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+.tech-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  padding-right: 12px;
+  animation: techMarqueeScroll 44s linear infinite;
+  will-change: transform;
+}
+
+.tech-marquee-track--reverse {
+  animation-direction: reverse;
+  animation-duration: 50s;
+}
+
+.tech-marquee-wrap:hover .tech-marquee-track,
+.tech-marquee-wrap:focus-within .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes techMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tech-chip {
+  --chip-accent: #8f6a2e;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 24, 22, 0.12);
+  background: #f8f3ea;
+  box-shadow: 0 4px 14px rgba(26, 24, 22, 0.06);
+  color: #1a1816;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tech-chip img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.tech-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--chip-accent);
+  box-shadow: 0 8px 20px rgba(26, 24, 22, 0.11);
+}
+
+/* ---------- Featured Interactive Spotlight Plaque ---------- */
+.tech-spotlight-card {
+  --spot-accent: #3776ab;
+  position: relative;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(252, 248, 241, 0.96) 0%, rgba(244, 236, 224, 0.94) 100%);
+  border: 1px solid rgba(154, 116, 54, 0.28);
+  box-shadow:
+    0 18px 44px rgba(26, 24, 22, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+}
+
+.tech-spotlight-card.is-pulsing {
+  animation: techSpotPulse 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes techSpotPulse {
+  0% {
+    opacity: 0.72;
+    transform: translateY(4px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tech-spotlight-logo {
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+  background: #efe7da;
+  border: 1px solid rgba(26, 24, 22, 0.10);
+  display: grid;
+  place-items: center;
+  padding: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.tech-spotlight-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tech-spotlight-body {
+  min-width: 0;
+}
+
+.tech-spotlight-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 3px;
+}
+
+.tech-spotlight-cat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8f6a2e;
+}
+
+.tech-spotlight-idx {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #6b6154;
+}
+
+.tech-spotlight-name {
+  margin: 0 0 4px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #1a1816;
+}
+
+.tech-spotlight-desc {
+  margin: 0;
+  font-size: clamp(0.96rem, 1.15vw, 1.06rem);
+  font-weight: 500;
+  line-height: 1.48;
+  color: #4a4238;
+  max-width: 62ch;
+}
+
+.tech-spotlight-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tech-spot-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(26, 24, 22, 0.18);
+  background: #f8f3ea;
+  color: #1a1816;
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.tech-spot-btn:hover {
+  background: #1a1816;
+  border-color: #1a1816;
+  color: #f5ede0;
+  transform: translateY(-1px);
+}
+
+/* ---------- Category Filter Bar ---------- */
 .tech-filter-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
   margin: 0 auto;
-  pointer-events: auto;
-  user-select: none;
-  -webkit-user-select: none;
 }
 
 .tech-filter-btn {
-  padding: 7px 13px;
+  padding: 8px 15px;
   border-radius: 999px;
   border: 1px solid rgba(26, 24, 22, 0.18);
-  background: rgba(248, 243, 234, 0.9);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: #f8f3ea;
   color: #2e2924;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.65rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
-  transition:
-    background-color 0.16s ease,
-    color 0.16s ease,
-    border-color 0.16s ease,
-    transform 0.16s ease;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
 .tech-filter-btn:hover {
-  border-color: rgba(26, 24, 22, 0.45);
+  border-color: #9a7436;
   transform: translateY(-1px);
 }
 
@@ -238,386 +381,180 @@
 }
 
 .tech-filter-btn span {
-  opacity: 0.62;
-  margin-left: 4px;
+  opacity: 0.65;
+  margin-left: 5px;
   font-weight: 500;
 }
 
-/* Floating Active Technology Spotlight Card anchored at bottom-left of the stage */
-.tech-spotlight-card {
-  position: absolute;
-  left: var(--edge-gutter);
-  bottom: 14px;
-  z-index: 8;
-  width: min(400px, calc(100vw - 40px));
+/* ---------- Precision Responsive Technology Grid ---------- */
+.tech-grid {
   display: grid;
-  grid-template-columns: 60px minmax(0, 1fr);
-  align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
-  border-radius: 20px;
-  background: rgba(248, 243, 234, 0.94);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(26, 24, 22, 0.15);
-  box-shadow: 0 18px 42px rgba(20, 16, 12, 0.12);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.tech-spotlight-logo {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
-  background: #efe7da;
-  border: 1px solid rgba(26, 24, 22, 0.10);
-  display: grid;
-  place-items: center;
-  padding: 11px;
-}
-
-.tech-spotlight-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.tech-spotlight-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 3px;
-}
-
-.tech-spotlight-cat {
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #8f6a2e;
-}
-
-.tech-spotlight-idx {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: #6f695f;
-}
-
-.tech-spotlight-name {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.55rem;
-  font-weight: 600;
-  line-height: 1.06;
-  color: #151310;
-  margin: 0 0 4px;
-}
-
-.tech-spotlight-desc {
-  margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.48;
-  color: #46423c;
-}
-
-/* ==========================================================================
-   ROTATING 3D CIRCULAR REAL-LOGO ORBIT DIAL BELOW <Gallery />
-   ========================================================================== */
-
-.tech-orbit-stage {
+.tech-tile {
+  --tile-accent: #8f6a2e;
   position: relative;
-  width: 100%;
-  height: 318px;
-  margin-top: 0;
-  border-radius: 0;
-  background: transparent;
-  border: 0;
-  overflow: visible;
-  cursor: grab;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-y;
-}
-
-.tech-orbit-stage:active {
-  cursor: grabbing;
-}
-
-/* Engraved elliptical orbital rings matching Vantrix architectural draftsmanship */
-.tech-orbit-guide {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1px dashed rgba(20, 18, 15, 0.16);
-  pointer-events: none;
-  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-}
-
-.tech-orbit-guide--outer {
-  width: min(90%, 1100px);
-  height: 214px;
-}
-
-.tech-orbit-guide--inner {
-  width: min(58%, 700px);
-  height: 128px;
-  border-style: solid;
-  border-color: rgba(20, 18, 15, 0.09);
-}
-
-.tech-orbit-guide--inner.is-single {
-  opacity: 0;
-}
-
-/* Center Hub (z-index: 50 so back-half logos pass behind it and front-half logos pass in front!) */
-.tech-orbit-hub {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 50;
-  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 12px 22px 10px;
-  border-radius: 999px;
-  background: rgba(248, 243, 234, 0.95);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(26, 24, 22, 0.15);
-  box-shadow:
-    0 14px 34px rgba(20, 16, 12, 0.11),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  pointer-events: none;
-}
-
-.tech-orbit-hub__logo {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-}
-
-.tech-orbit-hub__logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.tech-orbit-hub__name {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.24rem;
-  font-weight: 600;
-  line-height: 1;
-  color: #151310;
-  white-space: nowrap;
-}
-
-.tech-orbit-hub__hint {
-  font-size: 0.52rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: #777167;
-  white-space: nowrap;
-}
-
-.tech-orbit-nodes {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-/* Pure Real-Logo Circular Medallion */
-.tech-orbit-node {
-  --accent: #181613;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 52px;
-  height: 52px;
-  margin-left: -26px;
-  margin-top: -26px;
-  padding: 10px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(26, 24, 22, 0.14);
+  justify-content: center;
+  gap: 9px;
+  min-height: 98px;
+  padding: 14px 10px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(26, 24, 22, 0.11);
   background: #f8f3ea;
   box-shadow:
-    0 10px 24px rgba(18, 15, 11, 0.11),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  display: grid;
-  place-items: center;
+    0 6px 18px rgba(26, 24, 22, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: #1a1816;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  text-align: center;
   cursor: pointer;
-  pointer-events: auto;
-  user-select: none;
-  -webkit-user-select: none;
-  will-change: transform, opacity;
   transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.2s ease,
     box-shadow 0.2s ease,
     background-color 0.2s ease;
 }
 
-.tech-orbit-node img {
+.tech-tile::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--tile-accent);
+  opacity: 0;
+  transform: scaleX(0.5);
+  transition: opacity 0.2s ease, transform 0.22s ease;
+}
+
+.tech-tile:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--tile-accent) 55%, rgba(26, 24, 22, 0.2));
+  box-shadow: 0 12px 26px rgba(26, 24, 22, 0.10);
+  background: #fdfaf5;
+}
+
+.tech-tile:hover::after,
+.tech-tile.is-active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.tech-tile.is-active {
+  border-color: #9a7436;
+  background: #ffffff;
+  box-shadow:
+    0 12px 28px rgba(154, 116, 54, 0.18),
+    0 0 0 2px rgba(154, 116, 54, 0.24);
+}
+
+.tech-tile__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #efe7da;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+}
+
+.tech-tile__icon img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
 }
 
-/* Crisp floating tooltip pill ONLY on hover or active focus */
-.tech-orbit-node::after {
-  content: attr(data-name);
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translate(-50%, 4px) scale(0.92);
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #161411;
-  color: #faf7f0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.62rem;
+.tech-tile__name {
+  font-size: 0.92rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  line-height: 1.12;
+  color: #1a1816;
+  overflow-wrap: anywhere;
 }
 
-.tech-orbit-node:hover {
-  z-index: 120 !important;
-  opacity: 1 !important;
-  border-color: var(--accent);
-  box-shadow:
-    0 14px 30px rgba(18, 15, 11, 0.20),
-    0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+/* Mobile Compact Expand Control */
+.tech-expand-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
 }
 
-.tech-orbit-node:hover::after,
-.tech-orbit-node.is-active::after {
-  opacity: 1;
-  transform: translate(-50%, 0) scale(1);
-}
-
-.tech-orbit-node.is-active {
-  z-index: 110 !important;
-  opacity: 1 !important;
-  border-color: var(--accent);
-  background: #ffffff;
-  box-shadow:
-    0 14px 32px rgba(18, 15, 11, 0.22),
-    0 0 0 3.5px color-mix(in srgb, var(--accent) 34%, transparent);
-}
-
-.tech-orbit-node.is-hidden {
+.tech-expand-wrap[hidden] {
   display: none;
 }
 
+.tech-expand-btn {
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid #9a7436;
+  background: #1a1816;
+  color: #f5ede0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1099px) {
+  .tech-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 780px) {
-  .shader-frame {
-    min-height: 690px;
-    padding: 24px var(--edge-gutter) 124px;
+  .tech-stack-section {
+    padding: 48px 14px 56px;
   }
 
-  .tech-centerpiece {
-    padding: 0;
+  .tech-atelier-inner {
+    gap: 18px;
+  }
+
+  .tech-atelier-title {
+    font-size: clamp(1.85rem, 7.6vw, 2.5rem);
+  }
+
+  .tech-stat-pill {
+    font-size: 0.62rem;
+    padding: 6px 12px;
   }
 
   .tech-spotlight-card {
-    left: var(--edge-gutter);
-    right: var(--edge-gutter);
-    bottom: 12px;
-    width: auto;
-    padding: 12px 14px;
-    grid-template-columns: 50px minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 12px 14px;
+    padding: 16px;
+    border-radius: 18px;
   }
 
   .tech-spotlight-logo {
-    width: 50px;
-    height: 50px;
-    padding: 8px;
+    width: 56px;
+    height: 56px;
+    padding: 9px;
+    border-radius: 14px;
   }
 
-  .tech-orbit-stage {
-    height: 246px;
+  .tech-spotlight-nav {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    border-top: 1px solid rgba(26, 24, 22, 0.08);
+    padding-top: 10px;
   }
 
-  .tech-orbit-node {
-    width: 44px;
-    height: 44px;
-    margin-left: -22px;
-    margin-top: -22px;
-    padding: 8px;
-  }
-
-  .tech-orbit-hub {
-    padding: 9px 16px 8px;
-  }
-
-  .tech-orbit-hub__hint {
-    display: none;
-  }
-}
-
-/* Global Cormorant Garamond Optical Sizing in Tech Stack */
-.tech-stack-section,
-.tech-filter-btn,
-.tech-spotlight-card,
-.tech-orbit-hub {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-optical-sizing: auto;
-}
-
-.tech-filter-btn {
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-}
-
-.tech-spotlight-cat {
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-
-.tech-spotlight-desc {
-  font-size: 0.98rem;
-  font-weight: 500;
-  line-height: 1.48;
-}
-
-.tech-orbit-hub__name {
-  font-size: 1.02rem;
-  font-weight: 600;
-}
-
-.tech-orbit-hub__hint {
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-}
-
-/* Mobile Responsive Tech Stack Polish (Placed after global typography tuning) */
-@media (max-width: 780px) {
-  .tech-stack-section {
-    padding: 20px 0 42px;
-  }
-
-  .shader-frame {
-    min-height: clamp(470px, 64dvh, 560px);
-    padding: 18px var(--edge-gutter) 114px;
-  }
-
-  .tech-minimal-title {
-    font-size: clamp(1.75rem, 7vw, 2.2rem);
+  .tech-spot-btn {
+    width: 42px;
+    height: 42px;
   }
 
   .tech-filter-bar {
@@ -637,60 +574,51 @@
 
   .tech-filter-btn {
     flex-shrink: 0;
-    font-size: 0.76rem;
-    padding: 7px 12px;
+    font-size: 0.74rem;
+    padding: 8px 13px;
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tech-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
   }
 
-  .tech-spotlight-card {
-    padding: 11px 13px;
-    border-radius: 16px;
-    grid-template-columns: 46px minmax(0, 1fr);
-    gap: 11px;
-    bottom: 8px;
+  .tech-grid.is-compact .tech-tile:nth-child(n + 19) {
+    display: none;
   }
 
-  .tech-spotlight-logo {
-    width: 46px;
-    height: 46px;
-    padding: 7px;
-    border-radius: 12px;
+  .tech-tile {
+    min-height: 86px;
+    padding: 11px 6px 10px;
+    gap: 7px;
+    border-radius: 14px;
   }
 
-  .tech-spotlight-cat {
-    font-size: 0.66rem;
+  .tech-tile__icon {
+    width: 34px;
+    height: 34px;
+    padding: 5px;
   }
 
-  .tech-spotlight-name {
-    font-size: 1.28rem;
+  .tech-tile__name {
+    font-size: 0.8rem;
   }
+}
 
-  .tech-spotlight-desc {
-    font-size: 0.86rem;
-    line-height: 1.38;
+@media (max-width: 340px) {
+  .tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .tech-orbit-stage {
-    height: 224px;
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-track {
+    animation: none;
   }
-
-  .tech-orbit-node {
-    width: 36px;
-    height: 36px;
-    margin-left: -18px;
-    margin-top: -18px;
-    padding: 6px;
-  }
-
-  .tech-orbit-hub {
-    padding: 7px 14px 6px;
-  }
-
-  .tech-orbit-hub__logo {
-    width: 28px;
-    height: 28px;
-  }
-
-  .tech-orbit-hub__name {
-    font-size: 0.92rem;
+  .tech-spotlight-card.is-pulsing {
+    animation: none;
   }
 }

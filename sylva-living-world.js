@@ -19,7 +19,8 @@
   host.style.background = BACKGROUND;
 
   const extraParams = window.__sylvaExtraQuery || "";
-  const targetSrc = `assets/sylva/living-green-scene.html?embedded=1&v=30${extraParams}`;
+  const mobileOpt = window.innerWidth <= 780 && !extraParams.includes("blades=") ? "&blades=42000" : "";
+  const targetSrc = `assets/sylva/living-green-scene.html?embedded=1&v=57${mobileOpt}${extraParams}`;
   const iframe = document.createElement("iframe");
   iframe.id = "eduSylvaFrame";
   iframe.className = "sylva-living-world-scene__frame";
