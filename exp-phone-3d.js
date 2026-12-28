@@ -243,7 +243,7 @@ if (canvas) {
       ctx.roundRect(-14, -14, 28, 28, 5);
       ctx.fill();
       ctx.fillStyle = "#18181b";
-      ctx.font = '800 18px "Cormorant Garamond", Georgia, serif';
+      ctx.font = '800 18px "Bricolage Grotesque", sans-serif';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("JS", 1.5, 2.5);
@@ -262,7 +262,7 @@ if (canvas) {
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = "#bbf7d0";
-      ctx.font = '700 13px "Cormorant Garamond", Georgia, serif';
+      ctx.font = '700 13px "Bricolage Grotesque", sans-serif';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("JS", 0, 1);
@@ -354,7 +354,7 @@ if (canvas) {
       ctx.fill();
     } else if (key === "cpp") {
       ctx.fillStyle = accent;
-      ctx.font = '800 16px "Cormorant Garamond", Georgia, serif';
+      ctx.font = '800 16px "Bricolage Grotesque", sans-serif';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("C++", 0, 1);
@@ -580,7 +580,7 @@ if (canvas) {
 
     // Top Foldable OS Status Bar
     ictx.fillStyle = "rgba(255, 255, 255, 0.90)";
-    ictx.font = '600 25px "Cormorant Garamond", Georgia, serif';
+    ictx.font = '600 25px "Bricolage Grotesque", sans-serif';
     ictx.textAlign = "left";
     ictx.fillText("9:41  ·  KARAN.DEV", 64, 56);
 
@@ -591,7 +591,7 @@ if (canvas) {
     ictx.fill();
 
     ictx.fillStyle = th.accent;
-    ictx.font = '700 25px "Cormorant Garamond", Georgia, serif';
+    ictx.font = '700 25px "Bricolage Grotesque", sans-serif';
     ictx.textAlign = "right";
     ictx.fillText(`EXPERIENCE  ${exp.num} / 03`, W - 64, 56);
     ictx.textAlign = "left";
@@ -615,18 +615,18 @@ if (canvas) {
     ictx.stroke();
 
     ictx.fillStyle = th.accent;
-    ictx.font = '600 22px "Cormorant Garamond", Georgia, serif';
+    ictx.font = '600 22px "Bricolage Grotesque", sans-serif';
     ictx.fillText(exp.tag, 90, 139);
 
     // Company Logo + Name Lockup
     drawCompanyLogo(ictx, exp.logoType, 64, 198, 128, th);
 
     ictx.fillStyle = th.accent;
-    ictx.font = '700 28px "Cormorant Garamond", Georgia, serif';
+    ictx.font = '700 28px "Fraunces", Georgia, serif';
     ictx.fillText(exp.company, 218, 248);
 
     ictx.fillStyle = "rgba(255, 255, 255, 0.74)";
-    ictx.font = '500 22px "Cormorant Garamond", Georgia, serif';
+    ictx.font = '500 22px "Bricolage Grotesque", sans-serif';
     ictx.fillText(exp.period, 218, 286);
 
     ictx.fillStyle = th.accent;
@@ -634,7 +634,7 @@ if (canvas) {
 
     // Bold Editorial Role Title
     ictx.fillStyle = "#ffffff";
-    ictx.font = '600 88px "Cormorant Garamond", Georgia, serif';
+    ictx.font = '600 88px "Fraunces", Georgia, serif';
     exp.role.split("\n").forEach((line, i) => {
       ictx.fillText(line, 64, 456 + i * 96);
     });
@@ -649,11 +649,11 @@ if (canvas) {
     ictx.stroke();
 
     ictx.fillStyle = th.accent;
-    ictx.font = '600 21px "Cormorant Garamond", Georgia, serif';
+    ictx.font = '600 21px "Bricolage Grotesque", sans-serif';
     ictx.fillText("ROLE OVERVIEW", 96, 674);
 
     ictx.fillStyle = "rgba(244, 247, 252, 0.92)";
-    ictx.font = '400 29px "Cormorant Garamond", Georgia, serif';
+    ictx.font = '400 29px "Fraunces", Georgia, serif';
     const words = exp.summary.split(" ");
     let lineText = "";
     let sy = 724;
@@ -685,7 +685,7 @@ if (canvas) {
     ictx.fill();
 
     ictx.fillStyle = "#ffffff";
-    ictx.font = '600 24px "Cormorant Garamond", Georgia, serif';
+    ictx.font = '600 24px "Bricolage Grotesque", sans-serif';
     ictx.fillText("KARAN SINGH  ·  JABALPUR, INDIA", 132, 952);
 
     // --- RIGHT PANE (x: 912 .. 1656): Key Impact Highlights + Colored Tech Stack ---
@@ -701,10 +701,10 @@ if (canvas) {
     ictx.stroke();
 
     ictx.fillStyle = th.accent;
-    ictx.font = '600 23px "Cormorant Garamond", Georgia, serif';
+    ictx.font = '600 23px "Bricolage Grotesque", sans-serif';
     ictx.fillText("KEY HIGHLIGHTS & IMPACT", RX + 34, 160);
 
-    ictx.font = '400 27px "Cormorant Garamond", Georgia, serif';
+    ictx.font = '400 27px "Bricolage Grotesque", sans-serif';
     exp.highlights.forEach((item, i) => {
       const hy = 224 + i * 82;
       ictx.fillStyle = th.accentSoft;
@@ -737,7 +737,7 @@ if (canvas) {
 
     // Technology Stack & Colored Symbols Grid (2 cols x 3 rows on Right Leaf for roomy readability!)
     ictx.fillStyle = th.accent;
-    ictx.font = '600 23px "Cormorant Garamond", Georgia, serif';
+    ictx.font = '600 23px "Bricolage Grotesque", sans-serif';
     ictx.fillText("TECHNOLOGIES & TOOLS USED", RX, 516);
 
     const cols = 2;
@@ -763,13 +763,13 @@ if (canvas) {
       drawTechIcon(ictx, tech.key, tx + 56, ty + cardH / 2, 30, tech.color, tech.accent);
 
       ictx.fillStyle = "#ffffff";
-      ictx.font = '600 28px "Cormorant Garamond", Georgia, serif';
+      ictx.font = '600 28px "Fraunces", Georgia, serif';
       ictx.textAlign = "left";
       ictx.textBaseline = "middle";
       ictx.fillText(tech.label, tx + 104, ty + cardH / 2 - 10);
 
       ictx.fillStyle = "rgba(255, 255, 255, 0.56)";
-      ictx.font = '500 18px "Cormorant Garamond", Georgia, serif';
+      ictx.font = '500 18px "Bricolage Grotesque", sans-serif';
       ictx.fillText("PRODUCTION STACK", tx + 104, ty + cardH / 2 + 18);
       ictx.textBaseline = "alphabetic";
     });
@@ -799,7 +799,7 @@ if (canvas) {
       } else {
         ictx.fillStyle = "rgba(255, 255, 255, 0.70)";
       }
-      ictx.font = '700 21px "Cormorant Garamond", Georgia, serif';
+      ictx.font = '700 21px "Bricolage Grotesque", sans-serif';
       ictx.textAlign = "center";
       ictx.fillText(label, bx + tabW / 2, barY + 39);
     });
@@ -839,12 +839,12 @@ if (canvas) {
 
     // Lockscreen Time & Portfolio Kicker
     octx.fillStyle = "rgba(255, 255, 255, 0.78)";
-    octx.font = '600 24px "Cormorant Garamond", Georgia, serif';
+    octx.font = '600 24px "Bricolage Grotesque", sans-serif';
     octx.textAlign = "center";
     octx.fillText("KARAN SINGH · EXPERIENCE", OW / 2, 134);
 
     octx.fillStyle = "#ffffff";
-    octx.font = '600 128px "Cormorant Garamond", Georgia, serif';
+    octx.font = '600 128px "Fraunces", Georgia, serif';
     octx.fillText("9:41", OW / 2, 266);
 
     // Center Active Role Widget Card on Cover Screen
@@ -859,17 +859,17 @@ if (canvas) {
     drawCompanyLogo(octx, exp.logoType, OW / 2 - 64, 382, 128, th);
 
     octx.fillStyle = th.accent;
-    octx.font = '700 25px "Cormorant Garamond", Georgia, serif';
+    octx.font = '700 25px "Bricolage Grotesque", sans-serif';
     octx.fillText(`${exp.num} / 03  ·  ${exp.company}`, OW / 2, 566);
 
     octx.fillStyle = "#ffffff";
-    octx.font = '600 54px "Cormorant Garamond", Georgia, serif';
+    octx.font = '600 54px "Fraunces", Georgia, serif';
     exp.role.split("\n").forEach((line, i) => {
       octx.fillText(line, OW / 2, 646 + i * 62);
     });
 
     octx.fillStyle = "rgba(255, 255, 255, 0.72)";
-    octx.font = '500 21px "Cormorant Garamond", Georgia, serif';
+    octx.font = '500 21px "Bricolage Grotesque", sans-serif';
     octx.fillText(exp.period, OW / 2, 766);
 
     // Bottom Unfold Prompt Pill
@@ -882,7 +882,7 @@ if (canvas) {
     octx.stroke();
 
     octx.fillStyle = th.accent;
-    octx.font = '700 22px "Cormorant Garamond", Georgia, serif';
+    octx.font = '700 22px "Bricolage Grotesque", sans-serif';
     octx.fillText("SCROLL TO UNFOLD", OW / 2, OH - 112);
 
     octx.fillStyle = "rgba(255, 255, 255, 0.45)";
@@ -1151,6 +1151,7 @@ if (canvas) {
   const handleExpUpdate = (unfoldProgress, jobIndex, active, expScrollNorm = 0) => {
     targetUnfold = Math.max(0, Math.min(1, unfoldProgress));
     targetScrollTilt = (expScrollNorm - 0.5) * 0.14;
+    const wasActive = isActiveOnScreen;
     isActiveOnScreen = Boolean(active);
 
     if (typeof jobIndex === "number" && jobIndex !== activeJobIndex && experiences[jobIndex]) {
@@ -1160,8 +1161,12 @@ if (canvas) {
       drawExperienceScreen(activeJobIndex);
     }
 
-    if (isActiveOnScreen) startLoop();
-    else stopLoop();
+    if (isActiveOnScreen) {
+      if (!wasActive) resizeRenderer();
+      startLoop();
+    } else {
+      stopLoop();
+    }
   };
 
   window.updateExpPhone3D = handleExpUpdate;

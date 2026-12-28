@@ -27,7 +27,11 @@
   --nav-height: 56px;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
-  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+
+  --font-body: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+
+  --font-editorial: var(--font-body);
 }
 
 *,
@@ -51,7 +55,7 @@ body {
   overscroll-behavior-y: none;
   background-color: var(--bg-base);
   color: var(--ink-primary);
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -200,7 +204,7 @@ body {
 }
 
 .brand-name {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.55cqw;
   font-weight: 500;
   letter-spacing: 0.22em;
@@ -414,7 +418,7 @@ body {
 .letter {
   position: absolute;
   display: block;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 0.78;
 }
@@ -465,7 +469,7 @@ body {
   padding: 0 2.5%;
   text-align: center;
   color: var(--ink-ivory);
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
 }
 
 .reality-top {
@@ -521,7 +525,7 @@ body {
 }
 
 .estd-year {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 2.05cqw;
   font-weight: 500;
   line-height: 1.1;
@@ -752,7 +756,7 @@ body {
   background: rgba(235, 224, 208, 0.72);
   backdrop-filter: blur(8px);
   color: var(--ink-secondary);
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -898,7 +902,7 @@ body {
 }
 
 .nav-brand-text {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 0.92rem;
   font-weight: 500;
   letter-spacing: 0.24em;
@@ -998,7 +1002,7 @@ body.nav-ready .nav-link {
 }
 
 .section-index {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -1044,7 +1048,7 @@ body.nav-ready .nav-link {
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 0.86rem;
   letter-spacing: 0.22em;
 }
@@ -1365,7 +1369,7 @@ body.nav-ready .nav-link {
 }
 
 .window-step-count {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.56rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -1442,7 +1446,7 @@ body.nav-ready .nav-link {
 }
 
 .glass-card h3 {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.72rem, 0.9vw, 0.88rem);
   font-weight: 600;
   line-height: 1.08;
@@ -1489,7 +1493,7 @@ body.nav-ready .nav-link {
 }
 
 .story-index {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.88rem;
   letter-spacing: 0.16em;
   color: rgba(248, 240, 228, 0.92);
@@ -1509,7 +1513,7 @@ body.nav-ready .nav-link {
 }
 
 .story-title {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 3.2vw, 2.95rem);
   font-weight: 500;
   line-height: 1.08;
@@ -1556,7 +1560,7 @@ body.nav-ready .nav-link {
 }
 
 .story-chapter h3 {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.6rem, 2.35vw, 2.15rem);
   font-weight: 600;
   line-height: 1.12;
@@ -1616,7 +1620,7 @@ body.nav-ready .nav-link {
 
 .chapter-motto {
   margin-top: 12px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.12rem, 1.45vw, 1.32rem) !important;
   font-style: italic;
   font-weight: 600;
@@ -1834,7 +1838,7 @@ body.nav-ready .nav-link {
 }
 
 .edu-index {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -1856,7 +1860,7 @@ body.nav-ready .nav-link {
 }
 
 .edu-title {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2.1rem, 3.5vw, 3.2rem);
   font-weight: 500;
   line-height: 1.04;
@@ -1866,7 +1870,7 @@ body.nav-ready .nav-link {
 }
 
 .edu-quote {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.08rem;
   font-style: italic;
   color: rgba(255, 242, 218, 0.92);
@@ -2083,7 +2087,7 @@ body.nav-ready .nav-link {
 }
 
 .plaque-title {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.36rem, 1.82vw, 1.74rem);
   font-weight: 600;
   letter-spacing: 0.09em;
@@ -2114,7 +2118,7 @@ body.nav-ready .nav-link {
 }
 
 .plaque-school {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.72rem, 0.86vw, 0.84rem);
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -2140,7 +2144,7 @@ body.nav-ready .nav-link {
 }
 
 .plaque-desc {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(0.78rem, 0.88vw, 0.86rem);
   font-weight: 400;
   line-height: 1.6;
@@ -2509,7 +2513,7 @@ body.nav-ready .nav-link {
 }
 
 .exp-hero-title {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.9rem, 3.2vw, 2.95rem);
   font-weight: 500;
   line-height: 1.05;
@@ -2581,7 +2585,7 @@ body.nav-ready .nav-link {
   border: none;
   background: transparent;
   color: rgba(255, 250, 242, 0.78);
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -2592,7 +2596,7 @@ body.nav-ready .nav-link {
 }
 
 .exp-hud-pill span {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   opacity: 0.8;
 }
 
@@ -2653,7 +2657,7 @@ img {
   gap: 9px;
   background: linear-gradient(160deg, #fdfcfb 0%, #f2ede6 100%);
   color: #202124;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
 }
 
 .ss-mail-bar {
@@ -2719,1013 +2723,6 @@ img {
 
 .ss-mail-lines i:nth-child(4) {
   width: 48%;
-}
-
-
-/* ==========================================================================
-   05. SOCIAL LINKS — FANNED PORTRAIT ARC + 3D 180° CARD FLIP ON HOVER
-   - Front face: Karan's full-bleed color-graded portraits fanned in an arch
-   - Hover / Focus: pops the card up & 3D-flips 180° to show Social ID & profile
-   ========================================================================== */
-
-.social-fan-section {
-  position: relative;
-  contain: layout style paint;
-  background: #e4d8c6;
-  color: #1a1816;
-  border-top: 1px solid rgba(26, 24, 22, 0.11);
-  padding: clamp(64px, 8.5vh, 104px) 0 clamp(88px, 11vh, 136px);
-  overflow: clip;
-}
-
-.sf-inner {
-  width: min(96vw, 1420px);
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* ---------- Centered Two-Line Editorial Header ("WHAT'S UP / ON SOCIALS") ---------- */
-.sf-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  margin-bottom: clamp(28px, 4.2vh, 48px);
-}
-
-.sf-kicker {
-  justify-content: center;
-  margin-bottom: 14px;
-}
-
-.sf-heading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 0;
-  color: #11110f;
-}
-
-.sf-heading-sans {
-  display: block;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(2.35rem, 4.7vw, 4.35rem);
-  font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-}
-
-.sf-heading-serif {
-  display: block;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(2.7rem, 5.4vw, 5.05rem);
-  font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  margin-top: 2px;
-}
-
-.sf-subhint {
-  margin: 14px 0 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(18, 18, 16, 0.54);
-}
-
-/* ---------- 8-Card Symmetrical Curved Fan Stage ---------- */
-.sf-fan-stage {
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.sf-fan {
-  --fan-open: 1;
-  --card-w: clamp(174px, 16.2vw, 242px);
-  --card-h: calc(var(--card-w) * 1.62);
-  --step: clamp(78px, 8.2vw, 126px);
-  --arch: clamp(8px, 0.85vw, 12px);
-  position: relative;
-  width: 100%;
-  height: calc(var(--card-h) + 226px);
-}
-
-.sf-fan-stage.scroll-reveal:not(.is-visible) .sf-fan {
-  --fan-open: 0.46;
-}
-
-/* Outer stationary hit-box in the fan (only grows/lifts on hover — zero flip jitter!) */
-.sf-card {
-  --part: 0px;
-  --x: calc(var(--d) * var(--step) * var(--fan-open, 1));
-  --y: calc(var(--d) * var(--d) * var(--arch) * var(--fan-open, 1));
-  --rot: calc(var(--d) * 6.3deg * var(--fan-open, 1));
-  position: absolute;
-  top: 72px;
-  left: 50%;
-  width: var(--card-w);
-  height: var(--card-h);
-  margin-left: calc(var(--card-w) * -0.5);
-  z-index: var(--z, 10);
-  text-decoration: none;
-  color: inherit;
-  outline: none;
-  perspective: 1350px;
-  transform-origin: 50% 112%;
-  transform: translate3d(calc(var(--x) + var(--part)), var(--y), 0) rotate(var(--rot));
-  transition:
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.38s ease;
-  will-change: transform;
-}
-
-/* Center apex portrait stands upright & elevated */
-.sf-card--crown {
-  --y: -8px;
-  --rot: 0deg;
-}
-
-.sf-fan.has-hover .sf-card:not(.is-hovered) {
-  filter: saturate(0.84) brightness(0.90);
-}
-
-/* Hovered card pops up out of the fan, straightens upright, and scales larger */
-.sf-card.is-hovered,
-.sf-card:focus-visible {
-  z-index: 95 !important;
-  transform:
-    translate3d(var(--x), calc(var(--y) - 40px), 0)
-    rotate(0deg)
-    scale(1.13);
-}
-
-/* ---------- Inner 3D 180° Flipper ---------- */
-.sf-flipper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  transition: transform 0.72s cubic-bezier(0.22, 1.15, 0.36, 1);
-  will-change: transform;
-}
-
-.sf-card.is-hovered .sf-flipper,
-.sf-card:focus-visible .sf-flipper {
-  transform: rotateY(180deg);
-}
-
-.sf-face {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 30px;
-  overflow: hidden;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-/* ---------- FRONT FACE: Full-Bleed Color-Graded Portrait ---------- */
-.sf-face--front {
-  background: #161618;
-  transform: rotateY(0deg);
-  box-shadow:
-    0 24px 52px rgba(14, 13, 11, 0.22),
-    0 0 0 1px rgba(18, 18, 16, 0.08);
-}
-
-.sf-face--front > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 18%;
-}
-
-.sf-corner-icon {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 2;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: rgba(12, 12, 14, 0.46);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: rgba(255, 255, 255, 0.94);
-}
-
-.sf-corner-icon svg {
-  width: 14px;
-  height: 14px;
-}
-
-/* ---------- BACK FACE: Flipped Social ID & Live Profile Card ---------- */
-.sf-face--back {
-  transform: rotateY(180deg);
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(165deg, #1d1712 0%, #100d0b 100%);
-  color: #f5ede0;
-  box-shadow:
-    0 34px 74px rgba(14, 10, 7, 0.42),
-    0 0 0 1.5px color-mix(in srgb, var(--brand) 65%, #e6c88a),
-    0 18px 48px var(--brand-glow, rgba(0, 0, 0, 0.3));
-}
-
-/* Diagonal glass reflection sheen across the flipped ID card */
-.sf-face--back::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    125deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.03) 32%,
-    transparent 54%
-  );
-}
-
-/* Top Half: Actual Social Media Profile Screenshot */
-.sf-back-shot {
-  position: relative;
-  width: 100%;
-  height: 54%;
-  overflow: hidden;
-  background: #0c0d11;
-  flex-shrink: 0;
-}
-
-.sf-back-shot::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 44px;
-  background: linear-gradient(180deg, transparent 0%, rgba(16, 17, 22, 0.92) 100%);
-  pointer-events: none;
-}
-
-.sf-back-shot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0%;
-  transition: object-position 2.2s ease 0.25s;
-}
-
-.sf-card.is-hovered .sf-back-shot img {
-  object-position: 50% 26%;
-}
-
-.sf-back-shot--mail {
-  background: #fbfaf7;
-  color: #202124;
-  padding: 12px 12px 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.sf-back-shot--mail .ss-mail-mock {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.sf-back-badge {
-  position: absolute;
-  top: 11px;
-  right: 11px;
-  z-index: 2;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgba(10, 11, 15, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid color-mix(in srgb, var(--brand) 65%, rgba(255, 255, 255, 0.3));
-  color: #ffffff;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.52rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-/* Bottom Half: Social ID Spotlight + Brand + Bio + CTA */
-.sf-back-info {
-  position: relative;
-  z-index: 2;
-  flex: 1;
-  padding: 11px 15px 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: left;
-}
-
-.sf-back-brand {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.sf-back-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  display: grid;
-  place-items: center;
-  background: color-mix(in srgb, var(--brand) 24%, rgba(255, 255, 255, 0.08));
-  color: var(--brand);
-  flex-shrink: 0;
-}
-
-.sf-back-icon svg {
-  width: 13px;
-  height: 13px;
-}
-
-.sf-back-platform {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: var(--brand);
-}
-
-.sf-back-handle {
-  margin: 2px 0 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.22rem, 1.45vw, 1.46rem);
-  font-weight: 600;
-  line-height: 1.06;
-  color: #ffffff;
-  overflow-wrap: anywhere;
-}
-
-.sf-back-note {
-  margin: 2px 0 4px;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.64rem;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.74);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.sf-back-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: var(--brand);
-  color: #ffffff;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-}
-
-/* Keep dark readable text on bright yellow Snapchat button */
-.sf-card[data-idx="6"] .sf-back-cta {
-  color: #141204;
-  text-shadow: none;
-}
-
-.sf-back-cta i {
-  font-style: normal;
-  font-size: 0.78rem;
-}
-
-/* ---------- Responsive Tablet & Mobile Grid (Tap to Flip!) ---------- */
-@media (max-width: 960px) {
-  .sf-fan {
-    height: auto;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    padding: 8px 12px;
-  }
-
-  .sf-card,
-  .sf-card--crown {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 10 / 16.2;
-    margin-left: 0;
-    transform: none;
-  }
-
-  .sf-card.is-hovered,
-  .sf-card:focus-visible {
-    transform: translateY(-6px) scale(1.03);
-  }
-}
-
-@media (max-width: 620px) {
-  .sf-fan {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sf-card,
-  .sf-flipper,
-  .sf-back-shot img {
-    transition: none !important;
-  }
-}
-
-
-/* ==========================================================================
-   06. HOBBIES — LANDO NORRIS–STYLE VERTICAL-TO-HORIZONTAL EDITORIAL GALLERY
-   - Smooth vertical-scroll-to-horizontal-pan across 13 asymmetric hobby prints
-   - Morphs from deep moss-olive (#373b32) -> warm sage-stone (#d1d2c9)
-   - Organic topographic contour lines + alternating Full-Color & Duotone prints
-   ========================================================================== */
-
-.hobbies-horizontal {
-  position: relative;
-  height: 380vh;
-  background: #1f1914;
-}
-
-.hb-sticky {
-  --hb-bg: rgb(31, 25, 20);
-  --hb-ink: rgb(245, 237, 224);
-  --hb-muted: rgb(196, 184, 166);
-  --hb-contour: rgba(230, 200, 138, 0.14);
-  --hb-duo: rgb(66, 54, 43);
-  --hb-border: rgba(230, 200, 138, 0.26);
-  --hb-sig: rgb(230, 200, 138);
-  position: sticky;
-  top: var(--nav-height);
-  width: 100%;
-  height: calc(100vh - var(--nav-height));
-  height: calc(100dvh - var(--nav-height));
-  min-height: 560px;
-  overflow: hidden;
-  background-color: var(--hb-bg);
-  color: var(--hb-ink);
-  cursor: grab;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.hb-sticky.is-dragging {
-  cursor: grabbing;
-}
-
-/* ---------- Organic Topographic Elevation Contour Lines ---------- */
-.hb-topo-wrap {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-}
-
-.hb-topo-svg {
-  position: absolute;
-  top: -6%;
-  left: 0;
-  width: 280vw;
-  height: 112%;
-  will-change: transform;
-}
-
-.hb-topo-svg path {
-  fill: none;
-  stroke: var(--hb-contour);
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-}
-
-/* ---------- Subtle Persistent Top-Left Section Kicker ---------- */
-.hb-hud-top {
-  position: absolute;
-  top: clamp(16px, 2.5vh, 26px);
-  left: clamp(22px, 3.4vw, 48px);
-  z-index: 8;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  pointer-events: none;
-}
-
-.hb-hud-idx {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--hb-ink);
-}
-
-.hb-hud-rule {
-  width: 34px;
-  height: 1px;
-  background: var(--hb-border);
-}
-
-.hb-hud-kicker {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--hb-muted);
-}
-
-/* ---------- Wide Horizontal Gallery Canvas ---------- */
-.hb-track {
-  position: relative;
-  z-index: 3;
-  width: 396vw;
-  height: 100%;
-  will-change: transform;
-}
-
-/* ---------- Editorial Serif Quote Blocks + Volt-Lime Handwritten Signature ---------- */
-.hb-quote-block {
-  position: absolute;
-  z-index: 4;
-  max-width: clamp(280px, 28vw, 410px);
-  pointer-events: none;
-}
-
-.hb-quote-text {
-  margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.45rem, 2.25vw, 2.18rem);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
-  color: var(--hb-muted);
-}
-
-.hb-quote-text strong {
-  font-weight: 600;
-  color: var(--hb-ink);
-}
-
-.hb-quote-sig {
-  display: inline-block;
-  margin-top: 10px;
-  font-family: "Sacramento", cursive;
-  font-size: clamp(1.75rem, 2.4vw, 2.3rem);
-  line-height: 1;
-  color: var(--hb-sig);
-  transform: rotate(-5deg);
-}
-
-/* ---------- Asymmetric Sharp-Cornered Editorial Hobby Print Cards ---------- */
-.hb-card {
-  --hb-px: 0px;
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  transform: translate3d(var(--hb-px), 0, 0);
-  will-change: transform;
-}
-
-/* Razor-sharp micro-kicker pinned right above top-left corner of each photo (exact Lando style) */
-.hb-meta {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--hb-muted);
-  white-space: nowrap;
-  transition: color 0.3s ease;
-}
-
-.hb-card:hover .hb-meta {
-  color: var(--hb-ink);
-}
-
-/* Sharp 0px-radius gallery print frame */
-.hb-frame {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 0;
-  background: var(--hb-duo);
-  box-shadow: 0 20px 46px rgba(10, 12, 8, 0.16);
-}
-
-.hb-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition:
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.55s ease,
-    opacity 0.55s ease,
-    mix-blend-mode 0.55s ease;
-}
-
-.hb-card:hover .hb-frame img {
-  transform: scale(1.045);
-}
-
-/* Muted Warm Monochrome Duotone Cards (bloom into 100% vivid full color on hover/center!) */
-.hb-card--duo .hb-frame img {
-  filter: grayscale(100%) sepia(24%) contrast(1.06) brightness(0.88);
-  opacity: 0.9;
-}
-
-.hb-card--duo:hover .hb-frame img {
-  filter: grayscale(0%) sepia(0%) contrast(1.02) brightness(1);
-  opacity: 1;
-}
-
-/* Subtle bottom editorial story reveal on hover */
-.hb-caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 28px 16px 14px;
-  background: linear-gradient(180deg, rgba(12, 14, 10, 0) 0%, rgba(12, 14, 10, 0.84) 55%, rgba(12, 14, 10, 0.94) 100%);
-  color: #f4f5ef;
-  opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.35s ease,
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.hb-card:hover .hb-caption {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.hb-caption h3 {
-  margin: 0 0 3px;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.28rem;
-  font-weight: 600;
-  line-height: 1.05;
-  color: #ffffff;
-}
-
-.hb-caption p {
-  margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.66rem;
-  line-height: 1.44;
-  color: rgba(244, 245, 239, 0.84);
-}
-
-/* ---------- Individual Spatial Coordinates Across the 396vw Gallery ---------- */
-/* 01. Football (Upper-left portrait, full color) */
-.hb-card--1 {
-  left: 6vw;
-  top: 10%;
-  width: clamp(175px, 15.5vw, 238px);
-}
-.hb-card--1 .hb-frame {
-  aspect-ratio: 3 / 3.7;
-  max-height: 36vh;
-}
-.hb-card--1 .hb-frame img {
-  object-position: 50% 62%;
-}
-
-/* 02. Photography (Lower-left offset square, duotone) */
-.hb-card--2 {
-  left: 15vw;
-  top: 54%;
-  width: clamp(190px, 17.5vw, 268px);
-}
-.hb-card--2 .hb-frame {
-  aspect-ratio: 1.08 / 1;
-  max-height: 33vh;
-}
-.hb-card--2 .hb-frame img {
-  object-position: 50% 24%;
-}
-
-/* Opening Editorial Quote + Signature (exact Lando Image 1 upper-center position) */
-.hb-quote--1 {
-  left: 42vw;
-  top: 8%;
-}
-
-/* 03. Bike Riding (Giant lower-center hero square, full color — exact Miami GP scale & position) */
-.hb-card--3 {
-  left: 42vw;
-  top: 31%;
-  width: clamp(290px, 32vw, 480px);
-}
-.hb-card--3 .hb-frame {
-  aspect-ratio: 1.04 / 1;
-  max-height: 55vh;
-}
-.hb-card--3 .hb-frame img {
-  object-position: 56% 52%;
-}
-
-/* 04. Music (Upper floating square, duotone — exact Monaco 2023 position in Image 2) */
-.hb-card--4 {
-  left: 93vw;
-  top: 9%;
-  width: clamp(165px, 14vw, 214px);
-}
-.hb-card--4 .hb-frame {
-  aspect-ratio: 1 / 1.05;
-  max-height: 30vh;
-}
-.hb-card--4 .hb-frame img {
-  object-position: 50% 26%;
-}
-
-/* 05. Anime (Center feature print, full color — exact Britain 2025 helmet position in Image 2) */
-.hb-card--5 {
-  left: 109vw;
-  top: 44%;
-  width: clamp(235px, 21.5vw, 330px);
-}
-.hb-card--5 .hb-frame {
-  aspect-ratio: 1.18 / 1;
-  max-height: 38vh;
-}
-.hb-card--5 .hb-frame img {
-  object-position: 50% 26%;
-}
-
-/* 06. Manga (Upper-right vertical print, duotone — exact High Performance Gala position in Image 2) */
-.hb-card--6 {
-  left: 145vw;
-  top: 13%;
-  width: clamp(168px, 14.5vw, 220px);
-}
-.hb-card--6 .hb-frame {
-  aspect-ratio: 3 / 3.45;
-  max-height: 32vh;
-}
-
-/* 07. Coding (Lower-right sunlit studio frame, full color) */
-.hb-card--7 {
-  left: 155vw;
-  top: 51%;
-  width: clamp(215px, 19vw, 290px);
-}
-.hb-card--7 .hb-frame {
-  aspect-ratio: 1.24 / 1;
-  max-height: 32vh;
-}
-
-/* 08. Reading (Upper-left portrait, full color) */
-.hb-card--8 {
-  left: 193vw;
-  top: 10%;
-  width: clamp(180px, 15.6vw, 238px);
-}
-.hb-card--8 .hb-frame {
-  aspect-ratio: 3 / 3.7;
-  max-height: 36vh;
-}
-.hb-card--8 .hb-frame img {
-  object-position: 50% 48%;
-}
-
-/* 09. Teaching (Lower-left square, duotone) */
-.hb-card--9 {
-  left: 204vw;
-  top: 55%;
-  width: clamp(195px, 17.5vw, 265px);
-}
-.hb-card--9 .hb-frame {
-  aspect-ratio: 1.08 / 1;
-  max-height: 33vh;
-}
-.hb-card--9 .hb-frame img {
-  object-position: 50% 34%;
-}
-
-/* Second Editorial Mini-Quote */
-.hb-quote--2 {
-  left: 238vw;
-  top: 9%;
-}
-
-/* 10. Travelling (Second giant hero square, full color) */
-.hb-card--10 {
-  left: 238vw;
-  top: 30%;
-  width: clamp(285px, 31vw, 468px);
-}
-.hb-card--10 .hb-frame {
-  aspect-ratio: 1.04 / 1;
-  max-height: 55vh;
-}
-.hb-card--10 .hb-frame img {
-  object-position: 50% 42%;
-}
-
-/* 11. Cooking (Upper floating square, duotone) */
-.hb-card--11 {
-  left: 290vw;
-  top: 10%;
-  width: clamp(175px, 15vw, 228px);
-}
-.hb-card--11 .hb-frame {
-  aspect-ratio: 1 / 1.04;
-  max-height: 31vh;
-}
-
-/* 12. Exploring (Lower-center medium portrait, full color) */
-.hb-card--12 {
-  left: 314vw;
-  top: 47%;
-  width: clamp(200px, 17.8vw, 270px);
-}
-.hb-card--12 .hb-frame {
-  aspect-ratio: 3 / 3.7;
-  max-height: 39vh;
-}
-.hb-card--12 .hb-frame img {
-  object-position: 50% 22%;
-}
-
-/* 13. Swimming (Finale feature square, full color) */
-.hb-card--13 {
-  left: 353vw;
-  top: 21%;
-  width: clamp(255px, 24.5vw, 372px);
-}
-.hb-card--13 .hb-frame {
-  aspect-ratio: 1 / 1.05;
-  max-height: 48vh;
-}
-.hb-card--13 .hb-frame img {
-  object-position: 50% 42%;
-}
-
-/* ---------- Bottom Lando-Style Framed Counter & Quick-Jump Bar ---------- */
-.hb-hud-bottom {
-  position: absolute;
-  bottom: clamp(14px, 2.4vh, 24px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 8;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.hb-counter-box {
-  display: inline-flex;
-  align-items: stretch;
-  border: 1px solid var(--hb-border);
-  font-family: "Cormorant Garamond", Georgia, serif;
-}
-
-.hb-counter-num {
-  padding: 6px 11px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--hb-ink);
-  border-right: 1px solid var(--hb-border);
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hb-counter-name {
-  padding: 6px 13px;
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--hb-muted);
-  min-width: 118px;
-  text-align: center;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hb-ticks {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.hb-tick {
-  width: 14px;
-  height: 14px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-
-.hb-tick::after {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--hb-border);
-  transition: transform 0.25s ease, background-color 0.25s ease;
-}
-
-.hb-tick.is-active::after {
-  background: var(--hb-ink);
-  transform: scale(1.55);
-}
-
-.hb-progress-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--hb-border);
-  z-index: 8;
-}
-
-.hb-progress-fill {
-  width: 100%;
-  height: 100%;
-  background: var(--hb-sig);
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
-@media (max-width: 820px) {
-  .hobbies-horizontal {
-    height: 620vh;
-  }
-
-  .hb-track {
-    width: 680vw;
-  }
-
-  .hb-card--1  { left: 8vw;   width: 48vw; }
-  .hb-card--2  { left: 44vw;  width: 50vw; }
-  .hb-quote--1 { left: 106vw; max-width: 74vw; }
-  .hb-card--3  { left: 106vw; width: 74vw; }
-  .hb-card--4  { left: 194vw; width: 46vw; }
-  .hb-card--5  { left: 230vw; width: 62vw; }
-  .hb-card--6  { left: 304vw; width: 46vw; }
-  .hb-card--7  { left: 340vw; width: 50vw; }
-  .hb-card--8  { left: 404vw; width: 48vw; }
-  .hb-card--9  { left: 442vw; width: 50vw; }
-  .hb-quote--2 { left: 506vw; max-width: 72vw; }
-  .hb-card--10 { left: 506vw; width: 72vw; }
-  .hb-card--11 { left: 590vw; width: 46vw; }
-  .hb-card--12 { left: 618vw; width: 50vw; }
-  .hb-card--13 { left: 650vw; width: 58vw; }
-
-  .hb-ticks {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hb-frame img,
-  .hb-caption {
-    transition: none !important;
-  }
 }
 
 
@@ -3800,7 +2797,7 @@ img {
 
 .cs-headline {
   margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(2.45rem, 5vw, 4.35rem);
   font-weight: 500;
   line-height: 0.98;
@@ -3928,7 +2925,7 @@ img {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(232, 207, 151, 0.28);
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -3982,7 +2979,7 @@ img {
 .cs-meta-label {
   display: block;
   margin-bottom: 5px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -3997,7 +2994,7 @@ img {
 }
 
 .cs-meta-link {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: clamp(1.24rem, 1.55vw, 1.48rem);
   font-weight: 600;
   color: var(--cs-ink);
@@ -4017,7 +3014,7 @@ img {
   border: 1px solid rgba(232, 207, 151, 0.34);
   background: rgba(232, 207, 151, 0.1);
   color: var(--cs-gold);
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -4041,7 +3038,7 @@ img {
 
 .cs-meta-value {
   margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 1.24rem;
   font-weight: 600;
   line-height: 1.15;
@@ -4051,7 +3048,7 @@ img {
 .cs-meta-sub {
   display: inline-block;
   margin-top: 3px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.64rem;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -4121,7 +3118,7 @@ img {
 
 .cs-form-eyebrow {
   margin: 0 0 6px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.24em;
@@ -4130,7 +3127,7 @@ img {
 
 .cs-form-lead {
   margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.84rem;
   line-height: 1.62;
   color: var(--cs-muted);
@@ -4160,7 +3157,7 @@ img {
   border: 1px solid rgba(232, 207, 151, 0.22);
   background: rgba(255, 255, 255, 0.03);
   color: rgba(246, 241, 231, 0.84);
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -4199,7 +3196,7 @@ img {
 }
 
 .cs-field-label {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -4213,7 +3210,7 @@ img {
 }
 
 .cs-char-count {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -4233,7 +3230,7 @@ img {
   background: rgba(12, 13, 11, 0.64);
   border: 1px solid rgba(232, 207, 151, 0.16);
   color: #ffffff;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.86rem;
   line-height: 1.55;
   outline: none;
@@ -4293,7 +3290,7 @@ img {
   background: linear-gradient(135deg, #edd8a5 0%, #d4af68 100%);
   color: #141411;
   text-decoration: none;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -4334,7 +3331,7 @@ img {
 }
 
 .cs-reply-note {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.68rem;
   letter-spacing: 0.06em;
   color: rgba(246, 241, 231, 0.56);
@@ -4395,7 +3392,7 @@ img {
   border-radius: 999px;
   background: rgba(232, 207, 151, 0.14);
   border: 1px solid rgba(232, 207, 151, 0.32);
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -4405,7 +3402,7 @@ img {
 
 .cs-success-title {
   margin: 0 0 8px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.85rem, 2.8vw, 2.4rem);
   font-weight: 600;
   color: #ffffff;
@@ -4414,7 +3411,7 @@ img {
 .cs-success-copy {
   margin: 0 0 24px;
   max-width: 34ch;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.84rem;
   line-height: 1.62;
   color: var(--cs-muted);
@@ -4437,7 +3434,7 @@ img {
   border: 1px solid rgba(246, 241, 231, 0.24);
   background: transparent;
   color: var(--cs-ink);
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -4568,7 +3565,6 @@ select {
 .story-kicker,
 .section-kicker,
 .edu-kicker,
-.sf-subhint,
 .hb-meta,
 .hb-hud-kicker,
 .hb-counter-name,
@@ -4583,7 +3579,6 @@ select {
 .story-chapter p,
 .chapter-list li,
 .plaque-desc,
-.sf-back-note,
 .hb-caption p,
 .cs-form-lead,
 .cs-success-copy,
@@ -4607,15 +3602,13 @@ select {
 .exp-hud-pill,
 .story-tags span,
 .plaque-qual,
-.sf-back-cta {
+.sd-pv-cta {
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.08em;
 }
 
 .cs-status-pill,
-.sf-back-badge,
-.sf-back-platform,
 .chapter-pill,
 .plaque-eyebrow,
 .window-kicker,
@@ -4630,15 +3623,6 @@ select {
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-}
-
-.sf-heading-sans {
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
-.sf-heading-serif {
-  font-style: italic;
 }
 
 .footer-brand {
@@ -5289,7 +4273,7 @@ select {
   }
 
   .exp-mr-company {
-    font-family: "Cormorant Garamond", Georgia, serif;
+    font-family: var(--font-body);
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -5298,7 +4282,7 @@ select {
   }
 
   .exp-mr-num {
-    font-family: "Cormorant Garamond", Georgia, serif;
+    font-family: var(--font-body);
     font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -5307,7 +4291,7 @@ select {
 
   .exp-mr-role {
     margin: 0;
-    font-family: "Cormorant Garamond", Georgia, serif;
+    font-family: var(--font-display);
     font-size: 1.24rem;
     font-weight: 600;
     line-height: 1.08;
@@ -5316,7 +4300,7 @@ select {
 
   .exp-mr-summary {
     margin: 0;
-    font-family: "Cormorant Garamond", Georgia, serif;
+    font-family: var(--font-body);
     font-size: 0.9rem;
     font-weight: 500;
     line-height: 1.36;
@@ -5339,7 +4323,7 @@ select {
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    font-family: "Cormorant Garamond", Georgia, serif;
+    font-family: var(--font-body);
     font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -5376,236 +4360,6 @@ select {
 @media (max-width: 640px) {
   .exp-pill-ext {
     display: none;
-  }
-}
-
-/* ---------- 05 · SOCIAL FAN CARDS ON MOBILE & TOUCH DEVICES ---------- */
-@media (hover: none), (max-width: 780px) {
-  .sf-face--front::after {
-    content: "TAP TO FLIP ↻";
-    position: absolute;
-    left: 10px;
-    bottom: 10px;
-    padding: 4px 8px;
-    border-radius: 999px;
-    background: rgba(12, 12, 14, 0.68);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: rgba(255, 255, 255, 0.92);
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 0.56rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    pointer-events: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .sf-card.is-hovered,
-  .sf-card:focus-visible {
-    transform: translateY(-2px) scale(1.015);
-  }
-
-  .social-fan-section {
-    padding: 56px 0 72px;
-  }
-
-  .sf-header {
-    margin-bottom: 24px;
-    padding: 0 12px;
-  }
-
-  .sf-subhint {
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-  }
-
-  .sf-fan {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    padding: 4px 8px;
-  }
-
-  .sf-card,
-  .sf-card--crown {
-    aspect-ratio: 10 / 15.6;
-  }
-
-  .sf-face {
-    border-radius: 20px;
-  }
-
-  .sf-corner-icon {
-    top: 9px;
-    right: 9px;
-    width: 26px;
-    height: 26px;
-  }
-
-  .sf-corner-icon svg {
-    width: 12px;
-    height: 12px;
-  }
-
-  .sf-back-shot {
-    height: 42%;
-  }
-
-  .sf-back-badge {
-    top: 7px;
-    right: 7px;
-    font-size: 0.52rem;
-    padding: 3px 7px;
-    letter-spacing: 0.08em;
-  }
-
-  .sf-back-info {
-    padding: 8px 10px 10px;
-    gap: 2px;
-  }
-
-  .sf-back-icon {
-    width: 20px;
-    height: 20px;
-  }
-
-  .sf-back-icon svg {
-    width: 11px;
-    height: 11px;
-  }
-
-  .sf-back-platform {
-    font-size: 0.56rem;
-    letter-spacing: 0.14em;
-  }
-
-  .sf-back-handle {
-    font-size: 0.98rem;
-    line-height: 1.08;
-  }
-
-  .sf-back-note {
-    font-size: 0.74rem;
-    line-height: 1.28;
-    -webkit-line-clamp: 2;
-  }
-
-  .sf-back-cta {
-    font-size: 0.64rem;
-    padding: 5px 9px;
-    letter-spacing: 0.08em;
-  }
-
-  .sf-back-shot--mail {
-    padding: 8px;
-  }
-
-  .ss-mail-mock {
-    padding: 8px 9px;
-    gap: 4px;
-  }
-
-  .ss-mail-label {
-    font-size: 0.5rem;
-  }
-
-  .ss-mail-row {
-    font-size: 0.58rem;
-    padding-bottom: 3px;
-  }
-}
-
-/* ---------- 06 · HOBBIES HORIZONTAL GALLERY ON MOBILE (<= 820px) ---------- */
-@media (max-width: 820px), (hover: none) {
-  .hb-card.is-center .hb-caption {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .hb-card--duo.is-center .hb-frame img {
-    filter: grayscale(0%) sepia(0%) contrast(1.02) brightness(1);
-    opacity: 1;
-  }
-}
-
-@media (max-width: 820px) {
-  .hobbies-horizontal {
-    height: 380vh;
-    height: 380dvh;
-  }
-
-  .hb-sticky {
-    min-height: 480px;
-  }
-
-  .hb-hud-top {
-    top: 12px;
-    left: 16px;
-    gap: 8px;
-  }
-
-  .hb-hud-kicker {
-    font-size: 0.62rem;
-    letter-spacing: 0.14em;
-  }
-
-  .hb-track {
-    width: 900vw;
-  }
-
-  .hb-card--1  { left: 6vw;   top: 11%; width: 58vw; }
-  .hb-card--2  { left: 68vw;  top: 47%; width: 60vw; }
-  .hb-quote--1 { left: 136vw; top: 10%; max-width: 78vw; }
-  .hb-card--3  { left: 136vw; top: 34%; width: 76vw; }
-  .hb-card--4  { left: 222vw; top: 11%; width: 58vw; }
-  .hb-card--5  { left: 286vw; top: 44%; width: 64vw; }
-  .hb-card--6  { left: 358vw; top: 11%; width: 58vw; }
-  .hb-card--7  { left: 422vw; top: 47%; width: 62vw; }
-  .hb-card--8  { left: 492vw; top: 11%; width: 58vw; }
-  .hb-card--9  { left: 556vw; top: 46%; width: 60vw; }
-  .hb-quote--2 { left: 624vw; top: 10%; max-width: 76vw; }
-  .hb-card--10 { left: 624vw; top: 33%; width: 74vw; }
-  .hb-card--11 { left: 706vw; top: 11%; width: 56vw; }
-  .hb-card--12 { left: 768vw; top: 45%; width: 58vw; }
-  .hb-card--13 { left: 832vw; top: 18%; width: 62vw; }
-
-  .hb-meta {
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .hb-quote-text {
-    font-size: 1.32rem;
-  }
-
-  .hb-quote-sig {
-    font-size: 1.65rem;
-  }
-
-  .hb-caption {
-    padding: 20px 12px 10px;
-  }
-
-  .hb-caption h3 {
-    font-size: 1.12rem;
-  }
-
-  .hb-caption p {
-    font-size: 0.82rem;
-    line-height: 1.35;
-  }
-
-  .hb-hud-bottom {
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  }
-
-  .hb-counter-name {
-    min-width: 106px;
-    font-size: 0.68rem;
   }
 }
 
@@ -5740,7 +4494,7 @@ select {
     background: rgba(26, 22, 18, 0.78);
     border: 1px solid rgba(230, 200, 138, 0.36);
     color: #f5ede0;
-    font-family: "Cormorant Garamond", Georgia, serif;
+    font-family: var(--font-body);
     font-size: 0.62rem;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -5873,12 +4627,1547 @@ select {
     font-size: 0.6rem;
   }
 
-  .sf-fan {
-    gap: 9px;
-    padding: 4px 6px;
+}
+
+
+/* ==========================================================================
+   V58 FINAL LAYER: FRAUNCES + BRICOLAGE GROTESQUE, 100% PURE VERTICAL FLOW,
+   EDITORIAL SOCIAL DIRECTORY, VERTICAL HOBBIES, & REARRANGED COMPACT MOBILE
+   ========================================================================== */
+
+/* ---------- 1. DISPLAY vs BODY TYPOGRAPHY ---------- */
+.brand-name,
+.letter,
+.reality-main,
+.estd-year,
+.story-title,
+.story-chapter h3,
+.edu-title,
+.edu-quote,
+.plaque-title,
+.exp-hero-title,
+.exp-mr-role,
+.tech-atelier-title,
+.tech-spotlight-name,
+.sd-heading,
+.sd-pv-handle,
+.hb-quote-text,
+.hb-caption h3,
+.cs-heading,
+.cs-success-title {
+  font-family: var(--font-display) !important;
+  font-optical-sizing: auto;
+}
+
+body,
+input,
+textarea,
+button,
+select,
+.nav-link,
+.brand-sub,
+.top-pillars,
+.copy-block,
+.story-chapter p,
+.chapter-list li,
+.plaque-desc,
+.plaque-school,
+.plaque-qual,
+.plaque-footer,
+.sd-row-meta,
+.sd-pv-note,
+.hb-caption p,
+.cs-form-lead {
+  font-family: var(--font-body);
+}
+
+.story-chapter p,
+.chapter-list li,
+.plaque-desc,
+.hb-caption p,
+.cs-form-lead,
+.cs-success-copy,
+.section-body-text {
+  font-size: 0.94rem;
+  font-weight: 400;
+  line-height: 1.56;
+}
+
+.nav-brand-text {
+  font-family: var(--font-display) !important;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.nav-link {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.section-kicker,
+.story-kicker,
+.edu-kicker,
+.hb-meta,
+.hb-hud-kicker,
+.cs-field-label,
+.cs-meta-label,
+.cs-form-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+/* ---------- 2. UNPIN HERO, ABOUT, EDUCATION & EXPERIENCE (PURE VERTICAL) ---------- */
+.hero-about-journey {
+  position: relative;
+  margin-top: var(--nav-height);
+  height: auto !important;
+  pointer-events: auto !important;
+  background: transparent;
+}
+
+.poster-stage {
+  position: relative !important;
+  inset: auto !important;
+  width: 100%;
+  height: auto !important;
+  min-height: calc(100svh - var(--nav-height));
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  z-index: 2;
+}
+
+.poster-stage .replay-btn {
+  position: absolute;
+  bottom: 14px;
+  right: 16px;
+  z-index: 30;
+}
+
+/* About — Unpinned 2-row Editorial Showcase (Train Portrait + All 6 Chapters) */
+.about-fullscreen {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  padding: clamp(56px, 8vh, 96px) clamp(16px, 4vw, 48px);
+  z-index: 3;
+}
+
+.about-stage-grid {
+  width: min(100%, 1240px) !important;
+  height: auto !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(280px, 390px) minmax(0, 1fr) !important;
+  gap: clamp(24px, 3.6vw, 48px) !important;
+  align-items: start !important;
+}
+
+.train-full-frame {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 820 / 1099;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(14, 10, 6, 0.36);
+}
+
+.train-window-overlay {
+  opacity: 1 !important;
+  pointer-events: none;
+}
+
+.train-window-overlay .window-glass-cards {
+  display: none;
+}
+
+.about-story-panel {
+  opacity: 1 !important;
+  transform: none !important;
+  padding: clamp(22px, 2.8vw, 34px) !important;
+  border-radius: 22px;
+}
+
+.story-chapters {
+  position: relative !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.story-chapter,
+.story-chapter.is-active {
+  position: relative !important;
+  inset: auto !important;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto !important;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(18, 13, 10, 0.42);
+  border: 1px solid rgba(255, 248, 236, 0.16);
+}
+
+.story-chapter[data-chapter="0"],
+.story-chapter[data-chapter="5"] {
+  grid-column: 1 / -1;
+}
+
+.story-chapter h3 {
+  font-size: clamp(1.16rem, 1.5vw, 1.42rem) !important;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.story-chapter p {
+  font-size: 0.88rem;
+  line-height: 1.52;
+  margin-bottom: 7px;
+}
+
+.chapter-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+  margin: 6px 0;
+  padding-left: 16px;
+}
+
+.chapter-list li {
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.story-chapter.scroll-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s var(--ease-editorial), transform 0.6s var(--ease-editorial);
+}
+
+.story-chapter.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Education — Unpinned Sylva Living Green + 3-Column Acrylic Plaques */
+.education-slide-stage {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  min-height: 680px;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(28px, 4vh, 44px);
+  padding: clamp(56px, 8vh, 96px) clamp(16px, 4vw, 48px) !important;
+  opacity: 1 !important;
+  clip-path: none !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  box-shadow: none !important;
+  z-index: 4;
+}
+
+.education-slide-stage .edu-hero-copy,
+.education-slide-stage .edu-slider-40 {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.edu-hero-copy {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  max-width: 720px !important;
+  text-align: center;
+  z-index: 6;
+}
+
+.edu-header {
+  justify-content: center;
+}
+
+.edu-title br {
+  display: none;
+}
+
+.edu-title {
+  font-size: clamp(2rem, 4vw, 3.2rem) !important;
+  letter-spacing: -0.02em;
+}
+
+.edu-quote {
+  display: block !important;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem) !important;
+}
+
+.edu-slider-40 {
+  width: min(100%, 1240px) !important;
+  height: auto !important;
+  padding: 0 !important;
+  pointer-events: auto !important;
+}
+
+.edu-carousel-3d {
+  width: 100% !important;
+  max-width: 1240px !important;
+  height: auto !important;
+  perspective: none !important;
+  transform-style: flat !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: clamp(16px, 2vw, 24px) !important;
+  align-items: stretch !important;
+}
+
+.edu-3d-card.acrylic-plaque,
+.edu-3d-card.acrylic-plaque[data-pos] {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100%;
+  opacity: 1;
+  transform: none;
+  filter: none !important;
+  pointer-events: auto !important;
+  padding: 26px 22px !important;
+}
+
+.edu-3d-card.acrylic-plaque.scroll-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.edu-3d-card.acrylic-plaque.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.edu-3d-card.acrylic-plaque:hover {
+  transform: translateY(-4px);
+  border-color: rgba(248, 216, 154, 0.72);
+}
+
+/* Experience — Unpinned Obsidian Stage + 3D Folding Phone + Role Pills */
+.experience-slide-stage {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  min-height: clamp(580px, 82svh, 760px);
+  padding: clamp(52px, 7vh, 84px) clamp(16px, 4vw, 48px) clamp(36px, 5vh, 56px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(16px, 2.5vh, 24px);
+  opacity: 1 !important;
+  clip-path: none !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  box-shadow: none !important;
+  z-index: 5;
+}
+
+.exp-stage-header {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  text-align: center;
+  width: min(100%, 760px);
+}
+
+.exp-stage-header .section-header {
+  justify-content: center;
+}
+
+.exp-hero-title br {
+  display: none;
+}
+
+.exp-hero-title {
+  font-size: clamp(1.9rem, 3.8vw, 3rem) !important;
+  letter-spacing: -0.02em;
+}
+
+.exp-center-stage {
+  width: min(100%, 1120px) !important;
+  height: clamp(360px, 56vh, 520px) !important;
+}
+
+.exp-bottom-hud {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  margin-top: 4px;
+}
+
+.exp-hud-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- 3. REDESIGNED SOCIAL EDITORIAL SPLIT DIRECTORY ---------- */
+.social-editorial-section {
+  position: relative;
+  z-index: 5;
+  background: linear-gradient(180deg, #eae0d1 0%, #e4d8c6 100%);
+  color: #1a1816;
+  border-top: 1px solid rgba(26, 24, 22, 0.12);
+  padding: clamp(56px, 8vh, 96px) clamp(16px, 4vw, 52px);
+}
+
+.sd-inner {
+  width: min(100%, 1240px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3.4vh, 36px);
+}
+
+.sd-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sd-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 28px;
+}
+
+.sd-heading {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: #1a1816;
+}
+
+.sd-heading em {
+  font-style: italic;
+  color: #8f6a2e;
+}
+
+.sd-subhint {
+  max-width: 360px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #5a544c;
+}
+
+.sd-layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+
+/* Left: Live Brand-Tinted Split Profile Showcase */
+.sd-showcase {
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--brand-dark, #181411);
+  color: #f8f3ea;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 60px rgba(18, 13, 10, 0.2),
+    0 0 0 1px rgba(26, 24, 22, 0.08);
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    opacity 0.16s ease;
+}
+
+.sd-showcase.is-swapping .sd-pv-media,
+.sd-showcase.is-swapping .sd-pv-body {
+  opacity: 0.35;
+}
+
+.sd-pv-media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 270px;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: opacity 0.2s ease;
+}
+
+.sd-pv-portrait-wrap,
+.sd-pv-shot-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #14110f;
+}
+
+.sd-pv-portrait-wrap img,
+.sd-pv-shot-wrap > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.sd-pv-shot-wrap > img {
+  object-position: top center;
+}
+
+.sd-pv-mail {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-body) !important;
+}
+
+.sd-pv-shot-wrap > [hidden],
+.sd-mail-mock[hidden] {
+  display: none !important;
+}
+
+.sd-pv-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(14, 11, 9, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fffaf0;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.sd-pv-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.sd-pv-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sd-pv-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sd-pv-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--brand);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sd-pv-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.sd-pv-platform {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(248, 243, 234, 0.88);
+}
+
+.sd-pv-index {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(248, 243, 234, 0.56);
+}
+
+.sd-pv-handle {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.72rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #fffbf2;
+  overflow-wrap: anywhere;
+}
+
+.sd-pv-note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: rgba(248, 243, 234, 0.78);
+}
+
+.sd-pv-cta {
+  margin-top: 6px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.sd-pv-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+/* Snapchat bright yellow uses dark ink for contrast */
+.sd-showcase[style*="#f7d800"] .sd-pv-cta,
+.sd-showcase[style*="#f7d800"] .sd-pv-icon {
+  color: #171310;
+}
+
+/* Right: Ruled Editorial Connect Directory (8 Platforms) */
+.sd-directory {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(26, 24, 22, 0.16);
+}
+
+.sd-row {
+  border-bottom: 1px solid rgba(26, 24, 22, 0.14);
+  transition: background-color 0.22s ease;
+}
+
+.sd-row.is-active {
+  background: rgba(255, 251, 244, 0.62);
+}
+
+.sd-row-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 10px;
+}
+
+.sd-row-preview-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: #1a1816;
+}
+
+.sd-row-idx {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #7c7265;
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.sd-row-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid transparent;
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.sd-row.is-active .sd-row-avatar {
+  border-color: var(--brand);
+  transform: scale(1.04);
+}
+
+.sd-row-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.sd-row-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sd-row-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sd-row-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sd-row-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.sd-row-platform {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #2e2924;
+}
+
+.sd-row-badge {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(26, 24, 22, 0.06);
+  color: #5a544c;
+}
+
+.sd-row-handle {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: #1a1816;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sd-row-note {
+  font-size: 0.78rem;
+  color: #5a544c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sd-row-link {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 24, 22, 0.18);
+  background: rgba(255, 252, 247, 0.75);
+  color: #1a1816;
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.sd-row-link:hover {
+  background: #1a1816;
+  border-color: #1a1816;
+  color: #f8f3ea;
+}
+
+.sd-row-link i {
+  font-style: normal;
+}
+
+/* Inline screenshot drawer (used on <= 920px mobile!) */
+.sd-row-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.sd-row.is-expanded .sd-row-drawer {
+  grid-template-rows: 1fr;
+}
+
+.sd-row-drawer-inner {
+  overflow: hidden;
+}
+
+.sd-drawer-media {
+  padding: 0 10px 12px 38px;
+}
+
+.sd-drawer-media img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 12px;
+  border: 1px solid rgba(26, 24, 22, 0.12);
+  display: block;
+}
+
+.sd-inline-mail {
+  position: relative !important;
+  inset: auto !important;
+  border-radius: 12px;
+  border: 1px solid rgba(26, 24, 22, 0.12);
+  font-family: var(--font-body) !important;
+}
+
+/* ---------- 4. VERTICAL HOBBIES EDITORIAL GALLERY ---------- */
+.hobbies-vertical {
+  position: relative;
+  z-index: 5;
+  overflow: clip;
+  --hb-bg: #1f1914;
+  --hb-ink: #f5ede0;
+  --hb-muted: #c4b8a6;
+  --hb-contour: rgba(230, 200, 138, 0.13);
+  --hb-duo: #42362b;
+  --hb-border: rgba(230, 200, 138, 0.24);
+  --hb-sig: #e6c88a;
+  background-color: var(--hb-bg);
+  color: var(--hb-ink);
+  padding: clamp(56px, 8vh, 96px) clamp(16px, 4vw, 52px) clamp(64px, 9vh, 104px);
+  transition: background-color 0.25s linear, color 0.25s linear;
+}
+
+.hb-inner {
+  position: relative;
+  width: min(100%, 1240px);
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.hb-topo-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hb-topo-svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--hb-contour);
+  fill: none;
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+.hb-hud-top {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(24px, 3.5vh, 38px);
+}
+
+.hb-hud-idx {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--hb-sig);
+}
+
+.hb-hud-rule {
+  width: 34px;
+  height: 1px;
+  background: var(--hb-border);
+}
+
+.hb-hud-kicker {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--hb-muted);
+}
+
+.hb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 28px);
+  align-items: start;
+}
+
+.hb-card {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hb-card--3,
+.hb-card--10 {
+  grid-column: span 2;
+}
+
+.hb-quote-block {
+  position: relative !important;
+  inset: auto !important;
+  max-width: none !important;
+  grid-column: 1 / -1;
+  padding: clamp(18px, 3vh, 34px) 0;
+  border-top: 1px solid var(--hb-border);
+  border-bottom: 1px solid var(--hb-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.hb-quote-text {
+  margin: 0;
+  max-width: 660px;
+  font-size: clamp(1.35rem, 2.6vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--hb-ink);
+}
+
+.hb-quote-text strong {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--hb-sig);
+}
+
+.hb-quote-sig {
+  font-family: "Sacramento", cursive;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  color: var(--hb-sig);
+  line-height: 1;
+}
+
+.hb-meta {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--hb-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hb-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.4;
+  background: var(--hb-duo);
+  border: 1px solid var(--hb-border);
+}
+
+.hb-card--3 .hb-frame,
+.hb-card--10 .hb-frame {
+  aspect-ratio: 16 / 9;
+}
+
+.hb-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease-editorial), filter 0.45s ease;
+}
+
+.hb-card--duo .hb-frame img {
+  filter: grayscale(80%) contrast(1.04);
+}
+
+.hb-card:hover .hb-frame img {
+  transform: scale(1.04);
+  filter: grayscale(0%) contrast(1.03);
+}
+
+.hb-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(180deg, transparent 0%, rgba(12, 9, 7, 0.84) 72%, rgba(10, 8, 6, 0.94) 100%);
+  color: #f8f3ea;
+  opacity: 1;
+  transform: none;
+}
+
+.hb-caption h3 {
+  margin: 0 0 2px;
+  font-size: clamp(1.02rem, 1.35vw, 1.24rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #fffbf2;
+}
+
+.hb-caption p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: rgba(248, 243, 234, 0.84);
+}
+
+/* ---------- 5. RESPONSIVE & COMPACT REARRANGED MOBILE (ZERO HIDDEN HERO INFO!) ---------- */
+@media (max-width: 920px) {
+  .about-stage-grid {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto !important;
+    justify-items: center;
   }
 
-  .sf-back-handle {
-    font-size: 0.9rem;
+  .train-full-frame {
+    max-width: 340px;
+    margin: 0 auto;
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .edu-carousel-3d {
+    grid-template-columns: 1fr !important;
+    max-width: 480px !important;
+    margin: 0 auto;
+  }
+
+  .sd-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sd-showcase {
+    display: none;
+  }
+
+  .sd-row-link-label {
+    display: none;
+  }
+
+  .sd-row-link {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .sd-row-note {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+}
+
+@media (max-width: 780px) {
+  :root {
+    --nav-height: 48px;
+  }
+
+  .nav-brand-text {
+    font-size: 0.86rem;
+  }
+
+  .ks-logo-badge--nav {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* HERO: Rearrange ALL original elements cleanly in compact vertical magazine cover — ZERO display:none! */
+  .poster-stage {
+    min-height: auto !important;
+    padding: 8px 12px 12px !important;
+    align-items: stretch !important;
+  }
+
+  .poster-canvas {
+    width: 100% !important;
+    height: auto !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 8px;
+    align-items: start;
+    container-type: normal !important;
+  }
+
+  .poster-canvas > .brand-lockup,
+  .poster-canvas > .top-pillars,
+  .poster-canvas > .hero-centerpiece,
+  .poster-canvas > .copy-upper-left,
+  .poster-canvas > .copy-upper-right,
+  .poster-canvas > .copy-services,
+  .poster-canvas > .copy-lower-right,
+  .poster-canvas > .estd-block,
+  .poster-canvas > .barcode-block,
+  .poster-canvas > .bottom-motto,
+  .poster-canvas > .script-signature {
+    position: static !important;
+    transform: none !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: auto !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  .poster-canvas > .right-vertical-rule,
+  .poster-canvas > .crosshair-mark,
+  .poster-canvas > .bottom-right-star,
+  .poster-canvas > .hero-scroll-cue {
+    display: none !important;
+  }
+
+  .poster-stage .replay-btn {
+    display: none !important;
+  }
+
+  .poster-canvas > .brand-lockup {
+    grid-column: 1 / -1;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand-name {
+    font-size: 1.05rem !important;
+    letter-spacing: 0.08em !important;
+  }
+
+  .brand-sub {
+    font-size: 0.56rem !important;
+    letter-spacing: 0.09em !important;
+  }
+
+  .poster-canvas > .top-pillars {
+    grid-column: 1 / -1;
+    display: flex !important;
+    justify-content: flex-start;
+    gap: 8px;
+    font-size: 0.62rem !important;
+    letter-spacing: 0.1em !important;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(34, 29, 24, 0.16);
+  }
+
+  .pillar-accent-bar {
+    display: none;
+  }
+
+  .poster-canvas > .hero-centerpiece {
+    grid-column: 1 / -1;
+    position: relative !important;
+    height: clamp(235px, 38svh, 305px) !important;
+    margin: 2px 0;
+  }
+
+  .hero-centerpiece .triptych {
+    position: absolute;
+    inset: 0;
+  }
+
+  .strip-left {
+    left: 4% !important;
+    top: 10% !important;
+    width: 28% !important;
+    height: 76% !important;
+  }
+
+  .strip-center {
+    left: 34% !important;
+    top: 0% !important;
+    width: 32% !important;
+    height: 92% !important;
+  }
+
+  .strip-right {
+    left: 68% !important;
+    top: 7% !important;
+    width: 28% !important;
+    height: 78% !important;
+  }
+
+  .letter-c {
+    left: 0 !important;
+    top: 14% !important;
+    font-size: 4.8rem !important;
+  }
+
+  .letter-e2 {
+    right: 0 !important;
+    left: auto !important;
+    top: 22% !important;
+    font-size: 4rem !important;
+  }
+
+  .reality-band {
+    left: 3% !important;
+    width: 94% !important;
+    top: 56% !important;
+    height: auto !important;
+    padding: 9px 10px !important;
+  }
+
+  .reality-top {
+    font-size: 0.66rem !important;
+    letter-spacing: 0.18em !important;
+  }
+
+  .reality-main {
+    font-size: 1rem !important;
+    letter-spacing: 0.28em !important;
+  }
+
+  /* Rearranged compact 2-column editorial metadata blocks below triptych */
+  .poster-canvas > .copy-upper-left,
+  .poster-canvas > .copy-upper-right,
+  .poster-canvas > .copy-services,
+  .poster-canvas > .copy-lower-right,
+  .poster-canvas > .estd-block,
+  .poster-canvas > .barcode-block,
+  .poster-canvas > .bottom-motto,
+  .poster-canvas > .script-signature {
+    font-size: 0.56rem !important;
+    line-height: 1.34 !important;
+    letter-spacing: 0.05em !important;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background: rgba(255, 250, 240, 0.42);
+    border: 1px solid rgba(34, 29, 24, 0.1);
+  }
+
+  .upper-right-star,
+  .mini-rule {
+    display: none;
+  }
+
+  .estd-label {
+    font-size: 0.56rem !important;
+  }
+
+  .estd-year {
+    font-size: 1.15rem !important;
+  }
+
+  .poster-canvas > .barcode-block {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .barcode-svg {
+    max-width: 112px;
+  }
+
+  .barcode-caption {
+    font-size: 0.52rem !important;
+    margin-top: 3px !important;
+  }
+
+  .poster-canvas > .bottom-motto {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .motto-rule {
+    display: none;
+  }
+
+  .motto-text {
+    font-size: 0.56rem !important;
+    letter-spacing: 0.1em !important;
+  }
+
+  .poster-canvas > .script-signature {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .script-text {
+    flex-direction: row !important;
+    gap: 5px;
+    transform: none !important;
+    font-size: 1.12rem !important;
+    line-height: 1 !important;
+  }
+
+  /* About mobile — tight vertical stack */
+  .about-fullscreen {
+    padding: 36px 12px 42px !important;
+  }
+
+  .about-stage-grid {
+    grid-template-rows: auto !important;
+  }
+
+  .train-full-frame {
+    max-width: 240px !important;
+    aspect-ratio: 4 / 4.2 !important;
+    border-radius: 16px;
+  }
+
+  .about-story-panel {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 16px 14px !important;
+    border-radius: 16px;
+  }
+
+  .story-chapters {
+    flex: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding-right: 0 !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+
+  .story-chapter,
+  .story-chapter.is-active {
+    padding: 12px 13px;
+    border-radius: 12px;
+  }
+
+  .story-chapter h3 {
+    font-size: 1.06rem !important;
+    margin-bottom: 5px;
+  }
+
+  .story-chapter p,
+  .chapter-list li {
+    font-size: 0.8rem !important;
+    line-height: 1.44 !important;
+  }
+
+  .chapter-list {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Education mobile — tighter cards */
+  .education-slide-stage {
+    min-height: 0 !important;
+    padding: 38px 12px 44px !important;
+    gap: 20px;
+  }
+
+  .edu-title {
+    font-size: 1.65rem !important;
+  }
+
+  .edu-quote {
+    font-size: 0.86rem !important;
+  }
+
+  .edu-3d-card.acrylic-plaque {
+    padding: 18px 15px !important;
+  }
+
+  .plaque-crest-wrap {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .plaque-title {
+    font-size: 1.15rem !important;
+  }
+
+  .plaque-desc {
+    font-size: 0.8rem !important;
+    line-height: 1.42 !important;
+  }
+
+  /* Experience mobile — tight 3D phone + readout + pills */
+  .experience-slide-stage {
+    min-height: 0 !important;
+    padding: 38px 12px 40px !important;
+    gap: 12px;
+  }
+
+  .exp-hero-title {
+    font-size: 1.55rem !important;
+  }
+
+  .exp-fold-status {
+    font-size: 0.54rem !important;
+    padding: 4px 9px !important;
+    letter-spacing: 0.1em !important;
+  }
+
+  .exp-center-stage {
+    width: 100% !important;
+    height: 275px !important;
+    flex: none !important;
+  }
+
+  .exp-bottom-hud {
+    width: 100%;
+    max-width: 390px;
+  }
+
+  .exp-hud-pill {
+    flex: 1;
+    justify-content: center;
+    font-size: 0.6rem !important;
+    padding: 7px 6px !important;
+  }
+
+  /* Social mobile — ultra-clean ruled directory */
+  .social-editorial-section {
+    padding: 40px 12px 48px !important;
+  }
+
+  .sd-heading {
+    font-size: 1.85rem !important;
+  }
+
+  .sd-subhint {
+    font-size: 0.78rem;
+  }
+
+  .sd-row-main {
+    padding: 9px 4px;
+    gap: 8px;
+  }
+
+  .sd-row-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .sd-row-handle {
+    font-size: 0.92rem;
+  }
+
+  .sd-row-note {
+    font-size: 0.72rem;
+  }
+
+  /* Hobbies mobile — compact 2-column staggered vertical gallery */
+  .hobbies-vertical {
+    padding: 40px 12px 48px !important;
+  }
+
+  .hb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .hb-card--3,
+  .hb-card--10 {
+    grid-column: 1 / -1;
+  }
+
+  .hb-frame {
+    border-radius: 12px;
+    aspect-ratio: 4 / 4.2;
+  }
+
+  .hb-card--3 .hb-frame,
+  .hb-card--10 .hb-frame {
+    aspect-ratio: 16 / 10;
+  }
+
+  .hb-meta {
+    font-size: 0.52rem !important;
+    letter-spacing: 0.08em !important;
+  }
+
+  .hb-caption {
+    padding: 20px 9px 8px;
+  }
+
+  .hb-caption h3 {
+    font-size: 0.92rem !important;
+  }
+
+  .hb-caption p {
+    font-size: 0.68rem !important;
+    line-height: 1.28 !important;
+  }
+
+  .hb-quote-block {
+    padding: 14px 0;
+  }
+
+  .hb-quote-text {
+    font-size: 1.15rem !important;
+  }
+
+  .hb-quote-sig {
+    font-size: 1.55rem !important;
+  }
+
+  /* Contact mobile tighter */
+  .contact-studio-section {
+    padding: 40px 0 46px !important;
+  }
+
+  .cs-heading {
+    font-size: 1.85rem !important;
+  }
+
+  .cs-cutout-stage {
+    min-height: 240px !important;
+    margin-top: 16px !important;
+  }
+
+  .cs-form-card {
+    padding: 16px 14px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .sd-row-badge {
+    display: none;
+  }
+  .sd-row-idx {
+    display: none;
+  }
+  .poster-canvas > .copy-upper-left,
+  .poster-canvas > .copy-upper-right,
+  .poster-canvas > .copy-services,
+  .poster-canvas > .copy-lower-right {
+    font-size: 0.56rem !important;
   }
 }

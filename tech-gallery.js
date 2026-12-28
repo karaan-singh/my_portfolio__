@@ -1,9 +1,8 @@
 /* ==========================================================================
-   04. TECH STACK — EDITORIAL TECHNOLOGY ATELIER (Zero WebGL / Zero Dependencies)
-   - Dual opposing architectural marquee strips (pure GPU CSS animation)
+   04. TECH STACK — EDITORIAL TECHNOLOGY ATELIER (Static, Zero WebGL, Zero Marquee)
    - Featured interactive Spotlight Plaque with prev/next navigation
    - Category filter pills + precision responsive 52-technology grid
-   - Mobile compact view (18 tiles + Show All 52 expand toggle) for fast browsing
+   - Mobile compact view (16 tiles + Show All 52 expand toggle) for fast browsing
    ========================================================================== */
 (() => {
   const TECH_STACK = [
@@ -74,8 +73,6 @@
 
   const filterWrap = document.getElementById("techFilterBar");
   const gridWrap = document.getElementById("techGrid");
-  const marqueeTop = document.getElementById("techMarqueeTop");
-  const marqueeBottom = document.getElementById("techMarqueeBottom");
   const spotlight = document.getElementById("techSpotlight");
   const spotLogo = document.getElementById("techSpotLogo");
   const spotCat = document.getElementById("techSpotCat");
@@ -100,7 +97,7 @@
     "Tools & Hardware",
   ];
 
-  const MOBILE_COMPACT_COUNT = 18;
+  const MOBILE_COMPACT_COUNT = 16;
   let activeCategory = "All";
   let activeIdx = 0;
   let isMobileExpanded = false;
@@ -208,50 +205,6 @@
     gridWrap.appendChild(frag);
     syncExpandState();
   };
-
-  // Build Dual-Row Opposing Velocity Marquees (each row duplicated once for seamless CSS loop)
-  const buildMarqueeRow = (host, items) => {
-    if (!host) return;
-    const frag = document.createDocumentFragment();
-    for (let copy = 0; copy < 2; copy++) {
-      items.forEach((globalIdx) => {
-        const tech = TECH_STACK[globalIdx];
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "tech-chip";
-        chip.style.setProperty("--chip-accent", tech.accent);
-        if (copy === 1) chip.setAttribute("aria-hidden", "true");
-        chip.setAttribute("tabindex", copy === 1 ? "-1" : "0");
-
-        const img = document.createElement("img");
-        img.src = logoPath(tech.slug);
-        img.alt = "";
-        img.width = 20;
-        img.height = 20;
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.draggable = false;
-
-        const name = document.createElement("span");
-        name.textContent = tech.name;
-
-        chip.appendChild(img);
-        chip.appendChild(name);
-        chip.addEventListener("click", () => {
-          setSpotlight(globalIdx, true);
-          if (spotlight) {
-            spotlight.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
-        });
-        frag.appendChild(chip);
-      });
-    }
-    host.appendChild(frag);
-  };
-
-  const mid = Math.ceil(TECH_STACK.length / 2);
-  buildMarqueeRow(marqueeTop, TECH_STACK.slice(0, mid).map((_, i) => i));
-  buildMarqueeRow(marqueeBottom, TECH_STACK.slice(mid).map((_, i) => i + mid));
 
   // Build Category Filter Bar
   categories.forEach((cat) => {
