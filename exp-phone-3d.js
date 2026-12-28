@@ -1151,6 +1151,7 @@ if (canvas) {
   const handleExpUpdate = (unfoldProgress, jobIndex, active, expScrollNorm = 0) => {
     targetUnfold = Math.max(0, Math.min(1, unfoldProgress));
     targetScrollTilt = (expScrollNorm - 0.5) * 0.14;
+    const wasActive = isActiveOnScreen;
     isActiveOnScreen = Boolean(active);
 
     if (typeof jobIndex === "number" && jobIndex !== activeJobIndex && experiences[jobIndex]) {
@@ -1160,8 +1161,12 @@ if (canvas) {
       drawExperienceScreen(activeJobIndex);
     }
 
-    if (isActiveOnScreen) startLoop();
-    else stopLoop();
+    if (isActiveOnScreen) {
+      if (!wasActive) resizeRenderer();
+      startLoop();
+    } else {
+      stopLoop();
+    }
   };
 
   window.updateExpPhone3D = handleExpUpdate;

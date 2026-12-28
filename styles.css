@@ -1068,19 +1068,29 @@ body.nav-ready .nav-link {
   opacity: 0.65;
 }
 
-/* Scroll-Triggered Sequential Section Reveals */
+/* Scroll-Triggered Sequential Section Reveals + Self-Drawing Section Rules */
 .scroll-reveal {
   opacity: 0;
-  transform: translate3d(0, 28px, 0) scale(0.992);
+  transform: translate3d(0, 34px, 0) scale(0.986);
   transition:
-    opacity 0.88s var(--ease-smooth) var(--s-delay, 0s),
-    transform 0.96s var(--ease-smooth) var(--s-delay, 0s);
+    opacity 0.92s var(--ease-smooth) var(--s-delay, 0s),
+    transform 1.02s var(--ease-smooth) var(--s-delay, 0s);
   will-change: opacity, transform;
 }
 
 .scroll-reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+.scroll-reveal .section-rule {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.95s var(--ease-editorial) calc(var(--s-delay, 0s) + 0.14s);
+}
+
+.scroll-reveal.is-visible .section-rule {
+  transform: scaleX(1);
 }
 
 /* ==========================================================================
@@ -1772,6 +1782,12 @@ body.nav-ready .nav-link {
   transition-delay: 0.14s;
 }
 
+.education-slide-stage.is-opening {
+  box-shadow:
+    0 32px 90px rgba(10, 14, 8, 0.55),
+    inset 0 0 0 1px rgba(246, 212, 146, 0.34);
+}
+
 .education-slide-stage.is-interactive {
   pointer-events: auto;
 }
@@ -2319,6 +2335,12 @@ body.nav-ready .nav-link {
   will-change: transform, opacity, clip-path;
 }
 
+.experience-slide-stage.is-opening {
+  box-shadow:
+    0 28px 80px rgba(10, 7, 5, 0.52),
+    inset 0 0 0 1px rgba(230, 200, 138, 0.3);
+}
+
 .experience-slide-stage.is-interactive {
   pointer-events: auto;
 }
@@ -2338,12 +2360,28 @@ body.nav-ready .nav-link {
   inset: 0;
   width: 100%;
   height: 100%;
-  clip-path: inset(0 100% 0 0);
+  clip-path: polygon(0 0, 0 0, -12% 100%, 0 100%);
   opacity: 0;
   transition:
-    clip-path 0.95s var(--ease-editorial),
-    opacity 0.7s ease;
+    clip-path 1.05s var(--ease-editorial),
+    opacity 0.72s ease;
   will-change: clip-path, opacity;
+}
+
+.exp-bg-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    102deg,
+    transparent 35%,
+    rgba(246, 218, 160, 0.22) 48%,
+    rgba(255, 248, 232, 0.36) 50%,
+    transparent 62%
+  );
+  transform: translate3d(-110%, 0, 0);
+  opacity: 0;
 }
 
 .exp-bg-slide[data-exp-bg="0"] {
@@ -2359,8 +2397,26 @@ body.nav-ready .nav-link {
 }
 
 .exp-bg-slide.is-revealed {
-  clip-path: inset(0 0% 0 0);
+  clip-path: polygon(0 0, 112% 0, 100% 100%, 0 100%);
   opacity: 1;
+}
+
+.exp-bg-slide.is-revealed::after {
+  animation: expSheenSweep 1.1s var(--ease-editorial) both;
+}
+
+@keyframes expSheenSweep {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(115%, 0, 0);
+    opacity: 0;
+  }
 }
 
 /* Pre-blurred warm espresso-bronze backdrops baked into tiny WebP assets (zero runtime GPU blur!) */
@@ -2478,7 +2534,8 @@ body.nav-ready .nav-link {
   z-index: 2;
   pointer-events: none;
   background:
-    radial-gradient(circle 340px at 50% 50%, rgba(255, 248, 232, 0.12) 0%, transparent 72%);
+    radial-gradient(circle 380px at 50% 50%, rgba(238, 210, 152, 0.16) 0%, transparent 72%);
+  will-change: transform, opacity;
 }
 
 /* Minimal top-left editorial section header over crisp scenic backdrop */
@@ -2551,6 +2608,21 @@ body.nav-ready .nav-link {
 
 .exp-mobile-readout {
   display: none;
+}
+
+.exp-mobile-readout.is-swapping {
+  animation: expReadoutSwap 0.44s var(--ease-editorial) both;
+}
+
+@keyframes expReadoutSwap {
+  0% {
+    opacity: 0.48;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 /* Bottom Interactive Role Selector HUD (Frosted glass readable on every scenic background) */
@@ -2819,7 +2891,7 @@ img {
 }
 
 .sf-fan-stage.scroll-reveal:not(.is-visible) .sf-fan {
-  --fan-open: 0.46;
+  --fan-open: 0.34;
 }
 
 /* Outer stationary hit-box in the fan (only grows/lifts on hover — zero flip jitter!) */
@@ -2842,8 +2914,8 @@ img {
   transform-origin: 50% 112%;
   transform: translate3d(calc(var(--x) + var(--part)), var(--y), 0) rotate(var(--rot));
   transition:
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.38s ease;
+    transform 0.82s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.42s ease;
   will-change: transform;
 }
 
@@ -3177,13 +3249,15 @@ img {
 }
 
 .hb-sticky {
-  --hb-bg: rgb(31, 25, 20);
-  --hb-ink: rgb(245, 237, 224);
-  --hb-muted: rgb(196, 184, 166);
+  --hb-bg: rgb(28, 22, 17);
+  --hb-ink: rgb(246, 238, 226);
+  --hb-muted: rgb(198, 185, 166);
   --hb-contour: rgba(230, 200, 138, 0.14);
-  --hb-duo: rgb(66, 54, 43);
-  --hb-border: rgba(230, 200, 138, 0.26);
+  --hb-duo: rgb(64, 52, 41);
+  --hb-border: rgba(230, 200, 138, 0.28);
   --hb-sig: rgb(230, 200, 138);
+  --hb-vel-skew: 0deg;
+  --hb-speed: 0;
   position: sticky;
   top: var(--nav-height);
   width: 100%;
@@ -3196,6 +3270,35 @@ img {
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
+  isolation: isolate;
+}
+
+/* Soft cinema vignette & velocity-reactive center spotlight */
+.hb-sticky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 56% 62% at 50% 48%, rgba(246, 220, 168, 0.08) 0%, transparent 64%),
+    radial-gradient(ellipse 92% 86% at 50% 50%, transparent 56%, rgba(12, 9, 6, 0.26) 100%);
+  opacity: calc(0.75 + var(--hb-speed, 0) * 0.25);
+}
+
+.hb-sticky::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 7;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(14, 11, 8, 0.18) 0%, transparent 11%, transparent 89%, rgba(14, 11, 8, 0.22) 100%);
+  opacity: calc(0.45 + var(--hb-speed, 0) * 0.45);
+  transition: opacity 0.35s ease;
 }
 
 .hb-sticky.is-dragging {
@@ -3307,13 +3410,29 @@ img {
 /* ---------- Asymmetric Sharp-Cornered Editorial Hobby Print Cards ---------- */
 .hb-card {
   --hb-px: 0px;
+  --hb-py: 0px;
+  --hb-scale: 1;
+  --hb-rot: 0deg;
+  --hb-img-x: 0px;
+  --hb-dim: 1;
   position: absolute;
   display: flex;
   flex-direction: column;
   gap: 8px;
   margin: 0;
-  transform: translate3d(var(--hb-px), 0, 0);
-  will-change: transform;
+  opacity: var(--hb-dim, 1);
+  transform:
+    translate3d(var(--hb-px, 0px), var(--hb-py, 0px), 0)
+    perspective(1150px)
+    rotateY(var(--hb-rot, 0deg))
+    skewX(var(--hb-vel-skew, 0deg))
+    scale(var(--hb-scale, 1));
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.hb-card.is-center {
+  z-index: 5;
 }
 
 /* Razor-sharp micro-kicker pinned right above top-left corner of each photo (exact Lando style) */
@@ -3325,14 +3444,16 @@ img {
   text-transform: uppercase;
   color: var(--hb-muted);
   white-space: nowrap;
-  transition: color 0.3s ease;
+  transition: color 0.35s ease, letter-spacing 0.45s var(--ease-editorial);
 }
 
+.hb-card.is-center .hb-meta,
 .hb-card:hover .hb-meta {
   color: var(--hb-ink);
+  letter-spacing: 0.14em;
 }
 
-/* Sharp 0px-radius gallery print frame */
+/* Sharp 0px-radius gallery print frame with subtle champagne center spotlight rim */
 .hb-frame {
   position: relative;
   width: 100%;
@@ -3340,7 +3461,28 @@ img {
   overflow: hidden;
   border-radius: 0;
   background: var(--hb-duo);
-  box-shadow: 0 20px 46px rgba(10, 12, 8, 0.16);
+  box-shadow: 0 22px 52px rgba(10, 10, 8, 0.22);
+  transition: box-shadow 0.55s var(--ease-editorial);
+}
+
+.hb-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid transparent;
+  transition: border-color 0.5s var(--ease-editorial);
+  z-index: 3;
+}
+
+.hb-card.is-center .hb-frame {
+  box-shadow:
+    0 28px 68px rgba(8, 7, 5, 0.34),
+    0 0 0 1px var(--hb-border);
+}
+
+.hb-card.is-center .hb-frame::after {
+  border-color: rgba(238, 212, 152, 0.34);
 }
 
 .hb-frame img {
@@ -3348,45 +3490,48 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.13) translate3d(var(--hb-img-x, 0px), 0, 0);
+  will-change: transform, filter;
   transition:
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.55s ease,
-    opacity 0.55s ease,
-    mix-blend-mode 0.55s ease;
+    filter 0.65s var(--ease-editorial),
+    opacity 0.55s ease;
 }
 
 .hb-card:hover .hb-frame img {
-  transform: scale(1.045);
+  transform: scale(1.18) translate3d(var(--hb-img-x, 0px), 0, 0);
 }
 
-/* Muted Warm Monochrome Duotone Cards (bloom into 100% vivid full color on hover/center!) */
+/* Muted Warm Monochrome Duotone Cards (bloom into 100% vivid full color as they enter center or on hover!) */
 .hb-card--duo .hb-frame img {
   filter: grayscale(100%) sepia(24%) contrast(1.06) brightness(0.88);
   opacity: 0.9;
 }
 
+.hb-card--duo.is-center .hb-frame img,
 .hb-card--duo:hover .hb-frame img {
   filter: grayscale(0%) sepia(0%) contrast(1.02) brightness(1);
   opacity: 1;
 }
 
-/* Subtle bottom editorial story reveal on hover */
+/* Subtle bottom editorial story reveal on center or hover */
 .hb-caption {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
+  z-index: 2;
   padding: 28px 16px 14px;
   background: linear-gradient(180deg, rgba(12, 14, 10, 0) 0%, rgba(12, 14, 10, 0.84) 55%, rgba(12, 14, 10, 0.94) 100%);
   color: #f4f5ef;
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(12px);
   transition:
-    opacity 0.35s ease,
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.42s var(--ease-editorial),
+    transform 0.52s var(--ease-editorial);
   pointer-events: none;
 }
 
+.hb-card.is-center .hb-caption,
 .hb-card:hover .hb-caption {
   opacity: 1;
   transform: translateY(0);
@@ -3612,6 +3757,24 @@ img {
   align-items: stretch;
   border: 1px solid var(--hb-border);
   font-family: "Cormorant Garamond", Georgia, serif;
+  overflow: hidden;
+  transition: border-color 0.35s ease;
+}
+
+.hb-counter-box.is-ticking .hb-counter-num,
+.hb-counter-box.is-ticking .hb-counter-name {
+  animation: hbCounterTick 0.36s var(--ease-editorial) both;
+}
+
+@keyframes hbCounterTick {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .hb-counter-num {
@@ -3723,8 +3886,22 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   .hb-frame img,
-  .hb-caption {
+  .hb-caption,
+  .hb-card,
+  .hb-quote-block,
+  .exp-bg-slide::after,
+  .exp-mobile-readout {
     transition: none !important;
+    animation: none !important;
+  }
+
+  .hb-card {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .hb-frame img {
+    transform: none !important;
   }
 }
 

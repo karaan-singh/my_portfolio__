@@ -56,12 +56,12 @@
       window.scrollTo(0, dest);
       return;
     }
-    const duration = Math.max(420, Math.min(820, Math.abs(delta) * 0.45));
+    const duration = Math.max(460, Math.min(920, Math.abs(delta) * 0.48));
     let startTime = 0;
     const step = (now) => {
       if (!startTime) startTime = now;
       const t = Math.min(1, (now - startTime) / duration);
-      const ease = 1 - Math.pow(1 - t, 3);
+      const ease = 1 - Math.pow(1 - t, 4);
       window.scrollTo(0, startY + delta * ease);
       if (t < 1) {
         glideRaf = requestAnimationFrame(step);
@@ -224,6 +224,9 @@
   const expBgSlides = Array.from(document.querySelectorAll(".exp-bg-slide"));
   const expHudPills = Array.from(document.querySelectorAll(".exp-hud-pill"));
   const expFoldStatus = document.getElementById("expFoldStatus");
+  const expMobileReadout = document.getElementById("expMobileReadout");
+  const expAmbientHalo = document.querySelector(".exp-ambient-halo");
+  let expReadoutTimer = 0;
   const storyIndex = document.getElementById("storyIndex");
   const paneCounter = document.getElementById("paneCounter");
   const progressLabel = document.getElementById("trainProgressLabel");
@@ -347,21 +350,30 @@
     posterStage.style.opacity = homeBackdropOpacity.toFixed(3);
     posterStage.style.transform =
       homeFade > 0.001
-        ? `translate3d(0, ${(-homeFade * 16).toFixed(2)}px, 0) scale(${(1 - homeFade * 0.032).toFixed(4)})`
+        ? `translate3d(0, ${(-homeFade * 26).toFixed(2)}px, 0) scale(${(1 - homeFade * 0.068).toFixed(4)})`
         : "";
     posterStage.style.pointerEvents = homeBackdropOpacity <= 0.05 ? "none" : "auto";
 
-    // B) Full-screen About stage fades in smoothly (0.082 -> 0.145) & recedes into depth behind Education portal
-    const trainIn = smootherstep((p - 0.082) / 0.062);
+    // B) Full-screen About stage unveils via soft cinema shutter (0.082 -> 0.148) & recedes into depth behind Education portal
+    const trainIn = smootherstep((p - 0.082) / 0.066);
     const eduIn = smootherstep((p - 0.415) / 0.075);
     const aboutFadeOut = 1 - smootherstep((p - 0.428) / 0.058);
 
     const aboutOpacity = trainIn * aboutFadeOut;
     aboutFullscreen.style.opacity = aboutOpacity.toFixed(3);
+    if (trainIn < 0.999 && p < 0.3) {
+      const aInsetY = (1 - trainIn) * 6.5;
+      const aRad = (1 - trainIn) * 26;
+      aboutFullscreen.style.clipPath = `inset(${aInsetY.toFixed(2)}% 0% ${aInsetY.toFixed(2)}% 0% round ${aRad.toFixed(1)}px)`;
+    } else {
+      aboutFullscreen.style.clipPath = "none";
+    }
     aboutFullscreen.style.transform =
       eduIn > 0.001
-        ? `scale(${(1 - eduIn * 0.08).toFixed(4)})`
-        : "";
+        ? `translate3d(0, ${(-eduIn * 18).toFixed(2)}px, 0) scale(${(1 - eduIn * 0.105).toFixed(4)})`
+        : trainIn < 0.999
+          ? `scale(${(1.035 - trainIn * 0.035).toFixed(4)})`
+          : "";
     aboutFullscreen.classList.toggle("is-interactive", trainIn > 0.5 && p < 0.42);
 
     // C) Horizontal ONE-BY-ONE exit of About elements (p = 0.365 -> 0.45)
@@ -372,7 +384,7 @@
     if (trainBgFull) {
       trainBgFull.classList.toggle("is-exiting-h", frameExiting);
       if (!frameExiting) {
-        const trainScale = 1.055 - 0.055 * smootherstep((p - 0.085) / 0.11);
+        const trainScale = 1.09 - 0.09 * smootherstep((p - 0.082) / 0.12);
         trainBgFull.style.transform = `scale(${trainScale.toFixed(3)})`;
       } else {
         trainBgFull.style.transform = "";
@@ -428,24 +440,26 @@
 
     if (educationStage) {
       if (p <= 0.67) {
-        const insetY = (1 - eduIn) * 14;
-        const insetX = (1 - eduIn) * 12;
-        const rad = (1 - eduIn) * 44;
-        const scale = 1.06 - 0.06 * eduIn;
+        const insetY = (1 - eduIn) * 16;
+        const insetX = (1 - eduIn) * 13;
+        const rad = (1 - eduIn) * 48;
+        const scale = 1.07 - 0.07 * eduIn;
         educationStage.style.clipPath =
           eduIn < 0.999
             ? `inset(${insetY.toFixed(2)}% ${insetX.toFixed(2)}% ${insetY.toFixed(2)}% ${insetX.toFixed(2)}% round ${rad.toFixed(1)}px)`
             : "none";
         educationStage.style.opacity = clamp01(eduIn * 1.45).toFixed(3);
         educationStage.style.transform = `scale(${scale.toFixed(4)})`;
+        educationStage.classList.toggle("is-opening", eduIn > 0.02 && eduIn < 0.98);
       } else {
-        const scale = 1 - 0.08 * eduOut;
+        const scale = 1 - 0.105 * eduOut;
         educationStage.style.clipPath = "none";
         educationStage.style.opacity = (1 - eduOut).toFixed(3);
-        educationStage.style.transform = `scale(${scale.toFixed(4)})`;
+        educationStage.style.transform = `translate3d(0, ${(-eduOut * 16).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        educationStage.classList.remove("is-opening");
       }
-      educationStage.classList.toggle("is-entered", eduIn > 0.55 && eduOut < 0.25);
-      educationStage.classList.toggle("is-interactive", eduIn > 0.7 && eduOut < 0.2);
+      educationStage.classList.toggle("is-entered", eduIn > 0.52 && eduOut < 0.25);
+      educationStage.classList.toggle("is-interactive", eduIn > 0.68 && eduOut < 0.2);
     }
 
     // Lazy-load 3D smartphone ES module smoothly once past p >= 0.35 (zero Hero initial load impact!)
@@ -468,17 +482,23 @@
 
     // H) EXPERIENCE rises cleanly through matching Obsidian Aperture Reveal (0.67 -> 0.745)
     if (experienceStage) {
-      const eInsetY = (1 - expIn) * 12;
-      const eInsetX = (1 - expIn) * 10;
-      const eRad = (1 - expIn) * 40;
-      const eScale = 1.05 - 0.05 * expIn;
+      const eInsetY = (1 - expIn) * 14;
+      const eInsetX = (1 - expIn) * 11;
+      const eRad = (1 - expIn) * 44;
+      const eScale = 1.065 - 0.065 * expIn;
       experienceStage.style.clipPath =
         expIn < 0.999
           ? `inset(${eInsetY.toFixed(2)}% ${eInsetX.toFixed(2)}% ${eInsetY.toFixed(2)}% ${eInsetX.toFixed(2)}% round ${eRad.toFixed(1)}px)`
           : "none";
       experienceStage.style.opacity = clamp01(expIn * 1.4).toFixed(3);
       experienceStage.style.transform = `scale(${eScale.toFixed(4)})`;
+      experienceStage.classList.toggle("is-opening", expIn > 0.02 && expIn < 0.98);
       experienceStage.classList.toggle("is-interactive", expIn > 0.65);
+    }
+    if (expAmbientHalo) {
+      const haloScale = 0.86 + expIn * 0.26;
+      expAmbientHalo.style.transform = `scale(${haloScale.toFixed(3)})`;
+      expAmbientHalo.style.opacity = (0.35 + expIn * 0.65).toFixed(3);
     }
 
     // I) THREE.JS 3D FOLDABLE SMARTPHONE
@@ -520,6 +540,13 @@
         }
       } else if (lastActiveExpIdx !== activeExpIdx) {
         lastActiveExpIdx = activeExpIdx;
+        if (expMobileReadout) {
+          expMobileReadout.classList.remove("is-swapping");
+          void expMobileReadout.offsetWidth;
+          expMobileReadout.classList.add("is-swapping");
+          window.clearTimeout(expReadoutTimer);
+          expReadoutTimer = window.setTimeout(() => expMobileReadout.classList.remove("is-swapping"), 460);
+        }
         if (activeExpIdx === 0) {
           expFoldStatus.textContent = "01 / 03 · EDUGENIUS — SCROLL FOR NEXT →";
         } else if (activeExpIdx === 1) {
