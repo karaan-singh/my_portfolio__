@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Sacramento&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Sacramento&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=58" />
-  <link rel="stylesheet" href="threeui-gallery.css?v=58" />
+  <link rel="stylesheet" href="styles.css?v=57" />
+  <link rel="stylesheet" href="threeui-gallery.css?v=57" />
   <link rel="preload" as="image" href="assets/strip-left.webp?v=52" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/strip-center.webp?v=52" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/strip-right.webp?v=52" fetchpriority="high" />
@@ -67,9 +67,14 @@
        ==================================================================== -->
   <main>
     <div class="hero-about-journey" id="heroAboutJourney">
-      
+      <!-- Scroll anchors for navbar links -->
+      <div class="journey-anchor" id="home" aria-hidden="true"></div>
+      <div class="journey-anchor journey-anchor--about" id="about" aria-hidden="true"></div>
+      <div class="journey-anchor journey-anchor--education" id="education" aria-hidden="true"></div>
+
+      <div class="journey-sticky">
         <!-- LAYER 1: HOME SECTION (Editorial Poster — elements disappear one by one on scroll) -->
-        <section class="poster-stage" id="home"
+        <section class="poster-stage" id="posterStage"
           aria-label="Karan Singh — Software Developer and Teacher Portfolio Hero">
           <div class="paper-grain" aria-hidden="true"></div>
 
@@ -285,10 +290,10 @@
         </section>
 
         <!-- LAYER 2: FULL-SCREEN ABOUT SECTION (Ambient train backdrop + FULL uncropped train portrait + Glassmorphism window) -->
-        <section class="about-fullscreen" id="about" aria-labelledby="about-heading">
+        <section class="about-fullscreen" id="aboutFullscreen" aria-labelledby="about-heading">
           <!-- Soft warm-blurred ambient train background filling 100% of screen -->
           <div class="train-ambient-bg" aria-hidden="true">
-            <img src="assets/train-ambient.webp?v=58" alt="" class="train-ambient-img" loading="lazy" decoding="async" draggable="false" />
+            <img src="assets/train-ambient.webp?v=57" alt="" class="train-ambient-img" loading="lazy" decoding="async" draggable="false" />
             <div class="train-ambient-overlay"></div>
           </div>
 
@@ -296,7 +301,7 @@
           <div class="about-stage-grid">
             <!-- FULL UNCROPPED 3x-HD TRAIN PHOTO WITH EMBEDDED WINDOW GLASSMORPHISM -->
             <div class="train-full-frame" id="trainBgFull">
-              <img src="assets/train-about.webp?v=58"
+              <img src="assets/train-about.webp?v=57"
                 alt="Karan Singh seated inside a sunlit train looking out the window" class="train-photo-full"
                 loading="lazy" decoding="async" draggable="false" />
 
@@ -345,7 +350,7 @@
               </div>
 
               <!-- FOREGROUND WINDOW FRAME & ARM CUTOUT (Sits physically IN FRONT of the glass & cards!) -->
-              <img src="assets/train-foreground.webp?v=58" alt="" aria-hidden="true" class="train-photo-foreground"
+              <img src="assets/train-foreground.webp?v=57" alt="" aria-hidden="true" class="train-photo-foreground"
                 loading="lazy" decoding="async" draggable="false" />
             </div>
 
@@ -361,7 +366,7 @@
 
               <!-- Synchronized expanded chapters (all 6 sections word-for-word) -->
               <div class="story-chapters" aria-live="polite">
-                <div class="story-chapter is-active scroll-reveal" data-chapter="0">
+                <div class="story-chapter is-active" data-chapter="0">
                   <span class="chapter-pill">01 &mdash; THE PERSON BEHIND THE CODE</span>
                   <h3>More than just a developer.</h3>
                   <p>
@@ -378,7 +383,7 @@
                   </p>
                 </div>
 
-                <div class="story-chapter is-active scroll-reveal" data-chapter="1">
+                <div class="story-chapter" data-chapter="1">
                   <span class="chapter-pill">02 &mdash; MY JOURNEY</span>
                   <h3>Every line of code has a story.</h3>
                   <p>
@@ -396,7 +401,7 @@
                   </p>
                 </div>
 
-                <div class="story-chapter is-active scroll-reveal" data-chapter="2">
+                <div class="story-chapter" data-chapter="2">
                   <span class="chapter-pill">03 &mdash; HOW I THINK</span>
                   <h3>Curiosity over convention.</h3>
                   <p>
@@ -413,7 +418,7 @@
                   </p>
                 </div>
 
-                <div class="story-chapter is-active scroll-reveal" data-chapter="3">
+                <div class="story-chapter" data-chapter="3">
                   <span class="chapter-pill">04 &mdash; BEYOND DEVELOPMENT</span>
                   <h3>Technology is only one part of the story.</h3>
                   <p>
@@ -430,7 +435,7 @@
                   </p>
                 </div>
 
-                <div class="story-chapter is-active scroll-reveal" data-chapter="4">
+                <div class="story-chapter" data-chapter="4">
                   <span class="chapter-pill">05 &mdash; WHAT I&rsquo;M EXPLORING</span>
                   <h3>Always learning. Always building.</h3>
                   <p>
@@ -450,7 +455,7 @@
                   </p>
                 </div>
 
-                <div class="story-chapter is-active scroll-reveal" data-chapter="5">
+                <div class="story-chapter" data-chapter="5">
                   <span class="chapter-pill">06 &mdash; THE BIGGER PICTURE</span>
                   <h3>Don&rsquo;t just follow technology. Build what comes next.</h3>
                   <p>
@@ -468,12 +473,29 @@
                 </div>
               </div>
 
+              <!-- Interactive 6-chapter controls + scroll hint -->
+              <div class="story-footer">
+                <div class="about-chapter-controls">
+                  <button type="button" class="about-nav-btn" id="aboutPrevBtn" aria-label="Previous about chapter">&larr;</button>
+                  <div class="window-dots" role="tablist" aria-label="About story chapters">
+                    <button type="button" class="window-dot is-active" data-step="0"
+                      aria-label="01: The Person Behind the Code"></button>
+                    <button type="button" class="window-dot" data-step="1" aria-label="02: My Journey"></button>
+                    <button type="button" class="window-dot" data-step="2" aria-label="03: How I Think"></button>
+                    <button type="button" class="window-dot" data-step="3" aria-label="04: Beyond Development"></button>
+                    <button type="button" class="window-dot" data-step="4" aria-label="05: What I'm Exploring"></button>
+                    <button type="button" class="window-dot" data-step="5" aria-label="06: The Bigger Picture"></button>
+                  </div>
+                  <button type="button" class="about-nav-btn" id="aboutNextBtn" aria-label="Next about chapter">&rarr;</button>
+                </div>
+                <span class="window-scroll-hint" id="trainProgressLabel">SCROLL TO REVEAL &darr;</span>
               </div>
+            </div>
           </div>
         </section>
 
         <!-- LAYER 3: EDUCATION SECTION (ThreeUI <SylvaLivingWorldScene variant="living-green" /> + Botanical Glass Plaques) -->
-        <section class="education-slide-stage" id="education" aria-labelledby="education-heading">
+        <section class="education-slide-stage" id="educationStage" aria-labelledby="education-heading">
           <!-- FULL-BLEED THREEUI SYLVA LIVING WORLD (Procedural moss-root arch, ferns, flowers, pollen, scan & butterfly) -->
           <div class="edu-bg-60" aria-hidden="false">
             <div class="shader-frame edu-sylva-frame">
@@ -533,7 +555,7 @@
 
             <div class="edu-carousel-3d" id="eduCarousel3d" aria-live="polite">
               <!-- Card 1: St. Mary Higher Secondary School -->
-              <article class="edu-3d-card acrylic-plaque scroll-reveal" data-edu-card="0" data-pos="0">
+              <article class="edu-3d-card acrylic-plaque" data-edu-card="0" data-pos="0">
                 <svg class="plaque-floral plaque-floral--tl" viewBox="0 0 165 165" aria-hidden="true">
                   <use href="#acrylicLaurel" />
                 </svg>
@@ -546,7 +568,7 @@
                   <p class="plaque-eyebrow">SECONDARY EDUCATION &middot; 01 / 03</p>
 
                   <div class="plaque-crest-wrap">
-                    <img src="assets/crest-stmarys.webp?v=58" alt="St. Mary's Higher Secondary School Crest"
+                    <img src="assets/crest-stmarys.webp?v=57" alt="St. Mary's Higher Secondary School Crest"
                       loading="lazy" decoding="async" draggable="false" />
                   </div>
 
@@ -569,7 +591,7 @@
               </article>
 
               <!-- Card 2: Kendriya Vidyalaya -->
-              <article class="edu-3d-card acrylic-plaque scroll-reveal" data-edu-card="1" data-pos="1">
+              <article class="edu-3d-card acrylic-plaque" data-edu-card="1" data-pos="1">
                 <svg class="plaque-floral plaque-floral--tl" viewBox="0 0 165 165" aria-hidden="true">
                   <use href="#acrylicLaurel" />
                 </svg>
@@ -582,7 +604,7 @@
                   <p class="plaque-eyebrow">SENIOR SECONDARY &middot; 02 / 03</p>
 
                   <div class="plaque-crest-wrap">
-                    <img src="assets/crest-kv.webp?v=58" alt="Kendriya Vidyalaya Sangathan Crest" loading="lazy"
+                    <img src="assets/crest-kv.webp?v=57" alt="Kendriya Vidyalaya Sangathan Crest" loading="lazy"
                       decoding="async" draggable="false" />
                   </div>
 
@@ -605,7 +627,7 @@
               </article>
 
               <!-- Card 3: Takshashila Institute of Engineering and Technology -->
-              <article class="edu-3d-card acrylic-plaque scroll-reveal" data-edu-card="2" data-pos="2">
+              <article class="edu-3d-card acrylic-plaque" data-edu-card="2" data-pos="2">
                 <svg class="plaque-floral plaque-floral--tl" viewBox="0 0 165 165" aria-hidden="true">
                   <use href="#acrylicLaurel" />
                 </svg>
@@ -618,7 +640,7 @@
                   <p class="plaque-eyebrow">BACHELOR&rsquo;S DEGREE &middot; 03 / 03</p>
 
                   <div class="plaque-crest-wrap">
-                    <img src="assets/crest-takshashila.webp?v=58"
+                    <img src="assets/crest-takshashila.webp?v=57"
                       alt="Takshashila Institute of Engineering and Technology Crest" loading="lazy" decoding="async"
                       draggable="false" />
                   </div>
@@ -644,22 +666,34 @@
               </article>
             </div>
 
-            
+            <!-- Interactive 3D Slider Controls & Scroll Hint -->
+            <div class="edu-slider-controls">
+              <button type="button" class="edu-nav-btn" id="eduPrevBtn"
+                aria-label="Previous education card">&larr;</button>
+              <div class="edu-dots" role="tablist" aria-label="Education cards">
+                <button type="button" class="edu-dot is-active" data-edu-dot="0"
+                  aria-label="Secondary Education"></button>
+                <button type="button" class="edu-dot" data-edu-dot="1" aria-label="Senior Secondary Education"></button>
+                <button type="button" class="edu-dot" data-edu-dot="2" aria-label="Bachelor's Degree"></button>
+              </div>
+              <button type="button" class="edu-nav-btn" id="eduNextBtn" aria-label="Next education card">&rarr;</button>
+            </div>
+            <p class="edu-scroll-cue" id="eduScrollCue">SCROLL TO SLIDE CARDS &darr;</p>
           </div>
         </section>
 
         <!-- LAYER 4: EXPERIENCE SECTION — 3D Foldable Smartphone + Unrecognizable Liquid-Glass Backdrop -->
-        <section class="experience-slide-stage" id="experience" aria-labelledby="experience-heading">
+        <section class="experience-slide-stage" id="experienceStage" aria-labelledby="experience-heading">
           <!-- Heavily diffused liquid-glass seasonal color fields synced left-to-right with every 3D phone flip -->
           <div class="exp-bg-stack" aria-hidden="true">
             <div class="exp-bg-slide" data-exp-bg="0">
-              <img src="assets/exp-bg-0.webp?v=58" alt="" loading="lazy" decoding="async" draggable="false" />
+              <img src="assets/exp-bg-0.webp?v=57" alt="" loading="lazy" decoding="async" draggable="false" />
             </div>
             <div class="exp-bg-slide" data-exp-bg="1">
-              <img src="assets/exp-bg-1.webp?v=58" alt="" loading="lazy" decoding="async" draggable="false" />
+              <img src="assets/exp-bg-1.webp?v=57" alt="" loading="lazy" decoding="async" draggable="false" />
             </div>
             <div class="exp-bg-slide" data-exp-bg="2">
-              <img src="assets/exp-bg-2.webp?v=58" alt="" loading="lazy" decoding="async" draggable="false" />
+              <img src="assets/exp-bg-2.webp?v=57" alt="" loading="lazy" decoding="async" draggable="false" />
             </div>
             <div class="exp-liquid-glass"></div>
             <div class="exp-bg-scrim"></div>
@@ -676,7 +710,7 @@
             <h2 class="exp-hero-title" id="experience-heading">
               Where I&rsquo;ve Built <br />&amp; Taught
             </h2>
-            <p class="exp-fold-status" id="expFoldStatus">01 / 03 &middot; EDUGENIUS &mdash; SELECT A ROLE BELOW</p>
+            <p class="exp-fold-status" id="expFoldStatus">SCROLL TO UNFOLD &amp; ROTATE &darr;</p>
           </div>
 
           <!-- CENTER HERO: Full-height Three.js 3D Clamshell Foldable Smartphone -->
@@ -711,6 +745,7 @@
             </button>
           </div>
         </section>
+      </div>
     </div>
 
     <!-- ====================================================================
@@ -733,6 +768,15 @@
             </div>
           </header>
 
+          <!-- Dual-Row Opposing Velocity Architectural Marquee -->
+          <div class="tech-marquee-wrap scroll-reveal" style="--s-delay: 0.06s" aria-label="Technology showcase marquee">
+            <div class="tech-marquee-row">
+              <div class="tech-marquee-track" id="techMarqueeTop"></div>
+            </div>
+            <div class="tech-marquee-row">
+              <div class="tech-marquee-track tech-marquee-track--reverse" id="techMarqueeBottom"></div>
+            </div>
+          </div>
 
           <!-- Featured Interactive Spotlight Plaque -->
           <aside class="tech-spotlight-card scroll-reveal" id="techSpotlight" aria-live="polite" style="--s-delay: 0.1s">
@@ -775,357 +819,338 @@
     <!-- ====================================================================
          05. SOCIAL LINKS SECTION — Fanned Portrait Arc + 3D Card Flip on Hover
          ==================================================================== -->
-    <section class="social-editorial-section" id="social" aria-labelledby="social-heading">
-      <div class="sd-inner">
-        <header class="sd-header scroll-reveal" style="--s-delay: 0s">
-          <div class="section-header sd-kicker">
+    <section class="social-fan-section" id="social" aria-labelledby="social-heading">
+      <div class="sf-inner">
+        <header class="sf-header scroll-reveal" style="--s-delay: 0s">
+          <div class="section-header sf-kicker">
             <span class="section-index">05</span>
             <span class="section-rule" aria-hidden="true"></span>
-            <span class="section-kicker">SOCIAL LINKS &amp; DIRECTORY</span>
+            <span class="section-kicker">SOCIAL LINKS</span>
           </div>
-          <div class="sd-head-row">
-            <h2 class="sd-heading" id="social-heading">
-              Find Me <em>Online</em>
-            </h2>
-            <p class="sd-subhint">Select any platform to preview my profile &amp; portrait &mdash; tap the arrow to open directly.</p>
-          </div>
+          <h2 class="sf-heading" id="social-heading">
+            <span class="sf-heading-sans">WHAT&rsquo;S UP</span>
+            <span class="sf-heading-serif">ON SOCIALS</span>
+          </h2>
+          <p class="sf-subhint">Hover any portrait to pop up &amp; flip the card for my social ID</p>
         </header>
 
-        <div class="sd-layout scroll-reveal" style="--s-delay: 0.08s">
-          <!-- Left: Live Split Profile Showcase (Portrait + Real Account Screenshot) -->
-          <aside class="sd-showcase" id="sdShowcase" aria-live="polite"
-            style="--brand: #e1306c; --brand-dark: #21081b; --brand-glow: rgba(225, 48, 108, 0.34);">
-            <div class="sd-pv-media">
-              <div class="sd-pv-portrait-wrap">
-                <img id="sdPvPortrait" src="assets/sj-portrait-instagram.webp" alt="Karan Singh — Instagram portrait" loading="lazy" decoding="async" draggable="false" />
-              </div>
-              <div class="sd-pv-shot-wrap" id="sdPvShotWrap">
-                <img id="sdPvShot" src="assets/sj-shot-instagram.webp?v=52" alt="Instagram profile screenshot" loading="lazy" decoding="async" draggable="false" />
-                <div class="ss-mail-mock sd-pv-mail" id="sdPvMailMock" hidden>
-                  <div class="ss-mail-bar"><span></span><span></span><span></span></div>
-                  <p class="ss-mail-label">DIRECT MESSAGE</p>
-                  <p class="ss-mail-row"><b>To</b> Ks405703@gmail.com</p>
-                  <p class="ss-mail-row"><b>Subj</b> Let&rsquo;s build together</p>
-                  <div class="ss-mail-lines"><i></i><i></i><i></i></div>
-                </div>
-                <span class="sd-pv-badge" id="sdPvBadge">313 FOLLOWERS</span>
-              </div>
-            </div>
-            <div class="sd-pv-body">
-              <div class="sd-pv-meta">
-                <span class="sd-pv-brand">
-                  <span class="sd-pv-icon" id="sdPvIcon" aria-hidden="true"></span>
-                  <span class="sd-pv-platform" id="sdPvPlatform">INSTAGRAM</span>
-                </span>
-                <span class="sd-pv-index" id="sdPvIndex">04 / 08</span>
-              </div>
-              <h3 class="sd-pv-handle" id="sdPvHandle">@karaan_867</h3>
-              <p class="sd-pv-note" id="sdPvNote">Photography highlights, visual stories &amp; everyday life.</p>
-              <a class="sd-pv-cta" id="sdPvCta" href="https://www.instagram.com/karaan_867/" target="_blank" rel="noopener noreferrer">
-                <span id="sdPvCtaText">Visit Instagram</span>
-                <i aria-hidden="true">&#8599;</i>
-              </a>
-            </div>
-          </aside>
+        <!-- 8-Card Symmetrical Fanned Portrait Deck (Each card pops up & 3D-flips 180° on hover) -->
+        <div class="sf-fan-stage scroll-reveal" style="--s-delay: 0.1s">
+          <div class="sf-fan" id="sfFan" role="list">
 
-          <!-- Right: Numbered Ruled Editorial Connect Directory (8 Platforms) -->
-          <ul class="sd-directory" id="sdDirectory" role="list" aria-label="Social platforms directory">
-            <li class="sd-row" style="--brand: #1877f2; --brand-dark: #07193a; --brand-glow: rgba(24, 119, 242, 0.38);"
-              data-platform="FACEBOOK" data-handle="Karan Singh" data-badge="362 FRIENDS"
-              data-note="Friends, community &amp; everyday updates from Jabalpur." data-cta="Open Profile" data-href="https://www.facebook.com/search/top?q=Karan%20Singh%20Jabalpur"
-              data-portrait="assets/sj-portrait-facebook.webp" data-shot="assets/sj-shot-facebook.webp?v=52" data-is-mail="false">
-              <div class="sd-row-main">
-                <button type="button" class="sd-row-preview-btn" aria-pressed="false" aria-label="Preview FACEBOOK profile">
-                  <span class="sd-row-idx">01</span>
-                  <span class="sd-row-avatar">
-                    <img src="assets/sj-portrait-facebook.webp" alt="Karan Singh — FACEBOOK" loading="lazy" decoding="async" draggable="false" />
-                  </span>
-                  <span class="sd-row-meta">
-                    <span class="sd-row-top">
-                      <span class="sd-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor">
+            <!-- 0: Facebook (Cobalt Blue) -->
+            <a class="sf-card" role="listitem" data-idx="0"
+              style="--i: 0; --d: -3.5; --z: 13; --brand: #1877f2; --brand-dark: #07193a; --brand-glow: rgba(24, 119, 242, 0.38);"
+              href="https://www.facebook.com/search/top?q=Karan%20Singh%20Jabalpur" target="_blank"
+              rel="noopener noreferrer" aria-label="Facebook — Karan Singh">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-facebook.webp" alt="Karan Singh — Facebook portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
                       <path
                         d="M13.5 21.5v-8h2.7l.4-3.1h-3.1V8.4c0-.9.25-1.5 1.54-1.5h1.66V4.1c-.29-.04-1.27-.12-2.42-.12-2.4 0-4.04 1.46-4.04 4.15v2.27H7.6v3.1h2.64v8h3.26Z" />
-                    </svg></span>
-                      <span class="sd-row-platform">FACEBOOK</span>
-                      <span class="sd-row-badge">362 FRIENDS</span>
-                    </span>
-                    <span class="sd-row-handle">Karan Singh</span>
-                    <span class="sd-row-note">Friends, community &amp; everyday updates from Jabalpur.</span>
+                    </svg>
                   </span>
-                </button>
-                <a class="sd-row-link" href="https://www.facebook.com/search/top?q=Karan%20Singh%20Jabalpur" target="_blank" rel="noopener noreferrer" aria-label="Open FACEBOOK — Karan Singh">
-                  <span class="sd-row-link-label">Open Profile</span>
-                  <i aria-hidden="true">&#8599;</i>
-                </a>
-              </div>
-              <div class="sd-row-drawer" aria-hidden="true">
-                <div class="sd-row-drawer-inner">
-                  <div class="sd-drawer-media">
-                    <img src="assets/sj-shot-facebook.webp?v=52" alt="FACEBOOK profile screenshot" loading="lazy" decoding="async" draggable="false" />
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-facebook.webp?v=52" alt="Facebook profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">362 FRIENDS</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M13.5 21.5v-8h2.7l.4-3.1h-3.1V8.4c0-.9.25-1.5 1.54-1.5h1.66V4.1c-.29-.04-1.27-.12-2.42-.12-2.4 0-4.04 1.46-4.04 4.15v2.27H7.6v3.1h2.64v8h3.26Z" />
+                        </svg></span>
+                      <span class="sf-back-platform">FACEBOOK</span>
+                    </div>
+                    <p class="sf-back-handle">Karan Singh</p>
+                    <p class="sf-back-note">Friends, community &amp; everyday updates from Jabalpur.</p>
+                    <span class="sf-back-cta">Open Profile <i>&#8599;</i></span>
                   </div>
                 </div>
               </div>
-            </li>
-            <li class="sd-row" style="--brand: #73b244; --brand-dark: #111f0a; --brand-glow: rgba(115, 178, 68, 0.38);"
-              data-platform="CHESS.COM" data-handle="@karaan_867" data-badge="925 RAPID"
-              data-note="925 Rapid &middot; 898 games played &middot; challenge me anytime." data-cta="Challenge Me" data-href="https://www.chess.com/member/karaan_867"
-              data-portrait="assets/sj-portrait-chess.webp" data-shot="assets/sj-shot-chess.webp?v=52" data-is-mail="false">
-              <div class="sd-row-main">
-                <button type="button" class="sd-row-preview-btn" aria-pressed="false" aria-label="Preview CHESS.COM profile">
-                  <span class="sd-row-idx">02</span>
-                  <span class="sd-row-avatar">
-                    <img src="assets/sj-portrait-chess.webp" alt="Karan Singh — CHESS.COM" loading="lazy" decoding="async" draggable="false" />
-                  </span>
-                  <span class="sd-row-meta">
-                    <span class="sd-row-top">
-                      <span class="sd-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor">
+            </a>
+
+            <!-- 1: Chess.com (Emerald Green) -->
+            <a class="sf-card" role="listitem" data-idx="1"
+              style="--i: 1; --d: -2.5; --z: 15; --brand: #73b244; --brand-dark: #111f0a; --brand-glow: rgba(115, 178, 68, 0.38);"
+              href="https://www.chess.com/member/karaan_867" target="_blank" rel="noopener noreferrer"
+              aria-label="Chess.com — @karaan_867">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-chess.webp" alt="Karan Singh — Chess.com portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
                       <path
                         d="M12 2a3.2 3.2 0 0 0-1.9 5.77L8.6 14h6.8l-1.5-6.23A3.2 3.2 0 0 0 12 2ZM7 16l-1.4 3.5A1.5 1.5 0 0 0 7 21.5h10a1.5 1.5 0 0 0 1.4-2L17 16H7Z" />
-                    </svg></span>
-                      <span class="sd-row-platform">CHESS.COM</span>
-                      <span class="sd-row-badge">925 RAPID</span>
-                    </span>
-                    <span class="sd-row-handle">@karaan_867</span>
-                    <span class="sd-row-note">925 Rapid &middot; 898 games played &middot; challenge me anytime.</span>
+                    </svg>
                   </span>
-                </button>
-                <a class="sd-row-link" href="https://www.chess.com/member/karaan_867" target="_blank" rel="noopener noreferrer" aria-label="Open CHESS.COM — @karaan_867">
-                  <span class="sd-row-link-label">Challenge Me</span>
-                  <i aria-hidden="true">&#8599;</i>
-                </a>
-              </div>
-              <div class="sd-row-drawer" aria-hidden="true">
-                <div class="sd-row-drawer-inner">
-                  <div class="sd-drawer-media">
-                    <img src="assets/sj-shot-chess.webp?v=52" alt="CHESS.COM profile screenshot" loading="lazy" decoding="async" draggable="false" />
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-chess.webp?v=52" alt="Chess.com profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">925 RAPID</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M12 2a3.2 3.2 0 0 0-1.9 5.77L8.6 14h6.8l-1.5-6.23A3.2 3.2 0 0 0 12 2ZM7 16l-1.4 3.5A1.5 1.5 0 0 0 7 21.5h10a1.5 1.5 0 0 0 1.4-2L17 16H7Z" />
+                        </svg></span>
+                      <span class="sf-back-platform">CHESS.COM</span>
+                    </div>
+                    <p class="sf-back-handle">@karaan_867</p>
+                    <p class="sf-back-note">925 Rapid &middot; 898 games played &middot; challenge me anytime.</p>
+                    <span class="sf-back-cta">Challenge Me <i>&#8599;</i></span>
                   </div>
                 </div>
               </div>
-            </li>
-            <li class="sd-row" style="--brand: #e60023; --brand-dark: #28060c; --brand-glow: rgba(230, 0, 35, 0.38);"
-              data-platform="PINTEREST" data-handle="@Karaan_867" data-badge="DESIGN BOARDS"
-              data-note="Developer by passion, creator by curiosity &middot; AI &amp; design." data-cta="View Boards" data-href="https://www.pinterest.com/Karaan_867/"
-              data-portrait="assets/sj-portrait-pinterest.webp" data-shot="assets/sj-shot-pinterest.webp?v=52" data-is-mail="false">
-              <div class="sd-row-main">
-                <button type="button" class="sd-row-preview-btn" aria-pressed="false" aria-label="Preview PINTEREST profile">
-                  <span class="sd-row-idx">03</span>
-                  <span class="sd-row-avatar">
-                    <img src="assets/sj-portrait-pinterest.webp" alt="Karan Singh — PINTEREST" loading="lazy" decoding="async" draggable="false" />
-                  </span>
-                  <span class="sd-row-meta">
-                    <span class="sd-row-top">
-                      <span class="sd-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor">
+            </a>
+
+            <!-- 2: Pinterest (Crimson Red) -->
+            <a class="sf-card" role="listitem" data-idx="2"
+              style="--i: 2; --d: -1.5; --z: 17; --brand: #e60023; --brand-dark: #28060c; --brand-glow: rgba(230, 0, 35, 0.38);"
+              href="https://www.pinterest.com/Karaan_867/" target="_blank" rel="noopener noreferrer"
+              aria-label="Pinterest — @Karaan_867">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-pinterest.webp" alt="Karan Singh — Pinterest portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
                       <path
                         d="M12.02 2C6.49 2 2 6.48 2 12.02c0 4.24 2.64 7.87 6.37 9.33-.09-.79-.17-2.01.04-2.88.18-.78 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.42 0 .86-.55 2.15-.83 3.35-.24 1 .5 1.82 1.49 1.82 1.79 0 3.16-1.88 3.16-4.6 0-2.41-1.73-4.09-4.2-4.09-2.86 0-4.54 2.15-4.54 4.37 0 .86.33 1.79.75 2.29.08.1.09.19.07.29-.08.32-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.45-2.18 6.23-5.2 6.23-1.02 0-1.97-.53-2.3-1.15l-.62 2.38c-.23.87-.84 1.97-1.25 2.64.94.29 1.94.45 2.97.45 5.53 0 10.02-4.49 10.02-10.02C22.04 6.48 17.55 2 12.02 2Z" />
-                    </svg></span>
-                      <span class="sd-row-platform">PINTEREST</span>
-                      <span class="sd-row-badge">DESIGN BOARDS</span>
-                    </span>
-                    <span class="sd-row-handle">@Karaan_867</span>
-                    <span class="sd-row-note">Developer by passion, creator by curiosity &middot; AI &amp; design.</span>
+                    </svg>
                   </span>
-                </button>
-                <a class="sd-row-link" href="https://www.pinterest.com/Karaan_867/" target="_blank" rel="noopener noreferrer" aria-label="Open PINTEREST — @Karaan_867">
-                  <span class="sd-row-link-label">View Boards</span>
-                  <i aria-hidden="true">&#8599;</i>
-                </a>
-              </div>
-              <div class="sd-row-drawer" aria-hidden="true">
-                <div class="sd-row-drawer-inner">
-                  <div class="sd-drawer-media">
-                    <img src="assets/sj-shot-pinterest.webp?v=52" alt="PINTEREST profile screenshot" loading="lazy" decoding="async" draggable="false" />
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-pinterest.webp?v=52" alt="Pinterest profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">DESIGN BOARDS</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M12.02 2C6.49 2 2 6.48 2 12.02c0 4.24 2.64 7.87 6.37 9.33-.09-.79-.17-2.01.04-2.88.18-.78 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.42 0 .86-.55 2.15-.83 3.35-.24 1 .5 1.82 1.49 1.82 1.79 0 3.16-1.88 3.16-4.6 0-2.41-1.73-4.09-4.2-4.09-2.86 0-4.54 2.15-4.54 4.37 0 .86.33 1.79.75 2.29.08.1.09.19.07.29-.08.32-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.45-2.18 6.23-5.2 6.23-1.02 0-1.97-.53-2.3-1.15l-.62 2.38c-.23.87-.84 1.97-1.25 2.64.94.29 1.94.45 2.97.45 5.53 0 10.02-4.49 10.02-10.02C22.04 6.48 17.55 2 12.02 2Z" />
+                        </svg></span>
+                      <span class="sf-back-platform">PINTEREST</span>
+                    </div>
+                    <p class="sf-back-handle">@Karaan_867</p>
+                    <p class="sf-back-note">Developer by passion, creator by curiosity &middot; AI &amp; design.</p>
+                    <span class="sf-back-cta">View Boards <i>&#8599;</i></span>
                   </div>
                 </div>
               </div>
-            </li>
-            <li class="sd-row" style="--brand: #e1306c; --brand-dark: #21081b; --brand-glow: rgba(225, 48, 108, 0.40);"
-              data-platform="INSTAGRAM" data-handle="@karaan_867" data-badge="313 FOLLOWERS"
-              data-note="Photography highlights, visual stories &amp; everyday life." data-cta="Visit Instagram" data-href="https://www.instagram.com/karaan_867/"
-              data-portrait="assets/sj-portrait-instagram.webp" data-shot="assets/sj-shot-instagram.webp?v=52" data-is-mail="false">
-              <div class="sd-row-main">
-                <button type="button" class="sd-row-preview-btn" aria-pressed="false" aria-label="Preview INSTAGRAM profile">
-                  <span class="sd-row-idx">04</span>
-                  <span class="sd-row-avatar">
-                    <img src="assets/sj-portrait-instagram.webp" alt="Karan Singh — INSTAGRAM" loading="lazy" decoding="async" draggable="false" />
-                  </span>
-                  <span class="sd-row-meta">
-                    <span class="sd-row-top">
-                      <span class="sd-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            </a>
+
+            <!-- 3: Instagram (Center Crown Apex — Magenta Violet) -->
+            <a class="sf-card sf-card--crown" role="listitem" data-idx="3"
+              style="--i: 3; --d: -0.45; --z: 22; --brand: #e1306c; --brand-dark: #21081b; --brand-glow: rgba(225, 48, 108, 0.40);"
+              href="https://www.instagram.com/karaan_867/" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram — @karaan_867">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-instagram.webp" alt="Karan Singh — Instagram portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <rect x="3" y="3" width="18" height="18" rx="5" />
                       <circle cx="12" cy="12" r="4" />
                       <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                    </svg></span>
-                      <span class="sd-row-platform">INSTAGRAM</span>
-                      <span class="sd-row-badge">313 FOLLOWERS</span>
-                    </span>
-                    <span class="sd-row-handle">@karaan_867</span>
-                    <span class="sd-row-note">Photography highlights, visual stories &amp; everyday life.</span>
+                    </svg>
                   </span>
-                </button>
-                <a class="sd-row-link" href="https://www.instagram.com/karaan_867/" target="_blank" rel="noopener noreferrer" aria-label="Open INSTAGRAM — @karaan_867">
-                  <span class="sd-row-link-label">Visit Instagram</span>
-                  <i aria-hidden="true">&#8599;</i>
-                </a>
-              </div>
-              <div class="sd-row-drawer" aria-hidden="true">
-                <div class="sd-row-drawer-inner">
-                  <div class="sd-drawer-media">
-                    <img src="assets/sj-shot-instagram.webp?v=52" alt="INSTAGRAM profile screenshot" loading="lazy" decoding="async" draggable="false" />
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-instagram.webp?v=52" alt="Instagram profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">313 FOLLOWERS</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <rect x="3" y="3" width="18" height="18" rx="5" />
+                          <circle cx="12" cy="12" r="4" />
+                          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                        </svg></span>
+                      <span class="sf-back-platform">INSTAGRAM</span>
+                    </div>
+                    <p class="sf-back-handle">@karaan_867</p>
+                    <p class="sf-back-note">Photography highlights, visual stories &amp; everyday life.</p>
+                    <span class="sf-back-cta">Visit Instagram <i>&#8599;</i></span>
                   </div>
                 </div>
               </div>
-            </li>
-            <li class="sd-row" style="--brand: #8b949e; --brand-dark: #0d1117; --brand-glow: rgba(139, 148, 158, 0.34);"
-              data-platform="GITHUB" data-handle="@karaan-singh" data-badge="REPOSITORIES"
-              data-note="Code repositories, AI/ML experiments &amp; developer README." data-cta="Explore GitHub" data-href="https://github.com/karaan-singh"
-              data-portrait="assets/sj-portrait-github.webp" data-shot="assets/sj-shot-github.webp?v=52" data-is-mail="false">
-              <div class="sd-row-main">
-                <button type="button" class="sd-row-preview-btn" aria-pressed="false" aria-label="Preview GITHUB profile">
-                  <span class="sd-row-idx">05</span>
-                  <span class="sd-row-avatar">
-                    <img src="assets/sj-portrait-github.webp" alt="Karan Singh — GITHUB" loading="lazy" decoding="async" draggable="false" />
-                  </span>
-                  <span class="sd-row-meta">
-                    <span class="sd-row-top">
-                      <span class="sd-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor">
+            </a>
+
+            <!-- 4: GitHub (Center Right Crown — Monochrome Graphite) -->
+            <a class="sf-card" role="listitem" data-idx="4"
+              style="--i: 4; --d: 0.45; --z: 20; --brand: #8b949e; --brand-dark: #0d1117; --brand-glow: rgba(139, 148, 158, 0.34);"
+              href="https://github.com/karaan-singh" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub — @karaan-singh">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-github.webp" alt="Karan Singh — GitHub portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
                       <path
                         d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
-                    </svg></span>
-                      <span class="sd-row-platform">GITHUB</span>
-                      <span class="sd-row-badge">REPOSITORIES</span>
-                    </span>
-                    <span class="sd-row-handle">@karaan-singh</span>
-                    <span class="sd-row-note">Code repositories, AI/ML experiments &amp; developer README.</span>
+                    </svg>
                   </span>
-                </button>
-                <a class="sd-row-link" href="https://github.com/karaan-singh" target="_blank" rel="noopener noreferrer" aria-label="Open GITHUB — @karaan-singh">
-                  <span class="sd-row-link-label">Explore GitHub</span>
-                  <i aria-hidden="true">&#8599;</i>
-                </a>
-              </div>
-              <div class="sd-row-drawer" aria-hidden="true">
-                <div class="sd-row-drawer-inner">
-                  <div class="sd-drawer-media">
-                    <img src="assets/sj-shot-github.webp?v=52" alt="GITHUB profile screenshot" loading="lazy" decoding="async" draggable="false" />
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-github.webp?v=52" alt="GitHub profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">REPOSITORIES</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+                        </svg></span>
+                      <span class="sf-back-platform">GITHUB</span>
+                    </div>
+                    <p class="sf-back-handle">@karaan-singh</p>
+                    <p class="sf-back-note">Code repositories, AI/ML experiments &amp; developer README.</p>
+                    <span class="sf-back-cta">Explore GitHub <i>&#8599;</i></span>
                   </div>
                 </div>
               </div>
-            </li>
-            <li class="sd-row" style="--brand: #3897f0; --brand-dark: #061c36; --brand-glow: rgba(10, 102, 194, 0.40);"
-              data-platform="LINKEDIN" data-handle="Karan Singh" data-badge="500+ CONNECTIONS"
-              data-note="Inocrypt Infosoft Pvt Ltd &middot; Takshashila Institute." data-cta="Connect Now" data-href="https://www.linkedin.com/in/karan-singh"
-              data-portrait="assets/sj-portrait-linkedin.webp" data-shot="assets/sj-shot-linkedin.webp?v=52" data-is-mail="false">
-              <div class="sd-row-main">
-                <button type="button" class="sd-row-preview-btn" aria-pressed="false" aria-label="Preview LINKEDIN profile">
-                  <span class="sd-row-idx">06</span>
-                  <span class="sd-row-avatar">
-                    <img src="assets/sj-portrait-linkedin.webp" alt="Karan Singh — LINKEDIN" loading="lazy" decoding="async" draggable="false" />
-                  </span>
-                  <span class="sd-row-meta">
-                    <span class="sd-row-top">
-                      <span class="sd-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor">
+            </a>
+
+            <!-- 5: LinkedIn (Sapphire Blue) -->
+            <a class="sf-card" role="listitem" data-idx="5"
+              style="--i: 5; --d: 1.5; --z: 17; --brand: #3897f0; --brand-dark: #061c36; --brand-glow: rgba(10, 102, 194, 0.40);"
+              href="https://www.linkedin.com/in/karan-singh" target="_blank" rel="noopener noreferrer"
+              aria-label="LinkedIn — Karan Singh">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-linkedin.webp" alt="Karan Singh — LinkedIn portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
                       <path
                         d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
-                    </svg></span>
-                      <span class="sd-row-platform">LINKEDIN</span>
-                      <span class="sd-row-badge">500+ CONNECTIONS</span>
-                    </span>
-                    <span class="sd-row-handle">Karan Singh</span>
-                    <span class="sd-row-note">Inocrypt Infosoft Pvt Ltd &middot; Takshashila Institute.</span>
+                    </svg>
                   </span>
-                </button>
-                <a class="sd-row-link" href="https://www.linkedin.com/in/karan-singh" target="_blank" rel="noopener noreferrer" aria-label="Open LINKEDIN — Karan Singh">
-                  <span class="sd-row-link-label">Connect Now</span>
-                  <i aria-hidden="true">&#8599;</i>
-                </a>
-              </div>
-              <div class="sd-row-drawer" aria-hidden="true">
-                <div class="sd-row-drawer-inner">
-                  <div class="sd-drawer-media">
-                    <img src="assets/sj-shot-linkedin.webp?v=52" alt="LINKEDIN profile screenshot" loading="lazy" decoding="async" draggable="false" />
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-linkedin.webp?v=52" alt="LinkedIn profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">500+ CONNECTIONS</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                        </svg></span>
+                      <span class="sf-back-platform">LINKEDIN</span>
+                    </div>
+                    <p class="sf-back-handle">Karan Singh</p>
+                    <p class="sf-back-note">Inocrypt Infosoft Pvt Ltd &middot; Takshashila Institute.</p>
+                    <span class="sf-back-cta">Connect Now <i>&#8599;</i></span>
                   </div>
                 </div>
               </div>
-            </li>
-            <li class="sd-row" style="--brand: #f7d800; --brand-dark: #211c02; --brand-glow: rgba(247, 216, 0, 0.36);"
-              data-platform="SNAPCHAT" data-handle="@karaan867" data-badge="12,017 SCORE"
-              data-note="Daily snaps, stories &amp; quick behind-the-scenes updates." data-cta="Add Snapchat" data-href="https://www.snapchat.com/add/karaan867"
-              data-portrait="assets/sj-portrait-snapchat.webp" data-shot="assets/sj-shot-snapchat.webp?v=52" data-is-mail="false">
-              <div class="sd-row-main">
-                <button type="button" class="sd-row-preview-btn" aria-pressed="false" aria-label="Preview SNAPCHAT profile">
-                  <span class="sd-row-idx">07</span>
-                  <span class="sd-row-avatar">
-                    <img src="assets/sj-portrait-snapchat.webp" alt="Karan Singh — SNAPCHAT" loading="lazy" decoding="async" draggable="false" />
-                  </span>
-                  <span class="sd-row-meta">
-                    <span class="sd-row-top">
-                      <span class="sd-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor">
+            </a>
+
+            <!-- 6: Snapchat (Golden Amber) -->
+            <a class="sf-card" role="listitem" data-idx="6"
+              style="--i: 6; --d: 2.5; --z: 15; --brand: #f7d800; --brand-dark: #211c02; --brand-glow: rgba(247, 216, 0, 0.36);"
+              href="https://www.snapchat.com/add/karaan867" target="_blank" rel="noopener noreferrer"
+              aria-label="Snapchat — @karaan867">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-snapchat.webp" alt="Karan Singh — Snapchat portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
                       <path
                         d="M12.16 2.5c-2.66 0-4.92 1.72-5.12 4.95-.03.52.02 1.25.08 1.94-.36.12-.75.04-1.08-.08-.34-.12-.72-.06-.92.22-.2.29-.12.7.2.95.62.48 1.48.66 1.77 1.15.22.38-.08 1.15-.67 2.02-.64.93-1.56 1.72-2.65 2.02-.37.1-.55.44-.45.78.12.42.66.68 1.72.83.24.04.35.22.42.54.1.45.22.8.64.86.44.06 1.02-.14 1.88-.14.92 0 1.66.88 3.92.88 2.27 0 3.01-.88 3.93-.88.86 0 1.44.2 1.88.14.42-.06.54-.41.64-.86.07-.32.18-.5.42-.54 1.06-.15 1.6-.41 1.72-.83.1-.34-.08-.68-.45-.78-1.09-.3-2.01-1.09-2.65-2.02-.59-.87-.89-1.64-.67-2.02.29-.49 1.15-.67 1.77-1.15.32-.25.4-.66.2-.95-.2-.28-.58-.34-.92-.22-.33.12-.72.2-1.08.08.06-.69.11-1.42.08-1.94-.2-3.23-2.46-4.95-5.12-4.95Z" />
-                    </svg></span>
-                      <span class="sd-row-platform">SNAPCHAT</span>
-                      <span class="sd-row-badge">12,017 SCORE</span>
-                    </span>
-                    <span class="sd-row-handle">@karaan867</span>
-                    <span class="sd-row-note">Daily snaps, stories &amp; quick behind-the-scenes updates.</span>
+                    </svg>
                   </span>
-                </button>
-                <a class="sd-row-link" href="https://www.snapchat.com/add/karaan867" target="_blank" rel="noopener noreferrer" aria-label="Open SNAPCHAT — @karaan867">
-                  <span class="sd-row-link-label">Add Snapchat</span>
-                  <i aria-hidden="true">&#8599;</i>
-                </a>
-              </div>
-              <div class="sd-row-drawer" aria-hidden="true">
-                <div class="sd-row-drawer-inner">
-                  <div class="sd-drawer-media">
-                    <img src="assets/sj-shot-snapchat.webp?v=52" alt="SNAPCHAT profile screenshot" loading="lazy" decoding="async" draggable="false" />
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot">
+                    <img src="assets/sj-shot-snapchat.webp?v=52" alt="Snapchat profile" loading="lazy" decoding="async"
+                      draggable="false" />
+                    <span class="sf-back-badge">12,017 SCORE</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M12.16 2.5c-2.66 0-4.92 1.72-5.12 4.95-.03.52.02 1.25.08 1.94-.36.12-.75.04-1.08-.08-.34-.12-.72-.06-.92.22-.2.29-.12.7.2.95.62.48 1.48.66 1.77 1.15.22.38-.08 1.15-.67 2.02-.64.93-1.56 1.72-2.65 2.02-.37.1-.55.44-.45.78.12.42.66.68 1.72.83.24.04.35.22.42.54.1.45.22.8.64.86.44.06 1.02-.14 1.88-.14.92 0 1.66.88 3.92.88 2.27 0 3.01-.88 3.93-.88.86 0 1.44.2 1.88.14.42-.06.54-.41.64-.86.07-.32.18-.5.42-.54 1.06-.15 1.6-.41 1.72-.83.1-.34-.08-.68-.45-.78-1.09-.3-2.01-1.09-2.65-2.02-.59-.87-.89-1.64-.67-2.02.29-.49 1.15-.67 1.77-1.15.32-.25.4-.66.2-.95-.2-.28-.58-.34-.92-.22-.33.12-.72.2-1.08.08.06-.69.11-1.42.08-1.94-.2-3.23-2.46-4.95-5.12-4.95Z" />
+                        </svg></span>
+                      <span class="sf-back-platform">SNAPCHAT</span>
+                    </div>
+                    <p class="sf-back-handle">@karaan867</p>
+                    <p class="sf-back-note">Daily snaps, stories &amp; quick behind-the-scenes updates.</p>
+                    <span class="sf-back-cta">Add Snapchat <i>&#8599;</i></span>
                   </div>
                 </div>
               </div>
-            </li>
-            <li class="sd-row" style="--brand: #ff6a5c; --brand-dark: #072228; --brand-glow: rgba(255, 106, 92, 0.38);"
-              data-platform="GMAIL" data-handle="Ks405703@gmail.com" data-badge="DIRECT INBOX"
-              data-note="Direct inquiries, freelance projects &amp; mentorship." data-cta="Send Email" data-href="mailto:Ks405703@gmail.com"
-              data-portrait="assets/sj-portrait-email.webp" data-shot="" data-is-mail="true">
-              <div class="sd-row-main">
-                <button type="button" class="sd-row-preview-btn" aria-pressed="false" aria-label="Preview GMAIL profile">
-                  <span class="sd-row-idx">08</span>
-                  <span class="sd-row-avatar">
-                    <img src="assets/sj-portrait-email.webp" alt="Karan Singh — GMAIL" loading="lazy" decoding="async" draggable="false" />
-                  </span>
-                  <span class="sd-row-meta">
-                    <span class="sd-row-top">
-                      <span class="sd-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            </a>
+
+            <!-- 7: Gmail (Coral-Teal) -->
+            <a class="sf-card" role="listitem" data-idx="7"
+              style="--i: 7; --d: 3.5; --z: 13; --brand: #ff6a5c; --brand-dark: #072228; --brand-glow: rgba(255, 106, 92, 0.38);"
+              href="mailto:Ks405703@gmail.com" aria-label="Email — Ks405703@gmail.com">
+              <div class="sf-flipper">
+                <div class="sf-face sf-face--front">
+                  <img src="assets/sj-portrait-email.webp" alt="Karan Singh — Gmail portrait" loading="lazy"
+                    decoding="async" draggable="false" />
+                  <span class="sf-corner-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <rect x="3" y="5" width="18" height="14" rx="2.5" />
                       <path d="m3 7 9 6 9-6" />
-                    </svg></span>
-                      <span class="sd-row-platform">GMAIL</span>
-                      <span class="sd-row-badge">DIRECT INBOX</span>
-                    </span>
-                    <span class="sd-row-handle">Ks405703@gmail.com</span>
-                    <span class="sd-row-note">Direct inquiries, freelance projects &amp; mentorship.</span>
+                    </svg>
                   </span>
-                </button>
-                <a class="sd-row-link" href="mailto:Ks405703@gmail.com" aria-label="Open GMAIL — Ks405703@gmail.com">
-                  <span class="sd-row-link-label">Send Email</span>
-                  <i aria-hidden="true">&#8599;</i>
-                </a>
-              </div>
-              <div class="sd-row-drawer" aria-hidden="true">
-                <div class="sd-row-drawer-inner">
-                  <div class="sd-drawer-media">
-                    <div class="ss-mail-mock sd-inline-mail">
+                </div>
+                <div class="sf-face sf-face--back">
+                  <div class="sf-back-shot sf-back-shot--mail">
+                    <div class="ss-mail-mock">
                       <div class="ss-mail-bar"><span></span><span></span><span></span></div>
                       <p class="ss-mail-label">DIRECT MESSAGE</p>
                       <p class="ss-mail-row"><b>To</b> Ks405703@gmail.com</p>
                       <p class="ss-mail-row"><b>Subj</b> Let&rsquo;s build together</p>
                       <div class="ss-mail-lines"><i></i><i></i><i></i></div>
                     </div>
+                    <span class="sf-back-badge">DIRECT INBOX</span>
+                  </div>
+                  <div class="sf-back-info">
+                    <div class="sf-back-brand">
+                      <span class="sf-back-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                          <path d="m3 7 9 6 9-6" />
+                        </svg></span>
+                      <span class="sf-back-platform">GMAIL</span>
+                    </div>
+                    <p class="sf-back-handle">Ks405703@gmail.com</p>
+                    <p class="sf-back-note">Direct inquiries, freelance projects &amp; mentorship.</p>
+                    <span class="sf-back-cta">Send Email <i>&#8599;</i></span>
                   </div>
                 </div>
               </div>
-            </li>
-          </ul>
+            </a>
+
+          </div>
         </div>
       </div>
     </section>
@@ -1133,8 +1158,8 @@
     <!-- ====================================================================
          06. HOBBIES SECTION — Lando Norris–Style Horizontal Editorial Gallery
          ==================================================================== -->
-    <section class="hobbies-vertical" id="hobbies" aria-labelledby="hobbies-heading">
-      <div class="hb-inner" id="hbSticky">
+    <section class="hobbies-horizontal" id="hobbies" aria-labelledby="hobbies-heading">
+      <div class="hb-sticky" id="hbSticky">
         <h2 class="sr-only" id="hobbies-heading">Hobbies &amp; Passions Beyond the Keyboard</h2>
 
         <!-- Parallax Flowing Topographic Elevation Contour Lines -->
@@ -1160,14 +1185,14 @@
         <div class="hb-hud-top" aria-hidden="true">
           <span class="hb-hud-idx">06</span>
           <span class="hb-hud-rule"></span>
-          <span class="hb-hud-kicker">HOBBIES &amp; PASSIONS &middot; 13 CHAPTERS</span>
+          <span class="hb-hud-kicker">HOBBIES &amp; PASSIONS &middot; SWIPE / SCROLL</span>
         </div>
 
         <!-- Wide Horizontal Editorial Gallery Track (13 Hobbies) -->
-        <div class="hb-grid" id="hbTrack">
+        <div class="hb-track" id="hbTrack">
 
           <!-- 01. Football -->
-          <figure class="hb-card scroll-reveal hb-card--1" data-hobby="Football" data-depth="0.18">
+          <figure class="hb-card hb-card--1" data-hobby="Football" data-depth="0.18">
             <figcaption class="hb-meta">01 &middot; FOOTBALL, MATCHDAY PITCH</figcaption>
             <div class="hb-frame">
               <img src="assets/hobbies/football.webp?v=49"
@@ -1181,7 +1206,7 @@
           </figure>
 
           <!-- 02. Photography (Duotone -> blooms to color on hover) -->
-          <figure class="hb-card scroll-reveal hb-card--2 hb-card--duo" data-hobby="Photography" data-depth="-0.16">
+          <figure class="hb-card hb-card--2 hb-card--duo" data-hobby="Photography" data-depth="-0.16">
             <figcaption class="hb-meta">02 &middot; PHOTOGRAPHY, GOLDEN HOUR</figcaption>
             <div class="hb-frame">
               <img src="assets/hobbies/photography.webp?v=49"
@@ -1204,7 +1229,7 @@
           </div>
 
           <!-- 03. Bike Riding (Hero Print) -->
-          <figure class="hb-card scroll-reveal hb-card--3" data-hobby="Bike Riding" data-depth="0.08">
+          <figure class="hb-card hb-card--3" data-hobby="Bike Riding" data-depth="0.08">
             <figcaption class="hb-meta">03 &middot; BIKE RIDING, OPEN HIGHWAY</figcaption>
             <div class="hb-frame">
               <img src="assets/hobbies/bike-riding.webp?v=49"
@@ -1218,7 +1243,7 @@
           </figure>
 
           <!-- 04. Music (Duotone) -->
-          <figure class="hb-card scroll-reveal hb-card--4 hb-card--duo" data-hobby="Music" data-depth="-0.22">
+          <figure class="hb-card hb-card--4 hb-card--duo" data-hobby="Music" data-depth="-0.22">
             <figcaption class="hb-meta">04 &middot; MUSIC, LATE NIGHT RHYTHMS</figcaption>
             <div class="hb-frame">
               <img src="assets/hobbies/music.webp?v=49"
@@ -1232,7 +1257,7 @@
           </figure>
 
           <!-- 05. Anime -->
-          <figure class="hb-card scroll-reveal hb-card--5" data-hobby="Anime" data-depth="0.14">
+          <figure class="hb-card hb-card--5" data-hobby="Anime" data-depth="0.14">
             <figcaption class="hb-meta">05 &middot; ANIME, CINEMATIC WORLDS</figcaption>
             <div class="hb-frame">
               <img src="assets/hobbies/anime.webp?v=49"
@@ -1246,7 +1271,7 @@
           </figure>
 
           <!-- 06. Manga (Duotone) -->
-          <figure class="hb-card scroll-reveal hb-card--6 hb-card--duo" data-hobby="Manga" data-depth="-0.18">
+          <figure class="hb-card hb-card--6 hb-card--duo" data-hobby="Manga" data-depth="-0.18">
             <figcaption class="hb-meta">06 &middot; MANGA, INK &amp; STORYBOARD</figcaption>
             <div class="hb-frame">
               <img src="assets/hobbies/manga.webp?v=49"
@@ -1260,7 +1285,7 @@
           </figure>
 
           <!-- 07. Coding -->
-          <figure class="hb-card scroll-reveal hb-card--7" data-hobby="Coding" data-depth="0.20">
+          <figure class="hb-card hb-card--7" data-hobby="Coding" data-depth="0.20">
             <figcaption class="hb-meta">07 &middot; CODING, MIDNIGHT SYSTEMS</figcaption>
             <div class="hb-frame">
               <img src="assets/hobbies/coding.webp?v=49"
@@ -1274,7 +1299,7 @@
           </figure>
 
           <!-- 08. Reading -->
-          <figure class="hb-card scroll-reveal hb-card--8" data-hobby="Reading" data-depth="-0.14">
+          <figure class="hb-card hb-card--8" data-hobby="Reading" data-depth="-0.14">
             <figcaption class="hb-meta">08 &middot; READING, QUIET CHAPTERS</figcaption>
             <div class="hb-frame">
               <img src="assets/hobbies/reading.webp?v=49"
@@ -1288,7 +1313,7 @@
           </figure>
 
           <!-- 09. Teaching (Duotone) -->
-          <figure class="hb-card scroll-reveal hb-card--9 hb-card--duo" data-hobby="Teaching" data-depth="0.16">
+          <figure class="hb-card hb-card--9 hb-card--duo" data-hobby="Teaching" data-depth="0.16">
             <figcaption class="hb-meta">09 &middot; TEACHING, SPARKING MINDS</figcaption>
             <div class="hb-frame">
               <img src="assets/hobbies/teaching.webp?v=49"
@@ -1309,7 +1334,7 @@
           </div>
 
           <!-- 10. Travelling (Hero Print) -->
-          <figure class="hb-card scroll-reveal hb-card--10" data-hobby="Travelling" data-depth="0.08">
+          <figure class="hb-card hb-card--10" data-hobby="Travelling" data-depth="0.08">
             <figcaption class="hb-meta">10 &middot; TRAVELLING, DISTANT HORIZONS</figcaption>
             <div class="hb-frame">
               <img src="assets/hobbies/travelling.webp?v=49"
@@ -1323,7 +1348,7 @@
           </figure>
 
           <!-- 11. Cooking (Duotone) -->
-          <figure class="hb-card scroll-reveal hb-card--11 hb-card--duo" data-hobby="Cooking" data-depth="-0.20">
+          <figure class="hb-card hb-card--11 hb-card--duo" data-hobby="Cooking" data-depth="-0.20">
             <figcaption class="hb-meta">11 &middot; COOKING, FLAVOR &amp; FIRE</figcaption>
             <div class="hb-frame">
               <img src="assets/hobbies/cooking.webp?v=49"
@@ -1337,7 +1362,7 @@
           </figure>
 
           <!-- 12. Exploring -->
-          <figure class="hb-card scroll-reveal hb-card--12" data-hobby="Exploring" data-depth="0.18">
+          <figure class="hb-card hb-card--12" data-hobby="Exploring" data-depth="0.18">
             <figcaption class="hb-meta">12 &middot; EXPLORING, UNCHARTED TRAILS</figcaption>
             <div class="hb-frame">
               <img src="assets/hobbies/exploring.webp?v=49"
@@ -1351,7 +1376,7 @@
           </figure>
 
           <!-- 13. Swimming (Finale Feature Print) -->
-          <figure class="hb-card scroll-reveal hb-card--13" data-hobby="Swimming" data-depth="0.10">
+          <figure class="hb-card hb-card--13" data-hobby="Swimming" data-depth="0.10">
             <figcaption class="hb-meta">13 &middot; SWIMMING, WEIGHTLESS BLUE</figcaption>
             <div class="hb-frame">
               <img src="assets/hobbies/swimming.webp?v=49"
@@ -1366,7 +1391,34 @@
 
         </div>
 
-        
+        <!-- Bottom Lando-Style Framed Counter + Quick-Jump Dots -->
+        <div class="hb-hud-bottom">
+          <button type="button" class="hb-nav-btn" id="hbPrevBtn" aria-label="Previous hobby">&larr;</button>
+          <div class="hb-counter-box" aria-live="polite">
+            <span class="hb-counter-num"><span id="hbActiveIdx">01</span> / 13</span>
+            <span class="hb-counter-name" id="hbActiveName">Football</span>
+          </div>
+          <button type="button" class="hb-nav-btn" id="hbNextBtn" aria-label="Next hobby">&rarr;</button>
+          <div class="hb-ticks" role="tablist" aria-label="Jump to hobby">
+            <button type="button" class="hb-tick is-active" aria-label="Football" title="01 · Football"></button>
+            <button type="button" class="hb-tick" aria-label="Photography" title="02 · Photography"></button>
+            <button type="button" class="hb-tick" aria-label="Bike Riding" title="03 · Bike Riding"></button>
+            <button type="button" class="hb-tick" aria-label="Music" title="04 · Music"></button>
+            <button type="button" class="hb-tick" aria-label="Anime" title="05 · Anime"></button>
+            <button type="button" class="hb-tick" aria-label="Manga" title="06 · Manga"></button>
+            <button type="button" class="hb-tick" aria-label="Coding" title="07 · Coding"></button>
+            <button type="button" class="hb-tick" aria-label="Reading" title="08 · Reading"></button>
+            <button type="button" class="hb-tick" aria-label="Teaching" title="09 · Teaching"></button>
+            <button type="button" class="hb-tick" aria-label="Travelling" title="10 · Travelling"></button>
+            <button type="button" class="hb-tick" aria-label="Cooking" title="11 · Cooking"></button>
+            <button type="button" class="hb-tick" aria-label="Exploring" title="12 · Exploring"></button>
+            <button type="button" class="hb-tick" aria-label="Swimming" title="13 · Swimming"></button>
+          </div>
+        </div>
+
+        <div class="hb-progress-line" aria-hidden="true">
+          <div class="hb-progress-fill" id="hbProgressFill"></div>
+        </div>
       </div>
     </section>
 
@@ -1587,18 +1639,18 @@
     window.__loadExpPhone3D = function () {
       if (window.__expPhoneLoading) return;
       window.__expPhoneLoading = true;
-      import("./exp-phone-3d.js?v=58").catch(function (err) {
+      import("./exp-phone-3d.js?v=57").catch(function (err) {
         console.error("Failed to lazy-load 3D phone:", err);
         window.__expPhoneLoading = false;
       });
     };
   </script>
-  <script src="tech-gallery.js?v=58" defer></script>
-  <script src="sylva-living-world.js?v=58" defer></script>
-  <script src="social-journey.js?v=58" defer></script>
-  <script src="hobbies-gallery.js?v=58" defer></script>
-  <script src="liquid-distortion.js?v=58" defer></script>
-  <script src="script.js?v=58" defer></script>
+  <script src="tech-gallery.js?v=57" defer></script>
+  <script src="sylva-living-world.js?v=57" defer></script>
+  <script src="social-journey.js?v=57" defer></script>
+  <script src="hobbies-gallery.js?v=57" defer></script>
+  <script src="liquid-distortion.js?v=57" defer></script>
+  <script src="script.js?v=57" defer></script>
 </body>
 
 </html>

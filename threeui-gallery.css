@@ -61,7 +61,7 @@
 
 /* ==========================================================================
    04. TECH STACK — EDITORIAL TECHNOLOGY ATELIER (Warm Parchment & Ivory)
-   Pure CSS / SVG — Zero WebGL Overhead
+   Pure CSS / SVG / GPU Marquee — Zero WebGL Overhead
    ========================================================================== */
 
 .tech-handoff-track {
@@ -82,7 +82,7 @@
   border-top: 1px solid rgba(26, 24, 22, 0.12);
   padding: clamp(56px, 8vh, 96px) clamp(16px, 4vw, 52px) clamp(68px, 9vh, 108px);
   overflow: clip;
-  font-family: var(--font-body);
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-optical-sizing: auto;
 }
 
@@ -115,7 +115,7 @@
 
 .tech-atelier-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2.1rem, 4.4vw, 3.65rem);
   font-weight: 500;
   line-height: 0.98;
@@ -141,6 +141,85 @@
   letter-spacing: 0.16em;
   color: #6d5022;
   white-space: nowrap;
+}
+
+/* ---------- Dual Opposing Velocity Marquees ---------- */
+.tech-marquee-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.tech-marquee-row {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+.tech-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  padding-right: 12px;
+  animation: techMarqueeScroll 44s linear infinite;
+  will-change: transform;
+}
+
+.tech-marquee-track--reverse {
+  animation-direction: reverse;
+  animation-duration: 50s;
+}
+
+.tech-marquee-wrap:hover .tech-marquee-track,
+.tech-marquee-wrap:focus-within .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes techMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tech-chip {
+  --chip-accent: #8f6a2e;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 24, 22, 0.12);
+  background: #f8f3ea;
+  box-shadow: 0 4px 14px rgba(26, 24, 22, 0.06);
+  color: #1a1816;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tech-chip img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.tech-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--chip-accent);
+  box-shadow: 0 8px 20px rgba(26, 24, 22, 0.11);
 }
 
 /* ---------- Featured Interactive Spotlight Plaque ---------- */
@@ -222,7 +301,7 @@
 
 .tech-spotlight-name {
   margin: 0 0 4px;
-  font-family: var(--font-display);
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.55rem, 2.5vw, 2.05rem);
   font-weight: 600;
   line-height: 1.05;
@@ -280,7 +359,7 @@
   border: 1px solid rgba(26, 24, 22, 0.18);
   background: #f8f3ea;
   color: #2e2924;
-  font-family: var(--font-body);
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -331,7 +410,7 @@
     0 6px 18px rgba(26, 24, 22, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
   color: #1a1816;
-  font-family: var(--font-body);
+  font-family: "Cormorant Garamond", Georgia, serif;
   text-align: center;
   cursor: pointer;
   transition:
@@ -417,7 +496,7 @@
   border: 1px solid #9a7436;
   background: #1a1816;
   color: #f5ede0;
-  font-family: var(--font-body);
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -503,41 +582,42 @@
 
 @media (max-width: 640px) {
   .tech-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 7px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
   }
 
-  .tech-grid.is-compact .tech-tile:nth-child(n + 17) {
+  .tech-grid.is-compact .tech-tile:nth-child(n + 19) {
     display: none;
   }
 
   .tech-tile {
-    min-height: 70px;
-    padding: 8px 4px 7px;
-    gap: 5px;
-    border-radius: 12px;
+    min-height: 86px;
+    padding: 11px 6px 10px;
+    gap: 7px;
+    border-radius: 14px;
   }
 
   .tech-tile__icon {
-    width: 28px;
-    height: 28px;
-    padding: 4px;
+    width: 34px;
+    height: 34px;
+    padding: 5px;
   }
 
   .tech-tile__name {
-    font-size: 0.68rem;
-    line-height: 1.15;
+    font-size: 0.8rem;
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 340px) {
   .tech-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tech-marquee-track {
+    animation: none;
+  }
   .tech-spotlight-card.is-pulsing {
     animation: none;
   }
